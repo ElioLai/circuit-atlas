@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Circuit Atlas · 电子电路实验室</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg id="defs" aria-hidden="true" width="0" height="0"></svg>
+<header>
+ <div class="wrap head">
+  <div class="brand"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 16Q12 -7 21 16T40 16" stroke="#0b6ff4" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="21" cy="16" r="3.6" fill="#0b6ff4"/></svg><strong>Circuit Atlas</strong><small id="subtitle"></small></div>
+  <nav>
+   <button id="map"></button><button id="parts"></button><button id="book"></button>
+  </nav>
+  <button id="lang"></button>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <div class="name"><button id="stage"></button><h1 id="title"></h1></div>
+  <div class="pager"><button id="prev"></button><button id="next"></button></div>
+ </div>
+ <div id="question"></div>
+ <section class="bench">
+  <article class="scene">
+   <div class="sceneHead"><span id="direction"></span><div id="view"></div></div>
+   <div class="surface"><svg id="board" viewBox="-10 -16 720 462" role="group"></svg></div>
+   <div class="toolbar">
+    <button id="play" class="primary circle"></button>
+    <select id="speed" aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <button id="angle"></button><button id="reset"></button>
+    <button id="guide"></button>
+   </div>
+  </article>
+  <aside>
+   <div class="asideTitle"><h2 id="indicator"></h2><button id="save"></button></div>
+   <div id="results"></div>
+   <div id="chartbox">
+    <div id="key"></div>
+    <svg id="chart" viewBox="0 0 400 155" role="img"></svg>
+    <div id="readline"></div>
+   </div>
+   <div id="tools"></div>
+   <div id="controls"></div>
+   <div id="timebox"><label><span id="timeLabel"></span><input type="range" min="0" max="10000" id="scrub"><output id="stamp"></output></label></div>
+   <div id="feedback"></div>
+  </aside>
+ </section>
+ <div id="review"></div>
+ <div class="learn">
+   <section id="predict"></section>
+   <section id="practice"></section>
+ </div>
+ <div id="follow"></div>
+ <footer><span id="notice"></span><button id="why"></button></footer>
+</main>
+<dialog id="panel">
+ <div class="modalBar"><button id="back"></button><h2 id="modalTitle"></h2><button id="close"></button></div>
+ <div id="content"></div>
+</dialog>
+<div role="status" id="toast" aria-live="polite"></div>
+<script>/*JS*/</script>
+</body></html>

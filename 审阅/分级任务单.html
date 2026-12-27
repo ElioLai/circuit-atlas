@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>电子电路实验室 · 分级任务单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:#183454;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+article,.intro{max-width:790px;padding:32px 46px;margin:20px auto;background:white;border-radius:20px}header,footer{color:#5c7390;font-size:14px}header b,a,summary{color:#0763d0}h1{font-size:26px;line-height:1.4}h2{font-size:18px;margin:22px 0 5px}
+nav{display:flex;gap:5px 12px;flex-wrap:wrap}a{font-size:14px;text-underline-offset:3px}
+p{margin:6px 0}table{margin-top:14px;border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px}
+th,td{padding:9px;border:1px solid #c7d8ea;text-align:left;height:46px}th{background:#f2f8ff}
+.write{height:33px;border-bottom:1px solid #bacfe1}details{padding:13px;background:#f6faff;border-radius:12px;margin-top:20px}summary{cursor:pointer}
+button{background:#0865da;color:white;border:0;padding:9px 14px;font:inherit;border-radius:9px;cursor:pointer}
+footer{padding-top:17px;margin-top:20px;border-top:1px solid #dee6ee}
+@media(max-width:670px){body{font-size:15px}article,.intro{padding:17px;margin:10px}h1{font-size:22px}th,td{padding:4px;font-size:12px}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:11pt}.intro,details{display:none}article{padding:0;margin:0;border-radius:0;break-after:page}article:last-child{break-after:auto}h1{font-size:20pt}a{font-size:10pt;text-decoration:none}td{height:14mm}.write{height:10mm}footer{font-size:9pt}}
+</style>
+<div class="intro"><button onclick="print()">打印六页任务单</button><p>每一页可以单独使用。点击蓝色课名打开本地实验，先想一想，再动手。记录填在打印出来的空格里，或用实验中的「记一笔」。网页能展开参考结果，打印时会隐藏。</p></div>
+<article>
+ <header><b>Circuit Atlas</b>　启蒙　·　1 / 6</header>
+ <h1>灯泡怎么知道另一根线断了？</h1><nav><a href="index.html#loop" target="_blank" rel="noopener">01 点亮小灯泡</a><a href="index.html#link" target="_blank" rel="noopener">02 什么能接通电路？</a><a href="index.html#series" target="_blank" rel="noopener">03 两盏灯排成一队</a><a href="index.html#parallel" target="_blank" rel="noopener">04 两盏灯各走一条路</a></nav>
+ <h2>先说出你的预测</h2><p>先看一圈白点，再点「自己接线」。可以请一个人指着电流的去路，另一个人找回来的路。</p><div class="write"></div>
+ <h2>动手验证</h2><p>先让开关控制一盏灯。再换成两盏，想办法让一盏灭了，另一盏还亮。</p>
+ <table><thead><tr><th>材料或接法</th><th>我猜会怎样</th><th>我看到什么</th><th>还能走完一圈吗</th></tr></thead><tbody><tr><td>铜片 / 石墨 / 橡皮</td><td></td><td></td><td></td></tr><tr><td>取下串联的 B</td><td></td><td></td><td></td></tr><tr><td>断开并联的 B</td><td></td><td></td><td></td></tr></tbody></table>
+ <h2>用自己的话解释</h2><p>画出最后一种接法，用箭头标满从电池正极到负极的路。灯泡用了什么？又有什么没被用掉？</p><div class="write"></div><div class="write"></div>
+ <details><summary>展开参考结果</summary><p>铜片和石墨能接通，石墨样品让灯暗一些。串联取下一只会断开整条路，并联时另一条路仍然接通。灯把电能转成光和热，电荷没有消失。</p></details>
+ <footer>仅做屏幕仿真。不要接入真实电源、仪器、医疗设备或人体。参数均为练习设定。</footer></article><article>
+ <header><b>Circuit Atlas</b>　初中　·　2 / 6</header>
+ <h1>能不能只看两组数就认出电阻？</h1><nav><a href="index.html#charge" target="_blank" rel="noopener">05 一秒通过多少电荷？</a><a href="index.html#meters" target="_blank" rel="noopener">06 电流表和电压表</a><a href="index.html#ohm" target="_blank" rel="noopener">07 欧姆定律</a><a href="index.html#network" target="_blank" rel="noopener">08 串联分压，并联分流</a><a href="index.html#heat" target="_blank" rel="noopener">09 电功率和发热</a><a href="index.html#led" target="_blank" rel="noopener">10 给指示灯选电阻</a></nav>
+ <h2>先说出你的预测</h2><p>先用「一秒通过多少电荷」说清 A 和 C 的区别。到欧姆定律一课，把电阻固定在 150 Ω。</p><div class="write"></div>
+ <h2>动手验证</h2><p>改变电压，逐次点「记一笔」。把电流从 mA 换成 A，再计算电阻。最后回到电表课，交换红黑表笔。</p>
+ <table><thead><tr><th>电压 U</th><th>电流 / mA</th><th>电流 / A</th><th>U ÷ I / Ω</th></tr></thead><tbody><tr><td>1.5 V</td><td></td><td></td><td></td></tr><tr><td>3 V</td><td></td><td></td><td></td></tr><tr><td>6 V</td><td></td><td></td><td></td></tr></tbody></table>
+ <h2>用自己的话解释</h2><p>同一只电阻，电压加倍后功率变成几倍？如果把电阻换成 LED，原来的计算还够用吗？</p><div class="write"></div><div class="write"></div>
+ <details><summary>展开参考结果</summary><p>三次电流为 10、20、40 mA，换成 A 后分别是 0.01、0.02、0.04。三个比值都是 150 Ω。功率变成四倍。LED 有方向和非线性压降，串联电阻只能分到剩余电压。</p></details>
+ <footer>仅做屏幕仿真。不要接入真实电源、仪器、医疗设备或人体。参数均为练习设定。</footer></article><article>
+ <header><b>Circuit Atlas</b>　高中　·　3 / 6</header>
+ <h1>同一电源，为什么两次读数不同？</h1><nav><a href="index.html#wire" target="_blank" rel="noopener">11 测一段导线的电阻率</a><a href="index.html#cell" target="_blank" rel="noopener">12 电动势与内阻</a><a href="index.html#divider" target="_blank" rel="noopener">13 分压器接上负载后</a><a href="index.html#plates" target="_blank" rel="noopener">14 电容器里存了什么？</a><a href="index.html#rc" target="_blank" rel="noopener">15 电容的充放电</a><a href="index.html#gen" target="_blank" rel="noopener">16 转动线圈产生交流</a><a href="index.html#xfmr" target="_blank" rel="noopener">17 变压器能放大功率吗？</a><a href="index.html#sensor" target="_blank" rel="noopener">18 把温度变成电压</a></nav>
+ <h2>先说出你的预测</h2><p>在「电动势与内阻」中重置。保持电动势和内阻，修改负载。每次都记下电流和端电压。</p><div class="write"></div>
+ <h2>动手验证</h2><p>先用两次读数估计 r 和 E，再用第三次数据检验。把电压表当成负载，去分压器一课观察测量误差。</p>
+ <table><thead><tr><th>负载</th><th>电流 I / A</th><th>端电压 U / V</th><th>负载功率 / W</th></tr></thead><tbody><tr><td>10 Ω</td><td></td><td></td><td></td></tr><tr><td>4 Ω</td><td></td><td></td><td></td></tr><tr><td>2 Ω</td><td></td><td></td><td></td></tr></tbody></table>
+ <h2>用自己的话解释</h2><p>写出 r = (U₁−U₂)/(I₂−I₁) 的量纲。怎样选两个点才能减少读数舍入的影响？</p><div class="write"></div><div class="write"></div>
+ <details><summary>展开参考结果</summary><p>第一组 0.5 A、5 V，第二组 1 A、4 V，得到 r = 2 Ω、E = 6 V。第三组 1.5 A、3 V，功率 4.5 W。电流差过小会放大误差。分压器两臂各 10 kΩ 时输出 3 V，并接 10 kΩ 电压表后降至 2 V。</p></details>
+ <footer>仅做屏幕仿真。不要接入真实电源、仪器、医疗设备或人体。参数均为练习设定。</footer></article><article>
+ <header><b>Circuit Atlas</b>　大学入门　·　4 / 6</header>
+ <h1>为什么读数很细，信号却看错了？</h1><nav><a href="index.html#rect" target="_blank" rel="noopener">19 交流变成单向电流</a><a href="index.html#low" target="_blank" rel="noopener">20 RC 低通滤波器</a><a href="index.html#rlc" target="_blank" rel="noopener">21 RLC 串联谐振</a><a href="index.html#bridge" target="_blank" rel="noopener">22 用电桥找微小变化</a><a href="index.html#amp" target="_blank" rel="noopener">23 放大器也会到顶</a><a href="index.html#mos" target="_blank" rel="noopener">24 用信号控制负载</a><a href="index.html#adc" target="_blank" rel="noopener">25 采样与量化</a><a href="index.html#logic" target="_blank" rel="noopener">26 信号怎样做判断？</a></nav>
+ <h2>先说出你的预测</h2><p>先把滤波器设在截止频率，观察相位。进入「采样与量化」，固定 7 Hz 余弦。</p><div class="write"></div>
+ <h2>动手验证</h2><p>只改采样率或位数其中一项。对照绿色采样点和蓝线，比较电压分辨率与可识别频率。</p>
+ <table><thead><tr><th>采样率 / 位数</th><th>采样间隔</th><th>每格 / mV</th><th>折叠后 / Hz</th></tr></thead><tbody><tr><td>10 Sa/s、4 位</td><td></td><td></td><td></td></tr><tr><td>10 Sa/s、10 位</td><td></td><td></td><td></td></tr><tr><td>30 Sa/s、10 位</td><td></td><td></td><td></td></tr></tbody></table>
+ <h2>用自己的话解释</h2><p>在采样之前加入低通滤波器能解决什么问题？为什么只把位数提高到 12 位也不能代替它？</p><div class="write"></div><div class="write"></div>
+ <details><summary>展开参考结果</summary><p>前两组的余弦样点都与 3 Hz 重合。第三组能分辨 7 Hz。4 位每格约 206.25 mV，10 位约 3.22 mV。提高位数减小量化间隔。采样前限制带宽才有助于避免带外信号折叠进来。</p></details>
+ <footer>仅做屏幕仿真。不要接入真实电源、仪器、医疗设备或人体。参数均为练习设定。</footer></article><article>
+ <header><b>Circuit Atlas</b>　工程　·　5 / 6</header>
+ <h1>同时看两根线，电流去哪了？</h1><nav><a href="index.html#modes" target="_blank" rel="noopener">27 差模与共模</a><a href="index.html#return" target="_blank" rel="noopener">28 共享回流电感</a><a href="index.html#stray" target="_blank" rel="noopener">29 寄生电容耦合</a></nav>
+ <h2>先说出你的预测</h2><p>进入「差模与共模」，固定频率。每组设置完成后都点 T/4，让瞬时读数与峰值系数相符。</p><div class="write"></div>
+ <h2>动手验证</h2><p>两根线都按向右为正，橙线向左为正。对照两根线的电流之和与外部回流。再比较短回流和绕行。</p>
+ <table><thead><tr><th>差模 / 每线共模</th><th>I₁ / mA</th><th>I₂ / mA</th><th>外部回流 / mA</th></tr></thead><tbody><tr><td>10 / 0 mA</td><td></td><td></td><td></td></tr><tr><td>0 / 5 mA</td><td></td><td></td><td></td></tr><tr><td>10 / 5 mA</td><td></td><td></td><td></td></tr></tbody></table>
+ <h2>用自己的话解释</h2><p>在 0.1 A 峰值、1 MHz 下，5 nH 和 50 nH 各有多少峰值压降？为什么不能仅凭这张图判定 EMC 是否合格？</p><div class="write"></div><div class="write"></div>
+ <details><summary>展开参考结果</summary><p>三组依次为 (10, −10, 0)、(5, 5, 10)、(15, −5, 10) mA。压降约 3.142 mV 与 31.42 mV。这里给定电流，合并外部路径，未计算辐射和标准测量链。</p></details>
+ <footer>仅做屏幕仿真。不要接入真实电源、仪器、医疗设备或人体。参数均为练习设定。</footer></article><article>
+ <header><b>Circuit Atlas</b>　综合设计　·　6 / 6</header>
+ <h1>用一条测量链控制机箱指示灯</h1><nav><a href="index.html#project" target="_blank" rel="noopener">30 设计机箱温度指示器</a></nav>
+ <h2>先说出你的预测</h2><p>打开综合设计。把分压、缓冲、RC、采样、故障判断、LED 依次指给同伴看。先预测，再查「设计复核」。</p><div class="write"></div>
+ <h2>动手验证</h2><p>先让温度、滤波和限流三项都满足，再依次看四种工况。改一次电容，对比噪声和温度阶跃。最后选「记一笔」保留参数。</p>
+ <table><thead><tr><th>工况</th><th>输出 / V</th><th>ADC 码</th><th>指示灯和故障状态</th></tr></thead><tbody><tr><td>25 °C</td><td></td><td></td><td></td></tr><tr><td>50 °C</td><td></td><td></td><td></td></tr><tr><td>探头开路</td><td></td><td></td><td></td></tr><tr><td>探头短路</td><td></td><td></td><td></td></tr></tbody></table>
+ <h2>用自己的话解释</h2><p>填写上拉电阻、点亮码上限、滤波电容、限流电阻。列出一个真实设备上还需要复核、在本模型里没有体现的因素。</p><div class="write"></div><div class="write"></div>
+ <details><summary>展开参考结果</summary><p>一组可行值为 10 kΩ、350、4.7 µF、330 Ω。25 °C 指示灭，50 °C 指示亮。开路和短路分别读 1023 和 0，均优先标记故障。可再考虑自热、器件公差以外的漂移、传感器安装或热惯性。</p></details>
+ <footer>仅做屏幕仿真。不要接入真实电源、仪器、医疗设备或人体。参数均为练习设定。</footer></article></html>

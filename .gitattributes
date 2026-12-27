@@ -1,0 +1,3 @@
+# Preserve the verified byte stream in sources and offline builds.
+* -text
+*.png binary

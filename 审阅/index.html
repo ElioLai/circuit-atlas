@@ -1,0 +1,2742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Circuit Atlas · 电子电路实验室</title>
+<style>*{box-sizing:border-box}
+:root{--blue:#0864dc;--ink:#122d4e;--text:#395673;--soft:#607792;--line:#dce6f1;--panel:#f5f9ff;--teal:#007767;--warm:#a84c09;color-scheme:light}
+html{scroll-padding-top:12px}
+body{margin:0;background:white;color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+#defs{display:block!important;position:absolute;overflow:hidden;pointer-events:none}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;border:1px solid var(--line);border-radius:10px;padding:6px 13px;background:white;color:var(--text);font-weight:500;cursor:pointer;line-height:1.4}
+button:hover,button.on{background:#edf5ff;color:var(--blue);border-color:#afd2ff}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.primary:hover{background:#055ac4}
+button.plain{color:var(--blue);border-color:transparent;background:transparent;padding-inline:6px}
+button.plain:hover{background:#f3f7ff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #5e9dfa;outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+svg{display:block;max-width:100%}
+button svg.icon,span svg.icon,.icon{flex:none;width:19px;height:19px;vertical-align:-4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,2vw,28px);line-height:1.3;letter-spacing:-.4px}
+h2{font-size:18px;line-height:1.45}
+h3{font-size:16px}
+small,.subtle{color:var(--soft);font-size:13px}
+.wrap{width:min(92%,1360px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.head,.brand,nav,.heading,.name,.pager,.sceneHead,#direction,.toolbar,.asideTitle,.line,footer,.modalBar,.readLabel,.lessonHead,#follow,.btns{display:flex;align-items:center;gap:12px}
+.line,.btns{flex-wrap:wrap;gap:8px}
+.head{height:68px}
+.brand{gap:11px;margin-right:auto}
+.brand svg{width:40px}
+.brand strong{font-size:21px;font-weight:710;color:#0d2440;letter-spacing:-.65px}
+.brand small{border-left:1px solid var(--line);padding-left:13px;margin-left:4px}
+.head button{border:0;white-space:nowrap;font-size:15px}
+.head button svg{color:var(--blue)}
+nav{gap:7px}
+#lang{padding:4px 0 4px 19px;margin-left:6px;border-left:1px solid var(--line);border-radius:0;font-size:14px}
+.heading{justify-content:space-between;padding-top:22px}
+#stage{color:var(--blue);font-size:14px;background:var(--panel);border:0;min-height:33px}
+#prev,#next{border:0;color:var(--blue);padding:6px 9px}
+.pager{gap:5px;flex:none}
+#question{margin:8px 0 15px;font-size:16px;color:var(--text)}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(410px,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.scene,aside{display:flex;flex-direction:column;min-width:0;padding:18px 22px}
+.scene{background:radial-gradient(ellipse at 50% 58%,#edf6ff 0,white 73%);justify-content:space-between}
+#direction{font-size:13px;gap:6px;color:var(--text)}
+#direction svg{color:var(--blue)}
+.sceneHead,.asideTitle,.readLabel,.lessonHead,#follow,footer{justify-content:space-between}
+.sceneHead{min-height:34px;flex-wrap:wrap;gap:6px}
+#view,.segment{display:flex;padding:3px;gap:2px;background:#eef3fa;border-radius:10px}
+#view:empty{display:none}
+#view button,.segment button{border:1px solid transparent;font-size:13px;background:transparent;padding:5px 10px;min-height:29px;border-radius:8px}
+#view button.on,.segment button.on{color:var(--blue);background:white;box-shadow:0 2px 6px #25467318}
+.surface{display:flex;justify-content:center;align-items:center;flex:1}
+#board{width:100%;max-height:clamp(330px,43vh,480px);touch-action:pan-y;cursor:grab;user-select:none;overflow:visible}
+#board.drag{cursor:grabbing}
+.hot{cursor:pointer;outline:none}
+.hot:hover>.hit,.hot:hover .hit,.hot:focus-visible .hit{stroke:#3388ee;stroke-width:2.8;stroke-dasharray:6 6;fill:#cce7ff33}
+.toolbar{align-self:center;border-radius:32px;background:white;padding:6px 12px 6px 7px;gap:4px;box-shadow:0 3px 20px #1638661c;border:1px solid #e5ecf5}
+.toolbar button,.toolbar select{font-size:14px;border-radius:20px;padding:5px 10px;border:0;min-height:34px}
+.toolbar select{padding:3px;color:var(--blue)}
+.toolbar button.circle{width:37px;height:37px;border-radius:50%;padding:0}
+#guide{color:var(--blue);margin-left:1px;border-radius:0 24px 24px 0;border-left:1px solid var(--line);padding-left:14px}
+aside{border-left:1px solid var(--line);padding:18px 24px 20px;gap:13px;justify-content:center}
+.asideTitle{flex-wrap:wrap;gap:4px}
+#save{font-size:13px;border:0;padding:4px 6px;min-height:30px;color:var(--blue)}
+#results{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.read{min-width:74px;flex:1}
+.read b{display:block;font-size:clamp(16px,1.36vw,20px);line-height:1.45;white-space:nowrap}
+#chartbox{min-height:130px}
+#chart{width:100%;max-height:170px;overflow:visible}
+#key,#readline{display:flex;align-items:center;gap:2px 12px;flex-wrap:wrap;font-size:13px;justify-content:space-between;min-height:22px}
+#readline{font-size:12px;color:var(--soft)}
+#key:empty,#readline:empty,#tools:empty,#review:empty,#feedback:empty,#follow:empty{display:none}
+#tools{display:flex;gap:5px;flex-wrap:wrap;font-size:13px}
+#tools button{padding:5px 10px;min-height:31px}
+#controls{display:grid;gap:10px}
+label.field,#timebox label{display:grid;grid-template-columns:minmax(75px,auto) minmax(60px,1fr) minmax(69px,auto);align-items:center;gap:12px;font-size:14px}
+.field output,#stamp{font-weight:600;font-size:14px;color:var(--blue);text-align:right}
+input[type=range]{cursor:pointer;width:100%;margin:0;min-width:0;height:26px;accent-color:var(--blue)}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:14px}
+.choice .segment{flex-wrap:wrap}
+.choice select{font-size:14px;min-width:122px;padding:5px 12px}
+#feedback,.callout{font-size:14px;color:#254765;padding:12px 15px;border-radius:11px;background:var(--panel);line-height:1.75}
+#feedback b,.callout b{color:#114d98}
+#feedback .good{color:var(--teal)}
+#feedback .warm{color:var(--warm)}
+.kids .read b{font-size:22px}
+.kids #controls{gap:14px}
+.kids .choice,.kids #feedback{font-size:16px}
+.kids .segment button{font-size:15px;padding:8px 14px;min-height:39px}
+.kids .scene{background:radial-gradient(ellipse at 60% 60%,#edf6ff,white 75%)}
+.kids aside{gap:21px}
+.kids #results{padding:9px 0}
+.kids .read{padding:12px 15px;border:1px solid #e3ebf5;border-radius:14px;min-width:100px}
+.kids .read small{font-size:14px}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:20px 0 16px}
+.learn section+section{padding-left:32px;border-left:1px solid var(--line)}
+.learn h3,.lessonHead{display:flex;align-items:center;gap:7px}
+.learn h3,.learn svg.icon,.blue{color:var(--blue)}
+.learn p{margin:8px 0 11px}
+.learn button{font-size:14px}
+.learn .line{margin-bottom:8px}
+.explain{font-size:14px;color:var(--text);line-height:1.7}
+.good,.success{color:var(--teal)}span.success{display:inline-flex;align-items:center;gap:4px}
+ #designPlot{max-height:290px;width:100%;margin-top:12px}
+ #designValues{font-size:14px;margin-top:8px}
+ #miniPanel{margin:14px 0;padding:12px 16px;display:grid;gap:12px;border:1px solid var(--line);border-radius:14px}
+ #miniPanel svg{max-height:155px;width:100%}
+ .meterOptions .segment{margin:0!important}
+ .meterOptions{margin-bottom:10px}
+ .assembly{margin:8px auto;max-height:48dvh;width:100%;touch-action:pan-y;user-select:none}
+ .pin{cursor:pointer;outline:none}.pin:hover circle:nth-child(2),.pin:focus-visible circle:nth-child(2){stroke:#dd8527;stroke-width:6}
+ .kitFlow{animation:lead .3s infinite linear}@keyframes lead{to{stroke-dashoffset:-24}}
+ .kids #tools button{font-size:15px;min-height:38px;padding:7px 15px}
+ .kids:has(#wireKit) aside{gap:14px}
+.bad{color:var(--warm)}
+button.good{background:#ebfaf5;border-color:#9ed7c9}
+button.bad{background:#fff5e9;border-color:#efceae}
+#follow{padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+#follow button{color:var(--blue);border:0}
+footer{border-top:1px solid var(--line);padding:13px 0;color:var(--soft);font-size:13px;gap:4px;flex-wrap:wrap}
+footer button{font-size:13px}
+dialog{border:1px solid var(--line);border-radius:21px;color:inherit;max-width:94vw;width:690px;max-height:90dvh;padding:0;box-shadow:0 18px 60px #142f5930}
+dialog::backdrop{background:#10243e55;backdrop-filter:blur(2px)}
+body:has(dialog[open]){overflow:hidden}
+.modalBar{position:sticky;top:0;z-index:3;padding:15px 22px;background:white;border-bottom:1px solid var(--line)}
+.modalBar button{border:0;padding:6px}
+#close{margin-left:auto}
+#content{padding:19px 24px 25px}
+#content p{margin:12px 0;line-height:1.85}
+#content .segment{margin:0 0 14px;flex-wrap:wrap;width:max-content;max-width:100%}
+#content .segment button{font-size:14px}
+#content details{border:1px solid var(--line);border-radius:13px;margin-top:10px;padding:10px 14px}
+#content summary{cursor:pointer;color:var(--ink);font-weight:600;padding:4px 0}
+summary small{font-weight:400;margin-left:9px}
+.courseRow{display:flex;gap:12px;width:100%;justify-content:flex-start;font-size:14px;border:0;padding:10px 12px;margin-top:3px;text-align:left}
+.courseRow small{color:var(--soft)}
+.courseRow svg{margin-left:auto;color:var(--blue)}
+#content input[type=search]{width:100%;border-radius:10px;border:1px solid #b8cce4;padding:10px 12px}
+.partGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.partGrid button{flex-direction:column;padding:9px 4px;font-size:14px}
+.partArt{width:100%;max-width:120px;height:61px}
+.detailArt{width:100%;height:125px;background:#f4f8fe;border-radius:16px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:10px 19px;color:white;background:#183951;border-radius:12px;box-shadow:0 4px 15px #0a224624;pointer-events:none;max-width:88vw;z-index:5}
+#toast:empty{display:none}
+.record{padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.record p{margin:5px 0!important}
+#review{border:1px solid var(--line);border-radius:16px;margin:15px 0;padding:16px 20px}
+#review details{margin-top:10px}
+#review summary{cursor:pointer}
+.designGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.designGrid>div{padding:12px;border-radius:10px;background:var(--panel);font-size:14px}
+.truth{width:100%;border-collapse:collapse;text-align:center;font-size:14px}
+.truth td,.truth th{padding:4px;border-bottom:1px solid var(--line)}
+.truth tr.on{color:var(--blue);background:var(--panel);font-weight:600}
+@media(max-width:1080px){
+ .wrap{width:95%}.brand small{display:none}.scene,aside{padding:15px}.bench{grid-template-columns:minmax(0,1.25fr) minmax(370px,1fr)}
+ .toolbar button,.toolbar select{font-size:13px;padding:5px 7px}
+}
+@media(max-width:850px){
+ .head{height:56px;gap:6px}.head button{font-size:13px;padding:4px 7px;gap:5px}
+ .brand{gap:6px}.brand strong{font-size:18px}.brand svg{width:32px}
+ .wrap{width:94%}.bench{grid-template-columns:1fr}.scene{padding:13px}aside{border-left:0;border-top:1px solid var(--line);gap:12px;padding:16px}
+ #board{max-height:345px}#chart{max-height:205px}.heading{padding-top:14px}
+ .designGrid{grid-template-columns:1fr}.learn{gap:20px}.learn section+section{padding-left:20px}
+ #question{font-size:15px;margin:5px 0 12px}
+}
+@media(max-width:670px){
+ .head nav button{flex-direction:column;padding:3px 4px;font-size:11px;gap:1px}
+ nav{gap:5px}#lang{font-size:13px;margin:0;padding:3px 4px 3px 9px}#lang svg{display:none}
+ .name,.pager,.heading{gap:4px}.name{flex-wrap:wrap;align-items:center;gap:5px 9px}
+ #prev,#next{padding:4px;min-width:30px;gap:0}
+ #prev span,#next span{display:none}
+ #stage{padding:4px 7px;font-size:13px;min-height:29px}h1{font-size:20px}
+ .learn{grid-template-columns:1fr;padding:14px 0;gap:10px}.learn section+section{padding:13px 0 0;border-top:1px solid var(--line);border-left:0}
+ #direction{font-size:12px}#direction svg{width:16px}
+ .toolbar button,.toolbar select{padding:5px 7px;font-size:13px;gap:4px}
+ .toolbar{gap:2px;padding:4px 7px 4px 5px}
+ .toolbar button.circle{width:34px;height:34px}
+ #guide{padding-left:9px}#guide svg{width:17px}
+ #view button{padding:5px 8px}
+ .kids aside{gap:13px}.kids #results{padding:0}.kids .read b{font-size:19px}.kids .read{padding:8px 11px}
+ .kids #feedback,.kids .choice{font-size:15px}
+ .kids .segment button{padding:7px 11px;font-size:14px}
+ #controls{gap:9px}
+ #board{max-width:520px}
+ .read b{font-size:16px}#results{gap:7px}
+ #content{padding:14px}.modalBar{padding:10px 13px}
+ .partGrid{grid-template-columns:repeat(2,1fr)}
+ #content .segment button{font-size:13px;padding:6px 8px}
+ #feedback{padding:10px 12px}
+ .field output,#stamp{font-size:13px}
+ label.field,#timebox label{gap:7px;font-size:13px}
+ #follow{font-size:14px}#follow button{font-size:13px;padding:5px}
+ .bench{border-radius:16px}
+ #key{font-size:12px;gap:0 7px}
+}
+@media(max-width:405px){
+ .head nav{gap:2px}.brand strong{font-size:16px}.brand svg{width:25px}.brand{gap:4px}
+ .head nav button{padding:2px 3px}.head{gap:3px}#lang{padding:3px 3px 3px 6px;font-size:12px}
+ .scene{padding:10px}aside{padding:13px}.sceneHead{gap:2px}
+ .toolbar button{padding:4px 6px}.toolbar button svg.icon{width:16px}
+ .toolbar select{padding:3px}
+ .kids .segment button{padding:6px 9px}
+ #results .read{min-width:65px}
+ .read b{font-size:15px}
+ #view button{padding:4px 6px}
+}
+@media(max-width:360px){
+ .brand svg{display:none}.head nav button{font-size:10px}.toolbar button svg.icon:not(#play svg){display:none}
+ .kids .segment button{padding:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ header,.pager,button,.toolbar,#view,#toast,.hot .hit,#controls,#timebox{display:none!important}
+ .bench{display:block}.scene{max-height:340px}.surface{max-height:300px}#board{height:290px}
+ .wrap{width:100%}body:has(dialog[open]) main{display:none}
+ dialog[open]{display:block;position:static;max-height:unset;width:100%;max-width:100%;overflow:visible;box-shadow:none;border:0}
+ .record{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg id="defs" aria-hidden="true" width="0" height="0"></svg>
+<header>
+ <div class="wrap head">
+  <div class="brand"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 16Q12 -7 21 16T40 16" stroke="#0b6ff4" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="21" cy="16" r="3.6" fill="#0b6ff4"/></svg><strong>Circuit Atlas</strong><small id="subtitle"></small></div>
+  <nav>
+   <button id="map"></button><button id="parts"></button><button id="book"></button>
+  </nav>
+  <button id="lang"></button>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <div class="name"><button id="stage"></button><h1 id="title"></h1></div>
+  <div class="pager"><button id="prev"></button><button id="next"></button></div>
+ </div>
+ <div id="question"></div>
+ <section class="bench">
+  <article class="scene">
+   <div class="sceneHead"><span id="direction"></span><div id="view"></div></div>
+   <div class="surface"><svg id="board" viewBox="-10 -16 720 462" role="group"></svg></div>
+   <div class="toolbar">
+    <button id="play" class="primary circle"></button>
+    <select id="speed" aria-label="Speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <button id="angle"></button><button id="reset"></button>
+    <button id="guide"></button>
+   </div>
+  </article>
+  <aside>
+   <div class="asideTitle"><h2 id="indicator"></h2><button id="save"></button></div>
+   <div id="results"></div>
+   <div id="chartbox">
+    <div id="key"></div>
+    <svg id="chart" viewBox="0 0 400 155" role="img"></svg>
+    <div id="readline"></div>
+   </div>
+   <div id="tools"></div>
+   <div id="controls"></div>
+   <div id="timebox"><label><span id="timeLabel"></span><input type="range" min="0" max="10000" id="scrub"><output id="stamp"></output></label></div>
+   <div id="feedback"></div>
+  </aside>
+ </section>
+ <div id="review"></div>
+ <div class="learn">
+   <section id="predict"></section>
+   <section id="practice"></section>
+ </div>
+ <div id="follow"></div>
+ <footer><span id="notice"></span><button id="why"></button></footer>
+</main>
+<dialog id="panel">
+ <div class="modalBar"><button id="back"></button><h2 id="modalTitle"></h2><button id="close"></button></div>
+ <div id="content"></div>
+</dialog>
+<div role="status" id="toast" aria-live="polite"></div>
+<script>function solve(k,p){
+ const {R=1,C=100,F=1,D=0,M=0,L=0,P=0,A=.1}=p, tau=R*C*1e-6,fc=1/(2*Math.PI*tau),
+ f=k===1?fc*10**p.X:F*1e6,w=2*Math.PI*f,x=w*tau,gain=1/Math.hypot(1,x),phase=-Math.atan(x),
+ peak=k===3?w*L*1e-9*A:w*P*1e-12*5*1e3
+ function sample(u){
+ const a=4*Math.PI*u,s=Math.sin(a),c=Math.cos(a)
+ if(!k){
+ const e=Math.exp(-5*u),i=(p.off?-1:1)*5/R*e
+ return {y:[5*(p.off?e:1-e),i],flow:[i]}
+ }
+ if(k===1){
+ const i=5/R*x*gain*Math.cos(a+phase)
+ return {y:[5*s,5*gain*Math.sin(a+phase)],flow:[i]}
+ }
+ if(k===2)return {y:[(M+D)*s,(M-D)*s,2*M*s],flow:[(M+D)*s,(M-D)*s,2*M*s]}
+ return {y:[(k===3?A:5)*s,peak*c],flow:[k===3?A*s:peak*c]}
+ }
+ return {tau,fc,f,gain,phase,peak,sample,duration:k?2/f:5*tau,
+ scale:[[5,5/R],[5,5],[1,1,1].map(()=>Math.max(1,D+M,2*M)),[A,Math.max(.001,peak)],[5,Math.max(.001,peak)]][k],
+ flowMax:[5/R,5/R,20,A,Math.max(.001,peak)][k]}
+}
+
+
+;
+
+// SI units internally, except for the explicit units in the activity controls.
+// Each case is a closed-form exercise. No netlist solver or physical I/O.
+const TAU = 2 * Math.PI
+const par = (a,b) => (a === Infinity ? b : b === Infinity ? a : a*b/(a+b))
+const ntc = temp => 10000*Math.exp(3950*(1/(temp+273.15)-1/298.15))
+function adcCode(v,bits=10,ref=3.3){
+ const n=2**bits,raw=v/ref*n
+ // At an analytic transition the upper bin starts here. Compensate only
+ // sub-nanocode roundoff (e.g. cosine evaluated at an odd multiple of π/2).
+ const edge=Math.round(raw)
+ return Math.max(0,Math.min(n-1,Math.abs(raw-edge)<1e-10?edge:Math.floor(raw)))
+}
+const legacyIds=['rc','low','modes','return','stray']
+
+function circuit(id,p){
+ const {U,R,A,B,E,r,f,L,C,N,H}=p
+ if(id==='loop'||id==='link'){
+  const path = id==='loop' ? (p.s && p.w ? 0 : Infinity) : [Infinity,0,60,Infinity][p.mat]
+  const i=3/(30+path)
+  return {i,v:30*i,glow:(i/.1)**2,flow:[i],ref:.1}
+ }
+ if(id==='series'){
+  const i=[.05,0,.1][p.state], j=p.state===2?0:i
+  return {i,j,ga:(i/.1)**2,gb:(j/.1)**2,flow:[i,j],ref:.1}
+ }
+ if(id==='parallel'){
+  const i=.1*p.a,j=.1*p.b
+  return {i,j,ga:p.a,gb:p.b,flow:[i+j,i,j],ref:.2}
+ }
+ if(id==='charge'){
+  const i=U/30,q=i*p.sec
+  return {i,q,joules:q*U,glow:(i/.1)**2,flow:[i],ref:.1}
+ }
+ if(id==='ohm'){
+  const i=U/R
+  return {i,power:i*U,flow:[i],ref:.15}
+ }
+ if(id==='wire'){
+  // Resistivity in Ω·mm²/m. Three hypothetical samples at fixed temperature.
+  const rho=[.02,.1,.5][p.mat],res=rho*p.len/p.area,i=1/(1+res)
+  return {rho,res,i,v:i*res,flow:[i],ref:1}
+ }
+ if(id==='meters'||id==='network'){
+  const parallel=id==='network'&&p.conn
+  const res=parallel?par(A,B):A+B, i=U/res
+  const va=parallel?U:i*A,vb=parallel?U:i*B,ia=va/A,ib=vb/B
+  return {res,i,ia,ib,va,vb,v:[va,vb,U][p.probe??0],flow:parallel?[i,ia,ib]:[i],ref:.2}
+ }
+ if(id==='heat'){
+  const i=U/R,power=i*U,joules=power*p.sec
+  return {i,power,joules,wh:joules/3600,flow:[i],ref:.3}
+ }
+ if(id==='led'){
+  const i=p.rev?0:Math.max(0,U-p.vf)/R
+  return {i,vr:i*R,power:i*i*R,flow:[i],ref:.025}
+ }
+ if(id==='cell'){
+  const i=p.open?0:E/(R+r),v=E-r*i,power=v*i
+  return {i,v,power,loss:r*i*i,eff:i?v/E:null,flow:[i],ref:1.5}
+ }
+ if(id==='divider'){
+  const load=p.load?[Infinity,10000,2000][p.load]:Infinity
+  const low=par(B*1000,load),i=U/(A*1000+low),v=i*low,j=v/(B*1000)
+  return {i,v,j,h:v/load,v0:U*B/(A+B),req:1000*par(A,B),flow:[i,j,v/load],ref:.001}
+ }
+ if(id==='plates'){
+  const base=8.8541878128e-12*.01/.001,cap=base*p.er/p.gap
+  const q=p.iso?base*5:cap*5,v=q/cap
+  return {cap,q,v,energy:q*v/2,flow:[],ref:1}
+ }
+ if(id==='gen'){
+  const peak=N*.2*.01*TAU*f,rms=peak/Math.SQRT2
+  return {peak,rms,period:1/f,power:rms*rms/100,duration:2/f,ref:peak/100,
+   sample:u=>{const angle=2*TAU*u,v=peak*Math.sin(angle);return {angle,v,y:[v,1000*v/100],flow:[v/100]}}}
+ }
+ if(id==='xfmr'){
+  const ratio=N/100,v=6*ratio,ib=v/R,ia=ib*ratio,power=v*ib
+  return {v,ib,ia,power,ratio,duration:2/50,ref:Math.max(ia,ib)*Math.SQRT2,
+   sample:u=>{const t=Math.sin(2*TAU*u)*Math.SQRT2;return {y:[6*t,v*t],flow:[ia*t,ib*t]}}}
+ }
+ if(id==='rect'){
+  const drops=p.full?2:1,peak=Math.max(0,U-drops*.6)
+  return {peak,duration:2/50,ref:U/100,sample:u=>{
+   const v=U*Math.sin(2*TAU*u),out=Math.max(0,(p.full?Math.abs(v):v)-drops*.6)
+   const i=out/100,ia=Math.sign(v)*i
+   return {v,out,y:[v,out],flow:[ia,i,Math.max(ia,0),Math.max(-ia,0)]}
+  }}
+ }
+ if(id==='rlc'){
+  const l=L*1e-3,c=C*1e-9,f0=1/(TAU*Math.sqrt(l*c)),freq=f0*10**p.X,w=TAU*freq
+  const x=w*l-1/(w*c),z=Math.hypot(R,x),peak=1/z,phase=-Math.atan2(x,R)
+  return {f0,freq,phase,peak,z,quality:TAU*f0*l/R,duration:2/freq,ref:1/R,
+   sample:u=>{const a=2*TAU*u,i=peak*Math.sin(a+phase);return {y:[Math.sin(a),1000*i],flow:[i]}}}
+ }
+ if(id==='mos'){
+  const i=p.gate?5/(R+p.ron):0,v=5-i*R
+  return {i,v,power:i*v,load:i*i*R,flow:[i],ref:.5}
+ }
+ if(id==='amp'){
+  const gain=1+B/A,ideal=U*gain,out=Math.min(3.3,ideal),fb=out*A/(A+B)
+  const i=out/((A+B)*1000)
+  return {gain,ideal,out,fb,sat:ideal>3.3,flow:[i],ref:.001}
+ }
+ if(id==='sensor'){
+  const rt=ntc(p.temp),i=3.3/(rt+R*1000),v=i*rt
+  return {rt,i,v,code:adcCode(v),power:i*i*rt,flow:[i],ref:.0004}
+ }
+ if(id==='bridge'){
+  const left=1.65,right=3.3*B/(A+B),v=left-right,i=3.3/20000,j=3.3/(A+B)/1000
+  return {left,right,v,i,j,flow:[i+j,i,j],ref:.0005}
+ }
+ if(id==='adc'){
+  const alias=Math.abs(f-p.fs*Math.round(f/p.fs)),step=3.3/2**p.bits
+  const valueAtPhase=x=>1.65+1.5*Math.cos(TAU*x)
+  const value=t=>valueAtPhase(f*t)
+  const at=n=>{
+   // Fold the phase in integer sample coordinates before evaluating the cosine.
+   const phase=(n*f)%p.fs
+   const v=valueAtPhase(Math.min(phase,p.fs-phase)/p.fs)
+   const code=adcCode(v,p.bits)
+   return {v,code,mid:(code+.5)*step}
+  }
+  return {alias,step,duration:1,ref:1,at,sample:u=>{
+   const n=Math.floor(u*p.fs+1e-9),hit=at(n)
+   return {n,...hit,raw:value(u),y:[value(u),hit.mid],flow:[]}
+  }}
+ }
+ if(id==='logic'){
+  const on=p.kind===0?p.a*p.b:p.kind===1?Math.max(p.a,p.b):1-p.a*p.b
+  return {on,flow:[],ref:1}
+ }
+ if(id==='project')return projectModel(p)
+ const k=legacyIds.indexOf(id)
+ if(k<0)throw Error(id)
+ const pre=solve(k,p)
+ return {...pre,ref:pre.flowMax}
+}
+
+
+// Synthetic enclosure indicator. Limits below are teaching goals only.
+// Extreme values are monotonic at each end of the specified component intervals.
+function projectModel(p){
+ const rp=1000*p.pull,rf=10000,c=p.uf*1e-6,tau=rf*c
+ const tauLo=tau*.99*.90,tauHi=tau*1.01*1.10
+ const ripple=.1/Math.hypot(1,TAU*50*tauLo)
+ const settle=-Math.log(.05)*tauHi
+ const lowI=1.1/(p.lim*1.05),highI=1.5/(p.lim*.95)
+ function sense(t,k=1,j=1){
+  const rt=ntc(t)*k
+  return 3.3*rt/(rt+rp*j)
+ }
+ const coldMin=adcCode(sense(35,.95,1.01)-ripple)
+ const hotMax=adcCode(sense(45,1.05,.99)+ripple)
+ const checks=[hotMax<=p.cut&&p.cut<coldMin,ripple<=.01&&settle<=.4,lowI>=.003&&highI<=.006]
+ const v=[sense(25),sense(50),3.3,0][p.event],code=adcCode(v)
+ const fault=code<=5||code>=1018
+ const lit=!fault&&code<=p.cut
+ const ledI=lit?1.3/p.lim:0
+ return {v,code,fault,lit,ledI,checks,tau,ripple,settle,hotMax,coldMin,lowI,highI,
+  flow:[p.event===2?0:(3.3-v)/rp,ledI],ref:.01,sense}
+}
+
+
+
+;
+
+const stages=[
+ ['启蒙|Discover','让灯亮起来|Light it up','先看现象，跟着白点找回路。|Follow the dots around a loop.'],
+ ['初中|Foundations','从读数到欧姆定律|From meters to Ohm’s law','试着只变一个量，比较前后的读数。|Change one variable and compare.'],
+ ['高中|High school','测量、能量与感应|Measurement & induction','从多组数据推断参数，区分模型与实物。|Infer parameters and test assumptions.'],
+ ['大学入门|College','信号与电路设计|Signal circuits','从输入追到输出，找出电路能工作的范围。|Follow the signal and find its limits.'],
+ ['工程|Engineering','回流与电磁兼容|Return paths & EMC','从干扰现象判断应该追踪哪条路径。|Identify the path behind a disturbance.'],
+ ['综合设计|Design','机箱温度指示器|Enclosure indicator','用前面学到的元件，完成一条模拟测量链。|Build a simulated sensing chain.']
+]
+const course=[],labs={}
+function lab(stage,id,title,parts,fields,source){
+ const defaults={}
+ for(const [code,d] of Object.entries(fields))defaults[code]=d[1]
+ labs[id]={id,stage,title,parts:parts.split(' '),fields,defaults,source:source.split(' '),idx:course.length}
+ course.push(labs[id])
+}
+const input=(label,value,min,max,step,unit='')=>[label,value,min,max,step,unit]
+const choices=(label,value,list,values=null)=>[label,value,list,values||list.map((_,i)=>i)]
+const toggle=(label,value=1)=>choices(label,value,['断开|Open','闭合|Closed'])
+const voltage=(n=3)=>input('电压 U|Voltage U',n,0,9,.5,'V')
+const resistor=(n=100)=>input('电阻 R|Resistance R',n,20,300,10,'Ω')
+const pair={U:voltage(6),A:input('电阻 R₁|R₁',100,50,400,10,'Ω'),B:input('电阻 R₂|R₂',200,50,400,10,'Ω')}
+const rcPair={R:input('电阻 R|Resistance',1,.1,10,.1,'kΩ'),C:input('电容 C|Capacitance',100,1,500,1,'nF')}
+const mhz=input('频率 f|Frequency',1,.1,10,.1,'MHz')
+const logRatio=(sub)=>input(`频率比|Frequency ratio`,0,-2,2,.01,'× '+sub)
+
+lab(0,'loop','点亮小灯泡|Light the bulb','cell switch lamp wire',{
+ s:toggle('开关|Switch'),w:choices('回来的线|Return wire',1,['拔开|Unplug','接好|Connect'])
+},'dc')
+lab(0,'link','什么能接通电路？|Which material works?','cell wire lamp resistor',{
+ mat:choices('把它放进缺口|Bridge the gap',0,['空着|Gap','铜片|Copper','石墨|Graphite','橡皮|Eraser'])
+},'res')
+lab(0,'series','两盏灯排成一队|Two bulbs in series','cell lamp wire switch',{
+ state:choices('第二盏灯|Second bulb',0,['装上|In place','取下|Remove','换成线|Use wire'])
+},'dc')
+lab(0,'parallel','两盏灯各走一条路|Parallel paths','cell lamp switch junction',{
+ a:toggle('左灯 A|Bulb A'),b:toggle('右灯 B|Bulb B')
+},'dc')
+lab(1,'charge','一秒通过多少电荷？|Charge per second','cell lamp wire resistor',{
+ U:input('电压 U|Voltage',3,0,3,.3,'V'),sec:input('观察时间|Duration',5,1,20,1,'s')
+},'res')
+lab(1,'meters','电流表和电压表|Reading meters','ammeter voltmeter cell resistor',{
+ probe:choices('电压表接在哪？|Voltmeter across',0,['R₁','R₂','电源|Source']),U:voltage(6),A:pair.A,B:pair.B
+},'meter dc')
+lab(1,'ohm','欧姆定律|Ohm’s law','resistor rheostat cell ammeter voltmeter',{
+ U:voltage(),R:resistor()
+},'res')
+lab(1,'network','串联分压，并联分流|Series & parallel','resistor junction cell',{
+ conn:choices('接法|Connection',0,['串联|Series','并联|Parallel']),...pair
+},'dc')
+lab(1,'heat','电功率和发热|Power and heat','cell resistor load',{
+ U:voltage(6),R:resistor(),sec:input('通电时间|Run time',60,0,600,10,'s')
+},'res')
+lab(1,'led','给指示灯选电阻|Protect an LED','led diode resistor cell',{
+ rev:choices('方向|Polarity',0,['正向|Forward','反向|Reverse']),U:voltage(5),
+ R:input('限流 R|Limit R',100,50,1000,10,'Ω'),vf:input('导通压降|Forward drop',2,1.6,3.2,.1,'V')
+},'led diode')
+lab(2,'wire','测一段导线的电阻率|Measure resistivity','wire resistor ammeter voltmeter',{
+ mat:choices('样品|Specimen',1,['甲|A','乙|B','丙|C']),len:input('长度 ℓ|Length',2,.5,10,.5,'m'),area:input('截面积 S|Area',.5,.1,2,.1,'mm²')
+},'res')
+lab(2,'cell','电动势与内阻|EMF & internal resistance','cell resistor load voltmeter ammeter',{
+ open:choices('负载开关|Load',0,['接入|Closed','断开|Open']),R:input('负载 R|Load R',10,1,30,1,'Ω'),
+ E:input('电动势 E|EMF E',6,1,9,.5,'V'),r:input('内阻 r|Internal r',2,.5,8,.5,'Ω')
+},'dc')
+lab(2,'divider','分压器接上负载后|A loaded divider','resistor load junction voltmeter',{
+ load:choices('输出负载|Output load',0,['空载|Open','10 kΩ','2 kΩ']),
+ U:voltage(6),A:input('上臂 R₁|Top R₁',10,1,30,1,'kΩ'),B:input('下臂 R₂|Bottom R₂',10,1,30,1,'kΩ')
+},'dc meter')
+lab(2,'plates','电容器里存了什么？|Charge and energy','cap cell switch',{
+ iso:choices('充电后|After charging',0,['接着电源|Connected','切断电源|Isolated']),
+ gap:input('板间距 d|Spacing',1,1,5,.5,'mm'),er:choices('相对介电常数|Relative permittivity',1,['1','3'],[1,3])
+},'capacitor energy')
+lab(2,'rc','电容的充放电|RC step response','cap resistor cell',{
+ off:choices('阶跃|Step',0,['充电|Charge','放电|Discharge']),...rcPair
+},'smu dc')
+lab(2,'gen','转动线圈产生交流|Generate AC','generator ac coil load',{
+ f:input('每秒转数|Turns per second',5,1,20,1,'Hz'),N:input('线圈匝数 N|Turns N',50,10,100,10)
+},'faraday ac')
+lab(2,'xfmr','变压器能放大功率吗？|Transformer power','xfmr coil ac load',{
+ N:input('次级匝数|Secondary turns',50,25,200,25),R:input('负载 R|Load R',100,50,300,10,'Ω')
+},'ac')
+lab(2,'sensor','把温度变成电压|Temperature to voltage','ntc resistor voltmeter adc',{
+ temp:input('温度 T|Temperature',25,0,80,1,'°C'),R:input('上拉电阻|Pull-up R',10,1,30,1,'kΩ')
+},'ntc dc')
+lab(3,'rect','交流变成单向电流|Rectification','diode bridgeD ac load',{
+ full:choices('整流|Rectifier',0,['半波|Half wave','全桥|Full bridge']),U:input('输入峰值|Peak voltage',5,.5,10,.1,'V')
+},'diode full')
+lab(3,'low','RC 低通滤波器|RC low-pass filter','cap resistor ac',{
+ ...rcPair,X:logRatio('fc')
+},'filter')
+lab(3,'rlc','RLC 串联谐振|Series resonance','resistor coil cap ac',{
+ R:input('电阻 R|Resistance',100,10,500,10,'Ω'),L:input('电感 L|Inductance',10,1,50,1,'mH'),
+ C:input('电容 C|Capacitance',100,10,500,10,'nF'),X:logRatio('f₀')
+},'rlc ac')
+lab(3,'bridge','用电桥找微小变化|Balance a bridge','bridge resistor voltmeter junction',{
+ A:input('右上 R₃|Upper R₃',10,8,12,.01,'kΩ'),B:input('右下 R₄|Lower R₄',10.2,8,12,.01,'kΩ')
+},'bridge dc')
+lab(3,'amp','放大器也会到顶|Gain and clipping','opamp resistor reference',{
+ U:input('输入 Vin|Input',.5,0,2,.05,'V'),A:input('接地 Rg|Ground Rg',10,1,30,1,'kΩ'),B:input('反馈 Rf|Feedback Rf',10,1,100,1,'kΩ')
+},'amp')
+lab(3,'mos','用信号控制负载|MOSFET switch','mos load resistor cell',{
+ gate:choices('栅极状态|Gate drive',1,['关断|Off','充分导通|Fully on']),
+ R:input('负载 R|Load R',20,5,100,1,'Ω'),ron:input('导通电阻|On resistance',.5,.1,5,.1,'Ω')
+},'mos')
+lab(3,'adc','采样与量化|Sampling & quantization','adc clock ac reference',{
+ f:input('信号频率|Signal',7,1,20,1,'Hz'),fs:input('采样率|Sample rate',10,4,60,1,'Sa/s'),bits:input('位数|Bits',4,2,12,1,'bit')
+},'adc alias')
+lab(3,'logic','信号怎样做判断？|Logic gates','logic switch led',{
+ kind:choices('逻辑门|Gate',0,['与 AND|AND','或 OR|OR','与非 NAND|NAND']),
+ a:choices('输入 A|Input A',1,['0','1']),b:choices('输入 B|Input B',0,['0','1'])
+},'logic')
+lab(4,'modes','差模与共模|Differential & common mode','port load reference junction',{
+ D:input('差模峰值|DM peak',10,0,20,1,'mA'),M:input('每线共模|CM per wire',0,0,10,1,'mA'),F:mhz
+},'modes')
+lab(4,'return','共享回流电感|Shared return inductance','coil load current reference',{
+ A:input('电流峰值|Peak current',.1,.01,.5,.01,'A'),L:input('回流电感|Return L',10,0,100,1,'nH'),F:mhz
+},'return')
+lab(4,'stray','寄生电容耦合|Stray capacitance','parasitic ac reference',{
+ P:input('寄生电容|Stray C',10,0,100,1,'pF'),F:mhz
+},'stray')
+lab(5,'project','设计机箱温度指示器|Design a temperature indicator','ntc resistor opamp cap adc logic led',{
+ event:choices('工况|Case',0,['25 °C','50 °C','探头开路|Open','探头短路|Short']),
+ pull:choices('上拉 R|Pull-up R',10,['4.7 kΩ','10 kΩ','22 kΩ'],[4.7,10,22]),
+ cut:input('点亮码上限|Trip code',500,50,900,5),
+ uf:choices('滤波 C|Filter C',1,['0.1 µF','1 µF','4.7 µF','10 µF','22 µF','47 µF'],[.1,1,4.7,10,22,47]),
+ lim:choices('限流 R|LED R',150,['150 Ω','220 Ω','270 Ω','330 Ω','470 Ω','680 Ω'],[150,220,270,330,470,680])
+},'ntc filter adc led')
+
+
+;
+const lessons=[
+[
+'电阻加倍，在原来的 100 µs 时刻，充电电压会怎样？|升高|降低|原来为 3.161 V。R 从 1 增至 2 kΩ，C 保持 100 nF，τ 变成 200 µs。同一时刻只走完半个 τ，电压约 1.967 V。最终仍趋向 5 V。',
+'左侧为理想电压源，上方 R 限流，右侧 C 储能。沿上边向右定义正电流。放电从 5 V 开始，把源置零相当于短接，电流反向。',
+'拖时间到 0.2、1、5 τ，比较电流和 Vc。白点表示约定电流，电子漂移方向相反。每次重播重新初始化，忽略开关过渡。',
+'电容两端电压逐渐接近电源，电阻上剩下的电压越来越小，电流也随之变小。',
+'由 i = C dVc/dt = (Vs − Vc)/R 得 Vc = Vs + (V₀ − Vs)exp(−t/RC)。τ = RC，Ω·F = s。充电 V₀ = 0，放电 V₀ = 5 V。',
+'SMU Worksheet 7 的 RC 阶跃模型。忽略漏电、ESR 和源内阻。电容介质中对应位移电流，白点不代表自由电荷穿过绝缘层。',
+'若实测上升更慢，先核算源内阻与负载，再用最终变化量的 63.2% 定位 τ。记录 R、C 容差与探头输入电容，单独改变一个因素复核。'],
+[
+'截止频率处，5 V 峰值输入对应多大的输出峰值？|约 3.54 V|2.50 V|幅度是 1/√2，功率比在相同阻抗下才是 1/2。切回时域看 45° 滞后。',
+'源给出 5 V 峰值正弦，R 串联，取 C 两端电压。无额外负载。上边向右为正。',
+'切换 0.1、1、10 倍 fc。滑杆按对数调频，改 R 或 C 会保持频率比。频域光标跟随频率，时间滑杆只改变瞬时状态。',
+'变化越快，电容电压越难跟上，更多输入电压落在电阻上。',
+'H = 1/(1+jωRC)，fc = 1/(2πRC)，ω = 2πf。增益为 20 log₁₀|H| dB，相位为 −atan(ωRC)。i = C dVc/dt。',
+'W&L RC filters 图 1 的一阶拓扑，按复阻抗分压推导。正弦稳态，无启动瞬态。实际电容自谐振附近不能沿用理想模型。',
+'对比 fc 与 10 fc，记录实际 Hz 和幅相。若带宽偏低，先加入探头电容估算，再复核负载并联对直流增益的影响。'],
+[
+'差模 10 mA 叠加每线共模 5 mA，同时套住两线会看到多少峰值？|零|10 mA|两线系数为 +15 和 −5 mA，和为 10 mA。外部路径承担回流。只夹一根无法分离两种模式。',
+'S 是等效激励端，Z 是终端。两线都以向右为正，橙线向左为正。箭头是参考方向，白点才是瞬时方向。I₂ 系数可为负。',
+'依次选差模、共模、叠加。在 T/4 暂停，代数相加蓝绿读数，核对橙线。灰色段只表示端口连接。',
+'一去一回的部分相互抵消。同向部分经机壳、参考面或寄生电容等其他路径返回。',
+'i₁ = (Iᴄ + Iᴅ)sin ωt，i₂ = (Iᴄ − Iᴅ)sin ωt。Σ = 2Iᴄ sin ωt。这里 Iᴄ 是每线共模峰值，两种激励同相。',
+'ADI Understanding Common-Mode Signals 的双线与外部回路概念。以电流守恒分解指定电流，未求解阻抗，也未预测辐射。多条外部支路合并成一条。',
+'明确探头包围哪些导体，若把外部回流也包入，总和可再次抵消。记录频点、参考方向与探头带宽。不同相位时改用复相量。'],
+[
+'固定 0.1 A、1 MHz，回流电感从 5 增到 50 nH，压降峰值如何变化？|变为 10 倍|不变|从 3.142 mV 增至 31.42 mV。电流过零时斜率最大，压降峰值也在这里。',
+'理想电流源穿过负载 Z，沿底边从右向左返回。灰线为高阻测量，ΔV 取电感右端减左端。',
+'在相同激励下比较短回流与绕行。两个按钮只是假设电感值，图形尺寸不参与计算。',
+'共用回流的一小段电感会把快速变化的电流转成参考端之间的电压差。',
+'i = Ipk sin ωt，ΔV = L di/dt = ωLIpk cos ωt。H·A/s = V。频率加倍，固定电流下压降也加倍。',
+'ADI MT-031 的共享回流阻抗示例。此处仅保留集总电感，忽略电阻、互感及分布效应，路径长度不能直接换算电感。',
+'对比敏感节点与源端的局部参考，记录回路面积与回流连续性。复核带宽和探测环路，区分公共阻抗耦合与磁场拾取。'],
+[
+'保持 5 V 峰值、1 MHz，寄生电容从 2 增至 20 pF 会怎样？|电流不变|电流增至 10 倍|峰值从 62.83 µA 增至 628.3 µA。绝缘隔断直流，快速变化的电场仍可耦合交流。',
+'左端给出相对参考面的电压。Cₚ 是导体到参考面的等效电容，底边代表理想回流。上边向右为正。',
+'在 0 和 T/4 比较电流，再改变 Cₚ 或频率。Cₚ = 0 时这条支路不再传递电流。',
+'两块导体即使互不接触，变化的电场也会引起两边电荷重新分布。',
+'i = Cₚ dv/dt = 2πf Cₚ Vpk cos ωt，F·V/s = A。此处电压直接施加于电容，电流超前 90°。',
+'ADI 隔离传输文章关于隔离栅电容的讨论。这里只算一条位移电流路径，不含实际回流阻抗、谐振与其他并行路径。',
+'比较改变重叠面积前后的等效电容与源波形。若模型不符，先检查跨电容的实际电压、边沿频谱与回流路径。此模型不能给出合规结论。']
+]
+const en=[
+['Double R at 100 µs. What happens to charging voltage?|Higher|Lower|At 100 nF, changing 1 to 2 kΩ doubles τ. At 100 µs the voltage drops from 3.161 to 1.967 V. Both approach 5 V.','Source at left, series resistor above, capacitor at right. Positive current goes right along the top. Discharge starts at 5 V with the source shorted.','Compare 0.2, 1 and 5 τ. Dots show conventional current, opposite to electron drift. Each replay resets initial conditions.','Less voltage remains across R as C charges, so current falls.','i = C dVc/dt = (Vs − Vc)/R. Vc = Vs + (V₀ − Vs)exp(−t/RC). Ω·F = s. V₀ is 0 or 5 V.','SMU Worksheet 7. Ideal step, no leakage, ESR or source impedance. Dots do not depict free charges crossing the dielectric.','Check source and load impedance. Locate 63.2% of the final change and compare τ with tolerances and probe capacitance.'],
+['At cutoff with 5 V peak input, what is the peak output?|3.54 V|2.50 V|Amplitude is 1/√2. Half power assumes equal impedances. Check the 45° lag in time view.','5 V peak sine through R. Output across unloaded C. Positive current goes right at top.','Select a frequency ratio. R and C changes preserve this ratio. The gain cursor tracks frequency only.','Faster changes leave more voltage across R.','H = 1/(1+jωRC), fc = 1/(2πRC), ω = 2πf. Gain = 20 log₁₀|H| dB, phase = −atan(ωRC). i = C dVc/dt.','W&L RC filters Fig. 1. Steady-state voltage divider. Invalid near capacitor self-resonance.','Compare gain and phase at fc and 10 fc. Check probe loading and DC gain.'],
+['10 mA DM plus 5 mA CM per line. Peak sum?|Zero|10 mA|+15 and −5 mA sum to 10 mA. A single wire mixes both modes.','S and Z are source and load ports. Both wires reference right, external return references left. Arrows are references. Dots show instantaneous direction.','Pause at T/4 and sum blue and green. Grey links denote ports only.','Opposite currents cancel. Equal currents return via chassis, planes or stray capacitance.','i₁,₂ = (Iᴄ ± Iᴅ)sin ωt. Σ = 2Iᴄ sin ωt. In-phase drives, CM per wire.','ADI Understanding Common-Mode Signals. Prescribed currents with a lumped external return. No radiation prediction.','Record enclosed wires and probe bandwidth. Including the external return can cancel the sum. Use phasors for phase differences.'],
+['5 to 50 nH at 0.1 A and 1 MHz. Peak voltage?|10 times|Same|3.142 to 31.42 mV. Maximum slope occurs at zero current.','Current source drives Z. Return runs right to left. Grey high-impedance sense measures right minus left.','Compare short and detour at constant drive. L values are illustrative.','Shared inductance converts current changes to reference shifts.','i = Ipk sin ωt. ΔV = L di/dt = ωLIpk cos ωt. H·A/s = V.','ADI MT-031. Lumped L only. No resistance, mutual inductance or wave effects.','Check local references, path continuity, probe loop area and bandwidth before attributing pickup to shared impedance.'],
+['2 to 20 pF at 5 V peak and 1 MHz. Current?|Same|10 times|62.83 to 628.3 µA. Insulation can couple AC.','Cₚ couples a driven conductor to an ideal reference return. Positive current goes right at top.','Compare zero and T/4. Try zero capacitance.','Changing fields redistribute charge without direct contact.','i = Cₚ dv/dt = 2πf Cₚ Vpk cos ωt. F·V/s = A. Current leads by 90°.','ADI isolated data transmission article. One path only, no resonance or return impedance.','Check actual capacitor voltage, edge spectrum and parallel paths. No compliance prediction.']]
+
+
+;
+
+// A prediction has a reproducible example. A separate goal needs a manual edit.
+function teach(id,prompt,quiz,example,goal,pass,hint,intuition,equation,review){
+ Object.assign(labs[id],{prompt,quiz,example,goal,pass,hint,intuition,equation,review})
+}
+const near=(a,b)=>Math.abs(a-b)<1e-8
+teach('loop','点一下上方开关，再把下面的线拔开。|Tap the top switch. Then unplug the bottom wire.',
+ ['开关合上了，下面的线没接好，灯会亮吗？|Switch closed but return lead unplugged. Will it light?','会亮|Yes','不会亮|No',1,
+ '电流需要走完一圈。只有去的路，灯泡不会一直亮。|A steady current needs a complete path back to the battery.'],
+ {s:1,w:0},'让灯熄灭，再让它重新亮起来。|Turn the bulb off, then light it again.',
+ (p,m,h)=>h.dark&&m.i>0,'先点开关，再点一次。也可以拔下再接好回路线。|Tap the switch twice, or unplug and reconnect the wire.',
+ '电池提供能量。沿白点从正极出发，经过开关和灯泡，最后回到负极。灯泡把电能变成光和热，电荷没有被吃掉。|Trace the external path from + through the switch and bulb to −. The bulb changes electrical energy into light and heat. Charge keeps moving.',
+ '闭合时 I = U/R = 3 V ÷ 30 Ω = 0.1 A。断开时 I = 0。白点方向按正电荷定义，金属中的电子漂移方向相反。灯丝用定值电阻近似。|Closed: I = 3 V / 30 Ω = 0.1 A. Open: I = 0. Electrons in metal drift opposite to conventional current. Fixed filament resistance.',
+ '灯不亮时先看开关，再沿整圈找断点。试试同时断开两处，只修好其中一处。|Open both gaps. Repair one at a time and trace the remaining break.')
+teach('link','把不同材料放进缺口，看看灯光有什么变化。|Put a material in the gap and watch the light.',
+ ['铅笔芯里的石墨能让灯亮吗？|Can graphite pass current?','能，可能暗一点|Yes, more dimly','完全不能|No',0,
+ '石墨也能导电。这一块石墨比铜片更难让电流通过。|Graphite conducts. This sample resists current more than copper.'],
+ {mat:2},'找到能让灯亮的两种材料。|Find both conducting materials.',
+ (p,m,h)=>h.copper&&h.graphite,'先选铜片，再试石墨。看两次亮度。|Compare copper and graphite.',
+ '绝缘体在这个实验里几乎没有电流通过。导体也会阻碍电流，阻碍越大，灯泡得到的功率越小。|Insulators conduct negligibly here. A resistive link reduces power in the lamp.',
+ '示例把铜片当成 0 Ω，石墨段取 60 Ω，空隙与橡皮按开路算。I = 3/(30 + R) A。真实电阻还取决于尺寸、接触和温度。|Illustrative links: copper 0 Ω, graphite 60 Ω, gap and rubber open. I = 3/(30 + R) A. Dimensions, contacts and temperature matter.',
+ '能导电不代表电阻完全相同。比较材料时，尽可能保持长度、粗细和接触方式相同。|Compare specimens of equal geometry and contact conditions.')
+teach('series','拿掉第二盏灯，看看第一盏会怎样。|Remove the second bulb. Watch the first.',
+ ['两盏灯排在同一条路上，拿走 B，A 怎么样？|Remove B from the single path. What happens to A?','更亮|Brighter','也灭了|Goes out',1,
+ '拿掉 B 会留下缺口。用线代替 B 才能让 A 重新发亮。|Removing B leaves a break. Replacing it with a wire restores the circuit.'],
+ {state:1},'让 A 亮、B 不亮，保持一条完整的路。|Light A alone with a complete path.',
+ p=>p.state===2,'把第二盏灯换成一段线。|Replace B with a wire.',
+ '串联只有一条路。两盏相同的灯一样亮，没有谁先拿走电流。|A series circuit has one path. Identical bulbs carry the same current.',
+ '两只 30 Ω 串联，电流 50 mA，每盏 75 mW。只剩一盏时电流 100 mA，功率 300 mW。亮度按功率定性显示。|Two 30 Ω bulbs draw 50 mA and dissipate 75 mW each. One draws 100 mA and dissipates 300 mW. Light is qualitative.',
+ '图里替换的是一盏灯，另一盏仍在回路里。不要把这一步理解成直接连接电源两极。|One load remains in the circuit. Do not bridge a power source.')
+teach('parallel','分别控制 A 和 B，看看哪里还有白点。|Switch each branch and follow the moving dots.',
+ ['关掉 A，B 还会亮吗？|If A is off, will B stay on?','会|Yes','不会|No',0,
+ 'B 有自己的路。回到电池前，两条路会合在一起。|B has its own path. The two paths join before returning.'],
+ {a:0,b:1},'先只亮 A，再只亮 B，顺序不限。|Light each lamp by itself, in either order.',
+ (p,m,h)=>h.left&&h.right,'先断开一边，合上它，再断开另一边。|Open one side, reconnect it, then open the other.',
+ '并联的两条支路接在同一对点上。关掉一条，另一条仍能走完一圈。|The branches share two nodes. Each has its own complete path.',
+ '理想 3 V 电源下，每个闭合支路 I = 3/30 = 0.1 A。干路电流 I = IA + IB。忽略电池内阻，所以另一盏的功率不变。|At 3 V each closed 30 Ω branch draws 0.1 A. Total I = IA + IB. Ideal source, no internal loss.',
+ '如果实际电源同时带两盏灯时都变暗，可能是电源端电压下降。后面会用内阻来解释。|If both dim under load, check source voltage droop in the EMF lab.')
+teach('charge','先只改变时间。电流和通过的电荷量，哪一个跟着变？|Change only the duration. Does current or total charge change?',
+ ['每秒通过 0.1 库仑，过了 5 秒，共通过多少电荷？|At 0.1 coulomb per second, how much passes in 5 seconds?','0.1 C','0.5 C',1,
+ '电流说明每秒通过多少，电荷量是这段时间的总数。0.1 × 5 = 0.5 库仑。|Current measures charge per second. Total charge is 0.1 × 5 = 0.5 coulomb.'],
+ {U:3,sec:5},'保持 3 V，调时间让 1 库仑通过观察线。|At 3 V adjust time until one coulomb passes.',
+ (p,m)=>p.U===3&&near(m.q,1),'100 mA = 0.1 A，即每秒 0.1 库仑。试试 10 秒。|100 mA is 0.1 A, or 0.1 coulomb per second. Try 10 seconds.',
+ '电流像路口每秒通过多少人。电压告诉我们每一份电荷能转移多少能量。电阻让电流更难通过。白点只表示流动方向，不能直接当作一个个库仑来数。|Think of people passing a gate each second. Voltage gives energy per charge. Resistance limits flow. Dots show direction, not individual coulombs.',
+ '电流 I = Q/t，1 安培 A = 1 库仑 C/秒 s。电压 U = W/Q，1 伏特 V = 1 焦耳 J/库仑 C。这里用固定的 30 Ω 灯丝，稳态电流 I = U/30 Ω。|Current I = Q/t. 1 A = 1 C/s. Voltage U = W/Q. 1 V = 1 J/C. Model filament 30 Ω, steady I = U/30 Ω.',
+ '在同一个回路换一个观察点，稳态时相同时间内流过的电荷量一样。灯把电能变成光和热，没有消耗掉电荷。|Move the observation point along the same loop. Equal time gives equal charge in steady state. Energy changes form without using up charge.')
+teach('meters','电流表在回路中，试着把电压表移到不同位置。|Move the voltmeter while the ammeter stays in series.',
+ ['100 Ω 与 200 Ω 串联接 6 V，哪只电阻的电压大？|100 Ω and 200 Ω in series at 6 V. Which has the greater drop?','100 Ω','200 Ω',1,
+ '电流都是 20 mA，所以两处分别是 2 V 和 4 V，加起来等于 6 V。|The same 20 mA produces 2 V and 4 V. The drops add to 6 V.'],
+ {probe:1},'在 6 V、100 Ω、200 Ω 下，依次读出三处电压。|Read all three voltages at 6 V with 100 Ω and 200 Ω.',
+ (p,m,h)=>h.probes?.size===3,'先重置，分别点 R₁、R₂ 和电源。|Reset, then select R₁, R₂ and Source.',
+ '电流表像在路中计数。电压表比较两个点的电势。图中细线连接电压表，理想情况下不分走电流。|An ammeter counts flow in a path. A voltmeter compares two potentials and ideally draws no current.',
+ 'I = U/(R₁ + R₂)，U₁ = IR₁，U₂ = IR₂。1 A = 1000 mA。理想电流表内阻为 0，电压表内阻无穷大。|I = U/(R₁ + R₂), U₁ = IR₁, U₂ = IR₂. 1 A = 1000 mA. Ideal meters: zero series and infinite parallel resistance.',
+ '电流挡并在电源两端会形成低阻通路。此处只允许合适的虚拟表位。高阻电路还要考虑电压表的负载效应。|A current input across a supply is a low-resistance path. Only valid virtual positions are offered. Check voltmeter loading in high-impedance circuits.')
+teach('ohm','固定一个量，看另一只滑杆怎样改变电流。|Hold one setting fixed and change the other.',
+ ['电压不变，电阻加倍，电流会怎样？|At fixed voltage, double the resistance. The current…','减半|Halves','加倍|Doubles',0,
+ '3 V 接 100 Ω 是 30 mA。换成 200 Ω 就是 15 mA。|3 V across 100 Ω gives 30 mA. At 200 Ω it gives 15 mA.'],
+ {U:3,R:200},'保持 3 V，把电流调到 20 mA。|Set 20 mA at 3 V.',
+ (p,m)=>p.U===3&&near(m.i,.02),'20 mA 是 0.020 A。用 3 ÷ 0.020 算出 150 Ω。|3 V / 0.020 A = 150 Ω.',
+ '电压描述两点间每单位电荷的能量差。电阻越大，同样电压下的电流越小。图中直线越陡，电阻越小。|Voltage is an energy difference per charge. More resistance gives less current at the same voltage. A steeper I–U line means lower resistance.',
+ 'I = U/R，U 用伏特 V，R 用欧姆 Ω，I 用安培 A。固定温度下的欧姆元件满足正比关系。电流为零时不能用 U/I 求阻值。|I = U/R in A, V and Ω. A constant-temperature ohmic load gives a linear relation. At I = 0 do not divide by I.',
+ '保留 R，记录两个非零电压下的读数，核对 U/I。LED 和升温中的灯丝通常不能用同一条直线描述。|Record two nonzero operating points at fixed R. A heating filament or LED will not generally fit the line.')
+teach('network','保持两只电阻不变，只改变接法。|Keep both resistors. Change only the topology.',
+ ['同一电压下，哪种接法总电流更大？|Which draws more total current at the same voltage?','串联|Series','并联|Parallel',1,
+ '在 6 V 下，100 Ω 和 200 Ω 串联是 20 mA；并联是 60 + 30 = 90 mA。|At 6 V, 100 Ω and 200 Ω draw 20 mA in series or 60 + 30 = 90 mA in parallel.'],
+ {conn:1},'用两个相等的电阻并联，在 6 V 下得到 60 mA 总电流。|Use equal parallel resistors to draw 60 mA at 6 V.',
+ (p,m)=>p.conn===1&&p.A===p.B&&p.U===6&&near(m.i,.06),'每条支路需要 30 mA。两只都设为 200 Ω。|Each branch needs 30 mA. Set both to 200 Ω.',
+ '串联时电流相同，阻值大的分得更多电压。并联时电压相同，阻值小的分得更多电流。|Series shares current. The larger R drops more voltage. Parallel shares voltage. The smaller R draws more current.',
+ '串联 R合 = R₁ + R₂，U = U₁ + U₂。并联 1/R合 = 1/R₁ + 1/R₂，I = I₁ + I₂。理想连接点不积累电荷。|Series: R = R₁ + R₂, U = U₁ + U₂. Parallel: 1/R = 1/R₁ + 1/R₂, I = I₁ + I₂. No charge builds up at ideal nodes.',
+ '先标记同一节点，再判断串并联。并联总电阻应小于任一支路，串联总电阻应大于任一单只。|Mark nodes before classifying the network. Parallel resistance is below either branch. Series resistance exceeds either one.')
+teach('heat','时间变长时，功率和累计热量都会增加吗？|Does running longer increase both power and heat?',
+ ['电阻不变，电压加倍，发热功率变成几倍？|Double voltage across a fixed resistor. Power becomes…','2 倍|2 times','4 倍|4 times',1,
+ '电压和电流都加倍，二者的乘积变成四倍。|Voltage and current both double. Their product quadruples.'],
+ {U:6,R:100,sec:60},'用 5 V、100 Ω，在电阻上产生 25 J 热量。|Produce 25 J at 5 V with 100 Ω.',
+ (p,m)=>p.U===5&&p.R===100&&near(m.joules,25),'先算功率 0.25 W，再用 25 J ÷ 0.25 W = 100 s。|Power is 0.25 W. 25 J / 0.25 W = 100 s.',
+ '功率说的是每秒转化多少能量。时间加倍，发热总量加倍，功率可以不变。|Power is energy per second. At constant power, double the time and energy doubles.',
+ '纯电阻稳态 P = UI = I²R = U²/R。Q = Pt，1 W = 1 J/s，1 Wh = 3600 J。这里仅算产生的热，不算温升和散热。|Steady resistor: P = UI = I²R = U²/R. Q = Pt. 1 W = 1 J/s, 1 Wh = 3600 J. This is dissipated energy, not temperature rise.',
+ '估算一个设备的耗能时要考虑工作时间和待机。元件温度还取决于热阻、环境与散热方式。|Include duty cycle and standby energy. Temperature also depends on ambient conditions and the thermal path.')
+teach('led','翻转发光二极管，再用电阻限制电流。|Reverse the LED, then set its current.',
+ ['5 V 电源，LED 压降 2 V，300 Ω 上有多少电流？|5 V supply, 2 V LED drop and 300 Ω. Current?','10 mA','约 16.7 mA|About 16.7 mA',0,
+ '电阻两端只有 3 V。用电源的全部 5 V 计算会高估电流。|Only 3 V appears across the resistor. Using all 5 V overestimates current.'],
+ {R:300},'正接，在 5 V、压降 2 V 下把电流调到 8–12 mA。|Forward bias at 5 V with a 2 V drop. Reach 8–12 mA.',
+ (p,m)=>!p.rev&&p.U===5&&p.vf===2&&m.i>=.008&&m.i<=.012,'试 300 Ω。亮度和额定电流要以具体器件为准。|Try 300 Ω. Actual light output and ratings depend on the part.',
+ 'A 是阳极，K 是阴极。LED 主要朝一个方向导通。串联电阻承担多出来的电压，决定这个模型中的电流。|A is the anode and K the cathode. An LED conducts primarily in one direction. The resistor drops the remaining voltage and sets the current in this model.',
+ '正向 I = max(0, U − Vf)/R，反向取 0，PR = I²R。忽略反向击穿、漏电、温度和真实的非线性曲线。|Forward I = max(0, U − Vf)/R. Reverse I = 0, PR = I²R. No breakdown, leakage, temperature effects or nonlinear I–V model.',
+ '挑战范围仅是练习目标。工程设计应取最高电源电压、最低 Vf 和最小阻值复核电流，再核查电阻功耗。|The target is an exercise. Check maximum supply, minimum Vf, minimum R and resistor dissipation for an actual design.')
+
+
+teach('wire','改变长度或粗细，用电表读数反推材料特性。|Change length or area and infer a material property.',
+ ['同一种导线，长度和截面积都加倍，电阻会怎样？|Double length and area of one material. Resistance…','不变|Stays fixed','变成四倍|Quadruples',0,
+ '导线加长使电阻变大，截面积加大使电阻变小，这次恰好抵消。|The length and cross-section effects cancel.'],
+ {len:4,area:1},'选乙、截面积 0.5 mm²，让样品两端电压恰为 0.5 V。|Select B at 0.5 mm². Reach 0.5 V across the sample.',
+ (p,m)=>p.mat===1&&p.area===.5&&near(m.v,.5),'与 1 Ω 电阻平分 1 V，样品也应为 1 Ω。乙的长度设为 5 m。|Half the voltage means equal resistance. Make B 5 m long.',
+ '材料、长度和截面积一起决定电阻。把样品和已知电阻串联，用两者电压之比就能比较电阻。|Material, length and area set resistance. Compare the sample drop with the known series resistor.',
+ 'R = U样/I，ρ = RS/ℓ。这里用 Ω·mm²/m，乘 10⁻⁶ 转为 Ω·m。1 V 电源串联 1 Ω。样品甲乙丙为虚拟材料，温度固定。|R = Vsample/I and ρ = RA/ℓ. Multiply Ω·mm²/m by 10⁻⁶ for Ω·m. A 1 V source and 1 Ω series resistor drive virtual samples at fixed temperature.',
+ '固定样品和截面积，记录多组长度与 R。直线斜率是 ρ/S。真实小电阻还容易受引线和接触电阻影响。|Record R at several lengths with the same section. Slope is ρ/A. Contact and lead resistance can distort low readings.')
+teach('cell','换两次负载，记录电流和端电压。|Change the load and record two current–voltage pairs.',
+ ['负载电阻减小时，电源端电压怎样变化？|Reduce load resistance. What happens to terminal voltage?', '升高|Rises','降低|Falls',1,
+ '电流变大，内阻分走的电压更多。断开负载时端电压回到电动势。|Higher current increases internal drop. At open circuit the terminal voltage returns to the EMF.'],
+ {R:4},'保持 E、r 不变，记下两个不同电流的读数，反求内阻。|Keep E and r fixed. Log two different currents to recover r.',
+ (p,m,h)=>!!h.fit,'点「记一笔」，把负载从 10 Ω 调到 4 Ω，再记一笔。|Log once, move the load from 10 Ω to 4 Ω and log again.',
+ '电池内部也有损耗。负载需要的电流越大，留给外电路的端电压就越小。|An internal loss reduces the terminal voltage more at higher current.',
+ 'I = E/(R+r)，U端 = E − Ir。取两组不同电流，用 r = (U₁−U₂)/(I₂−I₁)，E = U₁ + I₁r。电流用 A。|I = E/(R+r), V = E − Ir. From two points, r = (V₁−V₂)/(I₂−I₁), E = V₁ + I₁r. Use amperes.',
+ 'U–I 图纵截距给出 E，斜率为 −r。试着让 R = r，此时负载功率达到最大，效率只有 50%。直流线性等效不含电池老化和动态变化。|The U–I intercept is E and slope is −r. At R = r load power peaks at 50% efficiency. Static linear model, no aging or transients.')
+teach('divider','看输出接上负载以后，原来的分压比还准不准。|Load the output and inspect the divider ratio.',
+ ['两个 10 kΩ 分 6 V，再给下臂并一个 10 kΩ，输出是多少？|Two 10 kΩ resistors divide 6 V. Add a 10 kΩ load. Output?','2 V','3 V',0,
+ '下臂等效成 5 kΩ，电压份额从一半降到三分之一。|The lower arm becomes 5 kΩ. Its share drops from one half to one third.'],
+ {load:1},'保留 6 V、下臂 10 kΩ 和 10 kΩ 负载。调上臂恢复 3 V。|Use 6 V and a 10 kΩ lower arm with a 10 kΩ load. Restore 3 V.',
+ (p,m)=>p.U===6&&p.B===10&&p.load===1&&near(m.v,3),'并联后下臂为 5 kΩ。上臂也设为 5 kΩ。|Match the effective lower arm. Set the top to 5 kΩ.',
+ '电压表、传感器接口和下一级电路都可能取走电流。空载分压值不一定是接入后的读数。|A meter or next stage may draw current. Its input resistance changes the divider.',
+ 'Rb = R₂ ∥ RL，Uout = U·Rb/(R₁ + Rb)，I₁ = I₂ + IL。等效源开路电压为 U·R₂/(R₁+R₂)，源电阻 R₁ ∥ R₂。|Rb = R₂ ∥ RL, Vout = U·Rb/(R₁ + Rb), I₁ = I₂ + IL. Thévenin voltage is U·R₂/(R₁+R₂), resistance R₁ ∥ R₂.',
+ '记录负载接入前后的偏差。若不能改变分压器，可考虑加高输入阻抗缓冲器，并核对输入范围和输出摆幅。|Record loading error. A high-input-impedance buffer can help if its input and output ranges allow.')
+teach('plates','先选是否断开电源，再拉开极板。|Choose connected or isolated, then increase spacing.',
+ ['充好电后断开，极板间距加倍，电压会怎样？|Isolate charged plates and double the gap. Voltage…','减半|Halves','加倍|Doubles',1,
+ '电荷留在板上。电容减半，电压变为两倍；增加的能量来自分开极板所做的功。|Charge remains fixed. Halving capacitance doubles voltage. Mechanical work adds energy.'],
+ {iso:1,gap:2},'空气近似 εᵣ = 1，保持电荷不变，让电压从 5 V 变为 15 V。|Use εᵣ = 1, fixed charge and reach 15 V from 5 V.',
+ (p,m)=>p.iso&&p.er===1&&near(m.v,15),'选切断电源，再把间距设为 3 mm。|Select isolated and a 3 mm gap.',
+ '电容器存储分离的电荷和电场能。接着理想电源时电压固定，切断后两块板上电荷的大小保持不变。|The electric field stores energy. A connected source fixes voltage. Isolated plates retain charge.',
+ 'C = ε₀εᵣS/d，Q = CU，W = CU²/2。板面积 100 cm²。每次切到断开模式，都从 εᵣ = 1、间距 1 mm、5 V 的状态重新开始。忽略边缘效应、漏电和击穿。|C = ε₀εᵣA/d, Q = CU, W = CU²/2. Area 100 cm². Isolated mode always starts at εᵣ = 1, 1 mm and 5 V. No fringing, leakage or breakdown.',
+ '比较两种模式的能量变化。板上的正负号只示意极性，数量不表示电荷量。面板只给静态终值。|Compare energy in each mode. Signs show polarity only. Values are static end points.')
+teach('gen','让线圈快一点，比较波形的峰值和周期。|Spin the coil faster. Compare peak and period.',
+ ['每秒转数加倍，线圈匝数不变，峰值电压会怎样？|Double rotation speed at fixed turns. Peak voltage…','加倍|Doubles','不变|Unchanged',0,
+ '磁通量变化更快，每周时间减半，电动势峰值加倍。|Flux changes faster. Period halves and peak EMF doubles.'],
+ {f:10},'保持 50 匝，让周期等于 0.1 s。|Keep 50 turns and reach a 0.1 s period.',
+ (p,m)=>p.N===50&&near(m.period,.1),'周期是频率的倒数。每秒转 10 圈。|Period is the reciprocal of frequency. Use 10 turns per second.',
+ '磁场从 N 指向 S。箭头表示线圈平面的法线。法线和磁场平行时磁通最大，此刻变化率为零，感应电压为零。|The field runs from N to S. The arrow is the coil normal. At maximum flux the rate of change and induced voltage vanish.',
+ '单匝 Φ = BS cos(ωt)，e = −N dΦ/dt = NBSω sin(ωt)。B = 0.2 T，S = 0.01 m²，ω = 2πf。纯阻 100 Ω，忽略线圈阻抗与反作用。|Flux per turn Φ = BA cos(ωt), e = N B A ω sin(ωt). B = 0.2 T, A = 0.01 m², ω = 2πf. Resistive 100 Ω load, no winding impedance or back reaction.',
+ '正弦有效值等于峰值除以 √2，与产生相同平均热功率的直流值相等。不要把峰值直接带入平均功率公式。|Sine RMS equals peak divided by √2. It matches the DC heating effect. Use RMS for average resistive power.')
+teach('xfmr','改变次级匝数，看两边的电压和电流。|Change the secondary turns and compare both sides.',
+ ['理想变压器把电压加倍，输入输出功率有什么关系？|An ideal transformer doubles voltage. How does output power compare with input?', '也是两倍|Twice as large','相等|Equal',1,
+ '同一次工作时，升高的电压对应较小的次级电流。比较不同匝数时，固定负载要求的输入功率也会变。|At the same operating point a voltage step-up pairs with lower secondary current. Changing turns at fixed load also changes input power.'],
+ {N:200},'初级 100 匝、6 V 有效值，得到次级 9 V 有效值。|From 100 turns and 6 V RMS obtain 9 V RMS.',
+ (p,m)=>near(m.v,9),'次级匝数为初级的 1.5 倍，取 150 匝。|Use 1.5 times as many turns, or 150.',
+ '两侧回路各自闭合，变化的磁通传递能量。白点不会从初级穿过磁芯跑到次级。|Each winding has its own path. A changing flux transfers energy without charges crossing the core.',
+ 'U₂/U₁ = N₂/N₁ = I₁/I₂。50 Hz 正弦，纯阻负载，U₁I₁ = U₂I₂。忽略铜损、漏感、铁损及励磁电流。|U₂/U₁ = N₂/N₁ = I₁/I₂. 50 Hz resistive load, U₁I₁ = U₂I₂. No copper, leakage, core or magnetizing losses.',
+ '绕组分开不能证明绝缘符合任何要求。仿真只用理想交流源，不含实际绝缘、温升或磁饱和模型。|Separate winding symbols establish no insulation rating. No real insulation, temperature rise or saturation is modeled.')
+teach('sensor','升温时，电阻、电压和数字读数往哪个方向走？|Raise temperature and compare resistance, voltage and code.',
+ ['负温度系数热敏电阻接在分压器下臂，升温后输出怎样？|An NTC forms the lower divider arm. Heating makes voltage…','降低|Fall','升高|Rise',0,
+ '热敏电阻变小，所占的电压份额也变小。如果上下交换，变化方向会反过来。|NTC resistance falls, reducing its voltage share. Swapping the arms reverses the trend.'],
+ {temp:50},'用 10 kΩ 上拉，找到输出首次低于 1 V 的整数温度。|With a 10 kΩ pull-up find the first whole degree below 1 V.',
+ (p,m)=>p.R===10&&m.v<1&&3.3*ntc(p.temp-1)/(ntc(p.temp-1)+10000)>=1,'在 45 °C 附近逐度调整，比较相邻两次。|Step one degree at a time around 45 °C.',
+ '热敏电阻把温度变化变成阻值变化。上拉电阻再把这个变化转为电压，方便测量。|The thermistor converts temperature to resistance. The pull-up turns that into voltage.',
+ 'RT = 10 kΩ × exp[3950 K × (1/T − 1/298.15 K)]，T 用开尔文，V = 3.3 RT/(R+RT)。10 位理想转换，参考 3.3 V。|RT = 10 kΩ × exp[3950 K × (1/T − 1/298.15 K)] with T in kelvin. V = 3.3 RT/(R+RT). Ideal 10-bit ADC at 3.3 V.',
+ '25 °C 与 10 kΩ 上拉时应读到半量程。实际还会有自热、热惯性、材料公差与安装位置影响。这里使用合成参数，不测人体。|At 25 °C with a 10 kΩ pull-up expect midscale. Real factors include self-heating, thermal lag, tolerance and location. Synthetic sensor only.')
+
+
+teach('rect','切换半波和全桥，追踪负半周的回路。|Trace the negative half-cycle in both rectifiers.',
+ ['输入峰值 5 V，每只管压降 0.6 V，全桥输出峰值多大？|5 V peak, 0.6 V per diode. Full bridge peak?','4.4 V','3.8 V',1,
+ '全桥每次有两只二极管串在通路上。负半周也有输出，但峰值要扣掉两次压降。|Each active path uses two diodes. Both half-cycles contribute, less two drops.'],
+ {full:1},'采用全桥，让 100 Ω 负载上的峰值达到 4 V。|Use the bridge for a 4 V peak across 100 Ω.',
+ (p,m)=>p.full&&near(m.peak,4),'输入峰值设为 4 + 2 × 0.6 = 5.2 V。|Set peak input to 4 + 2 × 0.6 = 5.2 V.',
+ '半波电路只利用一个方向。全桥在每次换向时更换导通的两只管，让负载中的电流方向不变。|Half-wave uses one polarity. In a bridge a different pair conducts each way, keeping load current unidirectional.',
+ '半波 uo = max(0, ui − 0.6 V)。全桥 uo = max(0, abs(ui) − 1.2 V)。正输入定义为 A 相对 B 为正。纯电阻，未加储能电容。|Half-wave vo = max(0, vi − 0.6 V). Bridge vo = max(0, abs(vi) − 1.2 V). A positive input means A above B. Resistive load with no reservoir capacitor.',
+ '整流只改变方向，仍有脉动。比较 50 Hz 输入的两种输出，每秒脉动次数分别为 50 和 100，前提是峰值足以导通。|Rectification still leaves ripple. At 50 Hz the pulse rates are 50 and 100 per second when the peak exceeds the drops.')
+teach('rlc','从谐振点两边靠近，比较电流与相位。|Approach resonance from either side. Watch phase and current.',
+ ['固定 R 和 1 V 峰值输入，串联谐振时电流如何？|Fixed R and 1 V peak. At series resonance the current is…','最大|Largest','为零|Zero',0,
+ '电感、电容的电抗相互抵消，剩下 R。电流和电源电压同相。|Opposing reactances cancel, leaving R. Current and source voltage are in phase.'],
+ {X:0},'把频率调到谐振，并使电流峰值为 20 mA。|Reach resonance with a 20 mA peak.',
+ (p,m)=>p.X===0&&near(m.peak,.02),'选 f₀，再调到 50 Ω。谐振时 Ipk = 1 V/R。|Choose f₀, then 50 Ω. Ipk = 1 V/R at resonance.',
+ '电感和电容分别储存磁场能和电场能。谐振时它们的端电压可以很高，串联总和却能抵消。|Magnetic and electric energy alternate. At resonance large individual reactive voltages can cancel in the series sum.',
+ 'f₀ = 1/(2π√LC)，Z = R + j(ωL − 1/ωC)，Ipk = Vpk/abs(Z)。电流相位取阻抗相角的负值。Q = ω₀L/R。理想正弦稳态。|f₀ = 1/(2π√LC), Z = R + j(ωL − 1/ωC), Ipk = Vpk/abs(Z). Current phase is minus the impedance angle. Q = ω₀L/R. Ideal sine steady state.',
+ '减小 R 会增加峰值并收窄带宽。实际线圈电阻、电容 ESR 和源阻抗也提供阻尼，不能忽略它们来估算元件应力。|Lower R raises and narrows the peak. Real winding, ESR and source losses add damping.')
+teach('bridge','两个分压点相减，看微小阻值变化怎样显现。|Subtract divider voltages to expose a small change.',
+ ['右下电阻增大，左减右的差值怎样变化？|Raise the lower-right resistor. Left minus right becomes…','正值|Positive','负值|Negative',1,
+ '右侧中点电压升高。用左边减右边，差值为负。|The right midpoint rises. Left minus right is negative.'],
+ {B:10.5},'把右下臂保持在 10.2 kΩ，调右上臂使桥平衡。|Keep the lower right at 10.2 kΩ. Balance the bridge.',
+ (p,m)=>p.B===10.2&&near(m.v,0),'左右两组分压比应相同。试把 R₃ 也调为 10.2 kΩ。|Match the two ratios. Try R₃ = 10.2 kΩ.',
+ '电桥比较两边的比例。零读数只意味着两个中点电势一样，各自的支路仍有电流。|A null means equal midpoint potentials. Both divider currents can still flow.',
+ 'ΔV = 3.3 × [R₂/(R₁+R₂) − R₄/(R₃+R₄)] V，R₁ = R₂ = 10 kΩ。电压表输入阻抗取无穷大。|ΔV = 3.3 × [R₂/(R₁+R₂) − R₄/(R₃+R₄)] V. R₁ = R₂ = 10 kΩ. Infinite meter input resistance.',
+ '把 R₄ 改动 0.01 kΩ，比较差分值和两个中点的绝对电压。后级放大器必须同时容纳共模与差模范围。|Step R₄ by 0.01 kΩ. Compare the difference and absolute midpoint values. Check both common-mode range and differential span.')
+teach('amp','提高反馈电阻，看看输出还能不能跟上。|Raise feedback resistance and watch for clipping.',
+ ['增益设为 5，输入 1 V，理想限幅为 3.3 V，能输出 5 V 吗？|Gain 5, input 1 V, clamp at 3.3 V. Can output reach 5 V?','不能|No','可以|Yes',0,
+ '线性公式要求 5 V，超过了本模型的输出范围。饱和后正负输入端的电势不再近似相等。|The linear prediction is 5 V. Beyond the rail the input potentials are no longer equal.'],
+ {U:1,B:40},'固定输入 0.5 V、Rg = 10 kΩ，得到未削顶的 2.5 V。|Obtain 2.5 V without clipping at 0.5 V input and 10 kΩ Rg.',
+ (p,m)=>p.U===.5&&p.A===10&&!m.sat&&near(m.out,2.5),'需要 5 倍增益。Rf 设为 Rg 的 4 倍。|For gain 5 choose Rf = 4 Rg.',
+ '输出经过两个电阻分出一小部分送回负端。在线性区，负反馈让它追随正端输入。|A divider feeds part of the output back to the negative input, which follows the positive input in the linear region.',
+ 'G = 1 + Rf/Rg，Vout = min(3.3 V, G·Vin)。理想输入无电流，白点只显示反馈分压支路。供电回路省略，输入非负。|G = 1 + Rf/Rg, Vout = min(3.3 V, G·Vin). Ideal inputs draw no current. Only feedback current is shown. Supply paths omitted, nonnegative input.',
+ '实际器件要复核输入共模、输出摆幅、负载、失调与增益带宽。这里的 0–3.3 V 是理想边界。|Check common-mode range, output swing, loading, offset and gain bandwidth. The rails here are ideal limits.')
+teach('mos','控制栅极，再比较开关本身和负载的功耗。|Drive the gate and compare switch and load losses.',
+ ['开关断开时，漏源电压一定是零吗？|Is drain–source voltage zero when the switch is off?','是|Yes','不是|No',1,
+ '关断时电流近似为零，负载上几乎没有压降，电源电压落在开关两端。|Off current is negligible. The load drops no voltage, leaving supply voltage across the switch.'],
+ {gate:0},'负载 20 Ω，充分导通，把开关损耗降到 10 mW 以下。|Fully on with 20 Ω load. Reduce switch loss below 10 mW.',
+ (p,m)=>p.gate&&p.R===20&&m.power<.01,'把导通电阻调至 0.1 Ω。关断不算完成任务。|Use 0.1 Ω on-resistance. The load must remain on.',
+ '栅源电压控制导通。开关导通后仍有电阻，电流大时这点电阻也会发热。|Gate-to-source voltage controls conduction. A real on-state resistance dissipates heat.',
+ '仅模拟低侧 N 沟道开关的两个静态端点。导通 I = 5/(R+Ron)，P = I²Ron。忽略栅电荷、体二极管与切换过程。|Static endpoints of a low-side N-channel switch. On: I = 5/(R+Ron), P = I²Ron. Gate charge, body diode and switching transients omitted.',
+ '达到门槛电压并不代表充分导通。应按指定驱动电压与温度核对导通电阻。简图只强调 D、G、S 的位置。|Threshold does not guarantee full enhancement. Check resistance at the specified drive and temperature. The symbol is simplified.')
+teach('adc','改采样率，再改位数，分清两种失真。|Change sample rate, then bit depth. Compare the two errors.',
+ ['7 Hz 余弦每秒采 10 次，看起来像几 Hz？|Sample a 7 Hz cosine at 10 samples/s. Apparent frequency?','3 Hz','7 Hz',0,
+ '每秒采 10 次时，7 Hz 与 3 Hz 余弦在采样时刻完全重合。增加位数无法区分它们。|At 10 Sa/s the samples of the 7 Hz and 3 Hz cosines coincide. More bits cannot distinguish them.'],
+ {f:7,fs:10},'保留 7 Hz，避免折叠，并让每一格小于 4 mV。|Keep 7 Hz, avoid aliasing and make each step smaller than 4 mV.',
+ (p,m)=>p.f===7&&p.fs>14&&m.step<.004,'采样率高于 14 Sa/s，至少 10 位。试 30 Sa/s 和 10 位。|Above 14 Sa/s and at least 10 bits. Try 30 Sa/s and 10 bits.',
+ '采样率决定什么时候看，位数决定电压分得多细。蓝线是输入，绿色圆点是每次读数对应的电压格中心。|Rate sets when to look. Bit depth sets voltage granularity. Blue is input, green dots are sampled bin centers.',
+ '输入 1.65 + 1.5 cos(2πft) V。LSB = 3.3/2ᴺ V，码值向下取整并限幅。折叠频率为 f 与最近采样率整数倍之差的绝对值。|Input 1.65 + 1.5 cos(2πft) V. LSB = 3.3/2ᴺ V. Floor and saturate the code. Alias frequency is the distance to the nearest multiple of the sample rate.',
+ '实际还要留出滤波器过渡带，采样前限制带宽。图中绿色阶梯代表保持上次读数，不是对原波形的精确重建。|Allow analog filter transition width before sampling. The green staircase holds the last sample, without bandlimited reconstruction.')
+teach('logic','按 A 和 B，寻找能点亮输出的组合。|Tap A and B. Find which inputs light the output.',
+ ['与门一个输入为 0，另一个为 1，结果是多少？|One AND input is 0, the other 1. Result?','1','0',1,
+ '与门要求两个条件都满足。或门只需要满足其中一个。与非门把与门结果反过来。|AND needs both. OR needs either. NAND inverts AND.'],
+ {kind:0,a:1,b:0},'选与非门，找出唯一让 Y 为 0 的组合。|Choose NAND and find the only inputs giving zero.',
+ (p,m)=>p.kind===2&&!m.on,'两个输入都设为 1，再看与非门的输出。|Set both inputs to 1 and inspect NAND.',
+ '把“传感器有效”和“温度高”看成两个条件。用与门就能表达两个条件同时成立才发出指示。|“Sensor valid” and “temperature high” are two conditions. AND requires both.',
+ 'AND 为 A∧B，OR 为 A∨B，NAND 为 ¬(A∧B)。这里 0 和 1 只代表逻辑状态。输出灯是读数标志，省略供电与驱动。|AND = A∧B, OR = A∨B, NAND = ¬(A∧B). Logic levels only. The lamp indicates state. Physical supply and drive are omitted.',
+ '核对所有四种组合，特别是输入无效的情况。实际电路还要核查逻辑电平、驱动能力和上电状态。|Check all four input combinations, invalid inputs, logic levels, drive capability and power-up behavior.')
+
+
+const extras=[
+ ['拖动时间，看看电压升高时电流为什么会变小。|Scrub time. Why does current fall as voltage rises?',
+ {R:2,C:100,off:0,_u:.1},'设总时间常数为 200 µs，在充电 1τ 处暂停。|Set a 200 µs time constant and pause at 1τ.',
+ (p,m,h,u)=>!p.off&&near(m.tau,.0002)&&Math.abs(u-.2)<.001,
+ 'R 取 2 kΩ，C 取 100 nF，再点 1τ。|Use 2 kΩ, 100 nF and select 1τ.'],
+ ['把频率从低移到高，比较波形和增益曲线。|Sweep from low to high. Compare waveform and gain.',
+ {X:0,_u:.1875},'保持 R = 1 kΩ，令 fc 约为 796 Hz，在 10 fc 处观察。|At 1 kΩ set fc near 796 Hz. Inspect at 10 fc.',
+ (p,m)=>p.R===1&&Math.abs(m.fc-796)<1&&p.X===1,
+ 'C 调到 200 nF，再选 10 fc。|Use 200 nF and select 10 fc.'],
+ ['把两根线一起包围，观察橙色的代数和。|Enclose both wires and read the orange sum.',
+ {D:10,M:5,_u:.125},'保留 10 mA 差模，让双线代数和峰值等于 6 mA。|Keep 10 mA DM and obtain a 6 mA summed peak.',
+ p=>p.D===10&&p.M===3,'每线共模设为 3 mA。|Set each wire’s CM current to 3 mA.'],
+ ['电流为零时，两端的电压也为零吗？|Is voltage zero at zero current?',
+ {A:.1,F:1,L:50,_u:0},'保持 0.1 A、1 MHz，令非零电感的压降峰值小于 5 mV。|At 0.1 A and 1 MHz keep a nonzero L below 5 mV peak.',
+ (p,m)=>p.A===.1&&p.F===1&&p.L>0&&m.peak<.005,
+ '尝试 5 nH。压降峰值约为 3.142 mV。|Try 5 nH for about 3.142 mV peak.'],
+ ['无法直接接触的两块导体，也有交流路径吗？|Can separated conductors couple AC?',
+ {P:20,F:1,_u:0},'把频率设成 2 MHz，使电流峰值落在 0.30–0.33 mA。|At 2 MHz obtain 0.30–0.33 mA peak.',
+ (p,m)=>p.F===2&&m.peak>=.30&&m.peak<=.33,
+ '试 5 pF。频率翻倍时，保持电流需要把电容减半。|Try 5 pF. Double f and halve C to preserve peak current.']
+]
+legacyIds.forEach((id,i)=>{
+ const cn=lessons[i],eng=en[i],pair=j=>[cn[j],eng[j]]
+ const q=cn[0].split('|'),eq=eng[0].split('|'),qpair=j=>[q[j],eq[j]]
+ const [prompt,example,goal,pass,hint]=extras[i]
+ teach(id,prompt,[qpair(0),qpair(1),qpair(2),[1,0,1,0,1][i],qpair(3)],example,goal,pass,hint,pair(3),pair(4),pair(6))
+ Object.assign(labs[id],{connection:pair(1),method:pair(2),limits:pair(5)})
+})
+teach('project','为模拟设备机箱设计温升指示。先满足三项约束，再复核四种工况。|Design an enclosure indicator. Meet three checks, then verify four cases.',
+ ['探头短路时 ADC 读到 0，可直接判为高温吗？|A shorted probe reads zero. Is that enough to infer overheating?','可以|Yes','先查故障|Check for a fault',1,
+ '极端读数也可能来自故障。这里先报告探头异常，抑制普通温升指示。|Extreme codes can mean a fault. The simulated fault flag takes priority over the temperature indication.'],
+ {event:3},'三项均达标后，依次查看 25 °C、50 °C、开路、短路，并保留同一设计。|Pass three checks, then inspect 25 °C, 50 °C, open and short on one design.',
+ (p,m,h)=>m.checks.every(Boolean)&&h.cases?.size===4,
+ '一组可行解为 10 kΩ、码上限 350、4.7 µF、330 Ω。再切换四个工况。|One option: 10 kΩ, code 350, 4.7 µF, 330 Ω. Inspect all four cases.',
+ '把热敏电阻放在下臂。温度升高时电压变低。理想缓冲器隔开分压器和 RC 滤波器。数字逻辑先查探头，再决定是否点亮 LED。|A lower-arm NTC produces lower voltage when hot. An ideal buffer isolates the divider from the RC filter. Logic checks probe faults before driving the LED.',
+ '3.3 V 供电与参考。RT = 10 kΩ·exp[3950(1/T−1/298.15)]，T 用 K。10 位 ADC 向下取整。正常码 ≤ 设定上限时亮。码 ≤ 5 或 ≥ 1018 报故障。RC 为 10 kΩ 串联、C 对参考端并联。|3.3 V source and reference. RT = 10 kΩ·exp[3950(1/T−1/298.15)] with T in K. Floor 10-bit codes. Valid codes at or below the setpoint light the LED. ≤ 5 or ≥ 1018 flags a fault. RC: series 10 kΩ with shunt C.',
+ '所有指标均为自设练习条件。端点工况不能覆盖间歇故障、漂移或全部异常。真实医疗硬件还需独立开展风险管理、失效分析、安规和 EMC 验证。|All targets are fictional. Endpoints miss intermittent faults and drift. Medical hardware requires independent risk, failure, electrical safety and EMC evaluation.')
+
+
+;
+
+// Place each part in an example where its role can be inspected.
+const parts={}
+function item(key,name,lesson,role,tryIt){
+ parts[key]={name,lesson,role,tryIt}
+}
+item('cell','电池与直流电源|Cell & DC supply','cell',
+ '把其他形式的能量转为电能，在正负端之间维持电势差。闭合回路中的电流由电源和负载共同决定。|Supplies electrical energy and maintains a potential difference. The source and load together set current.',
+ '增加负载电流，看内阻怎样拉低端电压。|Raise current and inspect terminal voltage drop.')
+item('switch','开关|Switch','loop',
+ '合上时接通路径，打开时留下缺口。装在单一回路的任何一段都可以控制这一圈。|A closed switch joins a path. An open switch breaks it. Anywhere in one series loop controls it all.',
+ '让开关合上，只断开下面的线。|Close the switch but break the return wire.')
+item('lamp','小灯泡|Bulb','series',
+ '灯丝利用电流的热效应发光。这里亮度只表示用电功率的相对变化。|The hot filament radiates light. Brightness here indicates relative electrical power.',
+ '把第二盏换成线，观察第一盏。|Replace the second bulb with wire.')
+item('wire','导线|Wire','wire',
+ '连接两个点，让电荷移动。理想图中同一根连续导线两端等电势。真实导线有电阻和电感。|Connects points. An ideal wire is equipotential. Real wires have resistance and inductance.',
+ '加倍长度而不改变截面积。|Double length at fixed cross-section.')
+item('resistor','电阻器|Resistor','ohm',
+ '用确定的电阻限制电流，也可以用两个电阻分配电压。电流通过时会发热。|Limits current and can form a divider with another resistor. Dissipates electrical energy as heat.',
+ '固定电压，把阻值加倍。|At fixed voltage double R.')
+item('junction','连接点|Junction','parallel',
+ '带实心点的交汇处表示导线相连。稳态时流进来的电流总和等于流出去的总和。|A solid dot marks a connected junction. Incoming and outgoing currents balance.',
+ '断开一条支路，看干路和另一条支路。|Open a branch and follow the remaining path.')
+item('ammeter','电流表 A|Ammeter','meters',
+ '串进要测的支路，读出每秒通过的电荷量。理想电流表电阻为零。|Placed in series, it measures charge per second. Ideal series resistance is zero.',
+ '切换电压表位置，比较电流表读数。|Move the ideal voltmeter and compare current.')
+item('voltmeter','电压表 V|Voltmeter','meters',
+ '并接在两点之间，读出电势差。理想电压表不分流，实际输入阻抗有限。|Connected across two points, it reads potential difference. An ideal voltmeter draws no current.',
+ '比较两段电压之和与电源电压。|Compare summed drops to the supply.')
+item('rheostat','滑动变阻器|Rheostat','ohm',
+ '通过滑片改变接入的电阻段长度。实验里的 R 滑杆模拟选取不同阻值。|A wiper changes the active length of resistive material. The R slider emulates adjustable resistance.',
+ '调 R，看 I–U 直线斜率。|Change R and watch the I–U slope.')
+item('load','负载|Load','divider',
+ '从上一级取电的部分。可以是一盏灯，也可以是后面的测量电路。Z 表示等效阻抗。|Anything drawing power or signal current from an upstream circuit. Z denotes equivalent impedance.',
+ '比较 10 kΩ 和 2 kΩ 的负载。|Compare 10 kΩ and 2 kΩ loads.')
+item('led','发光二极管 LED|LED','led',
+ '有方向的指示元件。正向有合适电流时发光。普通 LED 需要限制电流。符号外侧小箭头表示发光。|A directional light source. Forward current creates light. The outward arrows represent light, not current.',
+ '翻转方向，再改变限流电阻。|Reverse polarity, then change the limiting resistor.')
+item('diode','二极管|Diode','rect',
+ '主要允许电流从阳极流向阴极。符号的横挡线标示阴极。真实导通压降随电流和温度变化。|Current flows chiefly from anode to cathode. The bar marks the cathode. Forward drop varies with current and temperature.',
+ '观察负半周还有没有电流。|Inspect the negative half-cycle.')
+item('cap','电容器 C|Capacitor','rc',
+ '两块导体隔着绝缘层，在电场中储能。电容值越大，改变同样多电压所需的电荷越多。|Stores energy in an electric field. More capacitance needs more charge for the same voltage change.',
+ '把 C 加倍，比较 1τ 对应的时间。|Double C and compare the time for 1τ.')
+item('generator','交流发电机|Generator','gen',
+ '把机械能转换成电能。线圈穿过的磁通发生变化就会产生感应电动势。|Converts mechanical energy to electrical energy by changing the flux linked by a coil.',
+ '让磁通变化更快。|Change flux more rapidly.')
+item('ac','正弦交流源|Sine source','xfmr',
+ '提供周期性换向的电压。pk 是峰值，有效值 RMS 用于比较等效发热。|Supplies alternating voltage. Peak and RMS are different measures, with RMS relating to heating.',
+ '对比瞬时电压和有效值。|Compare instantaneous and RMS values.')
+item('coil','电感线圈 L|Inductor','rlc',
+ '在磁场中储能。改变电流需要电压，电流变化得越快，相同电感两端的电压越大。|Stores energy in a magnetic field. A faster current change needs more voltage across the same inductance.',
+ '调 L，观察谐振点。|Change L and watch resonance.')
+item('xfmr','变压器|Transformer','xfmr',
+ '两组绕组共享变化的磁通。通过匝数比改变交流电压和电流。|Windings coupled by a varying flux transform AC voltage and current through their turns ratio.',
+ '把次级调到初级匝数的两倍。|Double secondary turns relative to the primary.')
+item('ntc','热敏电阻 NTC|NTC thermistor','sensor',
+ '负温度系数电阻，升温时阻值减小。与固定电阻搭配可以把温度变成电压。|Resistance decreases with temperature. A divider turns this into a voltage.',
+ '升温时留意分压点。|Heat the virtual NTC and inspect its voltage.')
+item('adc','模数转换器 ADC|ADC','adc',
+ '在规定时刻量取输入电压，并用有限位数把它编码。参考电压决定每一格代表多少伏。|Samples voltage and assigns a finite digital code. The reference sets the voltage represented by a step.',
+ '保持采样率，把位数从 2 调到 10。|Raise resolution from 2 to 10 bits at fixed rate.')
+item('bridgeD','整流桥|Diode bridge','rect',
+ '四只二极管两两轮流导通，把交流的两个半周送到同一方向的负载。|Alternating pairs of four diodes steer both half-cycles through a load in the same direction.',
+ '全桥模式下追踪 A 到 B，再追踪 B 到 A。|In full bridge mode trace A to B and B to A.')
+item('bridge','惠斯通电桥|Wheatstone bridge','bridge',
+ '两个分压器并列，比较中间节点的电势，可把微小阻值变化变成差分电压。|Compares the midpoints of two dividers to turn resistance changes into a differential voltage.',
+ '调两个右臂阻值，让表读零。|Adjust the right arms for a null.')
+item('opamp','运算放大器|Operational amplifier','amp',
+ '放大两输入端之间的差，结合反馈网络可设定闭环增益。缓冲电路能减小后级对前级的负载影响。|Amplifies an input difference. Feedback sets closed-loop gain. Buffering reduces loading of an earlier stage.',
+ '提高增益直到削顶。|Raise gain until clipping.')
+item('reference','参考端与地|Reference node','return',
+ '给电压选一个比较的起点。标为零伏的电路参考点不一定和大地或保护接地相连。|Defines a voltage reference. Signal ground need not be earth or protective earth.',
+ '增大回流电感，观察参考点之间的差值。|Increase L and inspect reference shifts.')
+item('mos','场效应管 MOSFET|MOSFET','mos',
+ '栅源电压控制漏源通道。低侧开关串在负载与回路参考端之间。这里用简化三端图表示。|Gate-to-source voltage controls a channel between drain and source. This low-side switch uses a simplified three-terminal drawing.',
+ '比较关断电压和导通损耗。|Compare off voltage and on loss.')
+item('clock','采样时钟|Sample clock','adc',
+ '告诉转换器何时取样。采样间隔等于采样频率的倒数。|Sets sampling instants. Period is the reciprocal of the rate.',
+ '比较 10 与 30 Sa/s。|Compare 10 and 30 Sa/s.')
+item('logic','逻辑门|Logic gate','logic',
+ '把一个或多个逻辑条件变成输出状态。与、或、与非表示不同的判断规则。|Combines logic states into a result. AND, OR and NAND follow different truth tables.',
+ '试遍四种输入组合。|Try every input combination.')
+item('port','源端与终端|Source & load ports','modes',
+ '把一整段激励或负载电路压缩成一个接口。双线外的机壳和环境也可能参与回流。|Represents the drive or load by its interface. The chassis or environment can also carry return current.',
+ '切到共模，寻找外部路径。|Find the external path in CM mode.')
+item('current','理想电流源|Ideal current source','return',
+ '按设定施加电流，理想情况下能提供维持该电流所需的电压。真实电流源有输出电压范围。|Prescribes current. A real source has a limited compliance voltage.',
+ '固定电流幅值，改变频率。|Hold current amplitude and vary frequency.')
+item('parasitic','寄生电容|Stray capacitance','stray',
+ '相邻导体间即使没有装电容器，也可能通过变化的电场耦合电流。|An unintended electric field between conductors can couple current without an installed capacitor.',
+ '改变 pF 量级的电容，看峰值。|Change a few picofarads and inspect the peak.')
+const partName=k=>t(parts[k].name)
+
+
+;
+
+const sources={
+ dmm:['Keysight · How to use a digital multimeter','2022 · DC voltage, current, resistance','https://www.keysight.com/blogs/en/tech/bench/2022/06/14/how-to-use-a-digital-multimeter'],
+ res:['OpenStax · University Physics Vol. 2','§§9.1–9.5 · Current, resistance, Ohm’s law and power','https://openstax.org/books/university-physics-volume-2/pages/9-summary'],
+ dc:['OpenStax · University Physics Vol. 2','§§10.1–10.3, 10.5 · DC circuits, Kirchhoff and RC','https://openstax.org/books/university-physics-volume-2/pages/10-summary'],
+ meter:['OpenStax · University Physics Vol. 2','§10.4 · Electrical Measuring Instruments','https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments'],
+ capacitor:['OpenStax · University Physics Vol. 2','§8.1 · Capacitors and Capacitance','https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance'],
+ energy:['OpenStax · University Physics Vol. 2','§8.3 · Energy Stored in a Capacitor','https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor'],
+ faraday:['OpenStax · University Physics Vol. 2','Ch. 13 · Faraday’s law and generator EMF','https://openstax.org/books/university-physics-volume-2/pages/13-key-equations'],
+ ac:['OpenStax · University Physics Vol. 2','§§15.1–15.6 · AC, RMS, power and transformers','https://openstax.org/books/university-physics-volume-2/pages/15-summary'],
+ rlc:['OpenStax · University Physics Vol. 2','§15.3 · RLC Series Circuits with AC','https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac'],
+ led:['TI · Fundamentals to automotive LED driver circuits','SLYY163 · pp. 3–4 · current limiting','https://www.ti.com/lit/wp/slyy163/slyy163.pdf'],
+ diode:['MIT OpenCourseWare · 6.622 Power Electronics','Spring 2023 · Lecture 2, Analysis Methods and Rectifiers','https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/mit6_622_s23_lec02_hand.pdf'],
+ full:['Analog Devices · Full Bridge Rectifier','Glossary · bridge operation','https://www.analog.com/en/resources/glossary/full-bridge-rectifier.html'],
+ smu:['SMU · Worksheet 7: Time-varying RC circuits','Summer 2025 · Measurement 1','https://www.physics.smu.edu/tneumann/110X_Summer2025/intro/1106/worksheet7/'],
+ filter:['Washington and Lee University · Just Passing Through: RC filters','Fall 2022 · Fig. 1','https://erickson.academic.wlu.edu/files/courses_2022/circuits_f2022/labs/RC_filters_f2022.pdf'],
+ ntc:['TI · Thermal switch circuit','SNOAA02A · Design step 4 · β model','https://www.ti.com/lit/ab/snoaa02a/snoaa02a.pdf'],
+ bridge:['Analog Devices · Design Considerations for a Low-Cost Sensor and A/D Interface','Wheatstone bridge','https://www.analog.com/en/resources/technical-articles/design-considerations-for-a-low-cost-sensor-and-ad-interface.html'],
+ amp:['Analog Devices · Ideal Voltage Feedback Op Amp','MT-032 · Rev. 0, Fig. 6, non-inverting amplifier','https://www.analog.com/media/en/training-seminars/tutorials/MT-032.pdf'],
+ mos:['TI · Fundamentals of On-Resistance in Load Switches','SLVA771 · linear region','https://www.ti.com/lit/an/slva771/slva771.pdf'],
+ adc:['Analog Devices · Data Conversion Handbook','Ch. 2 · Fig. 2.5 · ideal ADC','https://www.analog.com/media/en/training-seminars/design-handbooks/Data-Conversion-Handbook/Chapter2.pdf'],
+ alias:['Analog Devices · What the Nyquist Criterion Means to Your Sampled Data System Design','MT-002 · Rev. A','https://www.analog.com/media/en/training-seminars/tutorials/MT-002.pdf'],
+ logic:['TI · SN74HC08','2-input AND','https://www.ti.com/product/SN74HC08'],
+ or:['TI · SN74HC32','2-input OR','https://www.ti.com/product/SN74HC32'],
+ nand:['TI · SN74HC00','2-input NAND','https://www.ti.com/product/SN74HC00'],
+ modes:['Analog Devices · Understanding Common-Mode Signals','Two-wire parallel and earth return','https://www.analog.com/en/resources/technical-articles/2022/07/16/08/25/understanding-commonmode-signals.html'],
+ return:['Analog Devices · Grounding Data Converters and Solving the Mystery of AGND and DGND','MT-031 · Rev. A, pp. 2–3','https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf'],
+ stray:['Analog Devices · Isolated Data Transmission and Power Conversion Integrated Into a Surface-Mount Package','Barrier capacitance','https://www.analog.com/en/resources/technical-articles/isolated-data-transmission-and-power-conversion-integrated-into-a-surface-mount-package.html']
+}
+labs.meters.source.push('dmm')
+labs.divider.source.push('dmm')
+labs.logic.source.push('or','nand')
+labs.sensor.source.push('adc')
+
+
+;
+
+// Small component experiments live in the part index and only change their own state.
+const extraParts={}
+function extra(key,lesson,name,desc,activity,source,fields){
+ item(key,name,lesson,desc,activity)
+ labs[lesson].parts.push(key)
+ sources[key]=source
+ labs[lesson].source.push(key)
+ extraParts[key]=fields
+}
+extra('fuse','heat','熔断器|Fuse',
+ '熔体发热到一定程度会断开回路。过电流越大，通常动作越快。熔断后不能靠开关复位。|A fuse link opens after sufficient heating. More overcurrent generally shortens the opening time. It does not reset like a switch.',
+ '给一条 6 V 模拟支路并接更多 100 Ω 负载，观察同一根供电线的电流。|Add parallel 100 Ω loads to a 6 V model. Watch the supply current.',
+ ['Littelfuse · Fuse Fundamentals','Time-current characteristics','https://www.littelfuse.com/assetdocs/fuse-fundamentals-at-the-heart-of-electrical-systems-fuses-keep-operations-live?assetguid=55d2e833-b53b-467f-a0c2-f15ff2316db3'],
+ [input('并联负载数|Loads',2,1,5,1),input('脉冲时长|Pulse length',.5,.05,1,.05,'s')])
+extra('relay','parallel','电磁继电器|Relay',
+ '电磁线圈吸合衔铁，带动另一边的触点。控制回路和负载回路可以有各自的电源。|Energizing a coil moves an armature and switches a separate contact. The control and load loops can have separate sources.',
+ '比较常开和常闭触点。「常」指线圈没有通电时的状态。|Compare normally open and normally closed contacts. “Normal” means the coil is de-energized.',
+ ['Omron · Technical Guide for General-purpose Relays','General relay, p. 1','https://www.ia.omron.com/data_pdf/guide/36/generalrelay_tg_e_10_6.pdf'],
+ [choices('线圈|Coil',0,['断电|Off','通电|On']),choices('触点|Contact',0,['常开|N.O.','常闭|N.C.'])])
+extra('opto','stray','光耦合器|Photocoupler',
+ '封装内的 LED 把电信号变成光，另一侧的光敏器件把它变成电信号。两侧不需要直接的导电连接。|An internal LED sends light to a sensor on the other side. The two sides need no direct conductive connection.',
+ '光敏管接通时会把输出拉低。观察上拉电阻怎样决定关断状态的输出。|With a pull-up, the detector pulls the output low when illuminated. Check the dark state.',
+ ['Toshiba · What Is a Photocoupler?','§5-4 · Light emission and detection','https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/e-learning/discrete/chap5/chap5-4.html'],
+ [choices('输入 LED|Input LED',0,['灭|Off','亮|On']),input('上拉 R|Pull-up',10,1,20,1,'kΩ')])
+extra('bjt','mos','双极型晶体管 BJT|Bipolar transistor',
+ '在简化的 NPN 放大区，较小的基极电流可以控制较大的集电极电流。结果还受电源和负载限制。|In a simplified active-region NPN model, small base current controls a larger collector current, limited by the supply and load.',
+ '增加基极电流，看集电极电流从哪里开始不再成比例增加。|Raise base current until collector current stops increasing proportionally.',
+ ['Analog Devices · BJT device as a switch','Activity · cutoff and saturation','https://wiki.analog.com/university/courses/eps/bjt-switch'],
+ [input('基极电流|Base current',100,0,400,10,'µA'),input('集电极电阻|Collector R',200,100,500,10,'Ω')])
+extra('ldo','cell','低压差线性稳压器 LDO|LDO regulator',
+ '线性稳压器试图让输出电压保持在目标值。输入太低会失去调节余量，输入过高会增加发热。|A linear regulator aims for a fixed output. Too little headroom loses regulation. More input voltage increases heating.',
+ '先降低输入，再提高负载电流，分别观察输出和损耗。|Lower input voltage, then increase current. Compare output and loss.',
+ ['Analog Devices · The Fundamentals of LDO Design and Applications','Fig. 1 · dropout operation','https://www.analog.com/en/lp/001/fundamentals-of-ldo-design-and-applications.html'],
+ [input('输入电压|Input',4,2.8,5,.1,'V'),input('负载电流|Load current',100,10,300,10,'mA')])
+extra('comparator','logic','比较器与滞回|Comparator & hysteresis',
+ '比较器把输入和门槛比较，输出高或低。把上升和下降的门槛分开，可以减少噪声导致的来回跳变。|A comparator produces a high or low output. Separate rising and falling thresholds can suppress noise chatter.',
+ '把噪声峰值保持在 30 mV，将两个门槛的间距从 0 增大到 100 mV。|Hold ripple at 30 mV peak and widen the threshold gap from zero to 100 mV.',
+ ['TI · Inverting Comparator With Hysteresis Circuit','SNOA997A · two thresholds, here modeled non-inverting','https://www.ti.com/document-viewer/lit/html/SNOA997'],
+ [input('噪声峰值|Ripple peak',30,0,120,5,'mV'),input('门槛间距|Hysteresis',0,0,160,10,'mV')])
+
+function benchExtra(key,a,b){
+ if(key==='fuse'){
+  const surge=.06*a,tripTime=.02/(surge**2)
+  return {surge,tripTime,open:b>=tripTime,i2t:surge**2*Math.min(b,tripTime)}
+ }
+ if(key==='relay')return {lit:a!==b}
+ if(key==='opto')return {out:a?0:3.3,ma:a?3.3/b:0}
+ if(key==='bjt'){
+  const i=Math.min(a*1e-6*100,4.8/b)
+  return {i,vce:5-i*b,sat:100*a*1e-6>=4.8/b-1e-12}
+ }
+ if(key==='ldo'){
+  const v=Math.min(3.3,a-.2)
+  return {v,loss:(a-v)*b/1000,reg:a>=3.5}
+ }
+ if(key==='comparator'){
+  let on=0,switches=0,points=[]
+  for(let j=0;j<=400;j++){
+   const x=-a*Math.cos(8*Math.PI*j/400)
+   const next=x>b/2+1e-8?1:x< -b/2-1e-8?0:on
+   if(next!==on)switches++
+   on=next;points.push([x,on])
+  }
+  return {switches,points}
+ }
+}
+let extraKey='',mini=[]
+function changeMini(i,v){
+ mini[i]=Number(v)
+ $('miniVal'+i).textContent=unitReading(extraParts[extraKey][i],mini[i])
+ showMiniResult()
+}
+function miniPanel(key){
+ if(!extraParts[key])return ''
+ extraKey=key;mini=extraParts[key].map(f=>f[1])
+ return `<div id="miniPanel"><div id="miniResult"></div>`+extraParts[key].map((f,i)=>{
+  const [label,n,min,max,step]=f
+  if(Array.isArray(min))return `<label class="choice">${t(label)} <select aria-label="${t(label)}" id="mini${i}" onchange="changeMini(${i},this.value)">${min.map((s,j)=>`<option value="${j}">${t(s)}</option>`).join('')}</select><output id="miniVal${i}" hidden></output></label>`
+  return `<label class="field"><span>${t(label)}</span><input id="mini${i}" type="range" min="${min}" max="${max}" value="${n}" step="${step}" oninput="changeMini(${i},this.value)"><output id="miniVal${i}">${unitReading(f,n)}</output></label>`
+ }).join('')+`<small id="miniNote"></small><small><a href="${sources[key][2]}" target="_blank" rel="noopener noreferrer">${sources[key][0]} ↗</a></small></div>`
+}
+function showMiniResult(){
+ if(!$('miniResult'))return
+ const [a,b]=mini,h=benchExtra(extraKey,a,b)
+ let art='',label='',more=''
+ const link=(x,y,w=75,col=cobalt)=>path(`M${x} ${y}h${w}l-9 -7m9 7 -9 7`,col,4)
+ if(extraKey==='fuse'){
+  art=word(85,53,'6 V',ink,24)+link(119,45)+g(275,45,symbol('fuse',{on:!h.open}))+link(340,45)+word(480,53,a+' × 100 Ω',ink,19)
+  label=`${t('初始|Initial')} ${ma(h.surge)} · ${t('脉冲结束|End')} ${ma(h.open?0:h.surge)} · ${h.open?t('已断开|Open'):t('未断开|Intact')}`
+  more=t('短脉冲练习，假定累计 I²t 达 0.02 A²s 时断开，此后电流为零。忽略散热和电弧。不能用来选真实熔断器。|Pulse model opens at an assumed 0.02 A²s. No cooling or arcing. Not for selecting a fuse.')
+ }else if(extraKey==='relay'){
+  art=g(101,52,symbol('coil'))+path('M175 50h77',a?cobalt:grey,3,'stroke-dasharray="5 6"')+g(313,51,symbol('switch',{on:h.lit}))+link(372,50,45)+g(478,48,symbol('lamp',{on:h.lit}),0,.79)
+  label=t(h.lit?'触点闭合，灯亮|Contact closed, lamp on':'触点断开，灯灭|Contact open, lamp off')
+  more=t('虚线表示机械联动。假定线圈已充分吸合或释放，省略触点弹跳和完整的电源回路。|Dashed mechanical linkage. Fully engaged or released. Contact bounce and supply loops omitted.')
+ }else if(extraKey==='opto'){
+  art=g(89,61,symbol('led',{on:a}),0,.74)+link(152,48,92,a?amber:grey)+path('M267 10v78',grey,2,'stroke-dasharray="5 4"')+g(342,52,symbol('switch',{on:a}))+word(472,55,V(h.out),teal,22)
+  label=`OUT ${V(h.out)} · ${t('上拉电流|Pull-up current')} ${fmt(h.ma)} mA`
+  more=t('光敏三极管近似为理想开关，上拉到 3.3 V。没有计算传输比和绝缘性能。|Ideal detector switch with 3.3 V pull-up. No transfer ratio or insulation rating.')
+ }else if(extraKey==='bjt'){
+  art=word(78,52,a+' µA',ink,21)+link(136,45,63)+g(271,45,symbol('bjt'),0,.82)+link(327,45,66)+word(474,52,ma(h.i),teal,22)
+  label=`${t(!a?'截止|Cutoff':h.sat?'饱和|Saturation':'放大区|Active')} · VCE = ${V(h.vce)}`
+  more=t('只算静态。假定 β = 100、供电 5 V、饱和压降 0.2 V。Ic 取 βIb 与 4.8 V/R 中的较小值。|Static model with β = 100, supply 5 V and 0.2 V saturation. Ic = min(βIb, 4.8 V/R).')
+ }else if(extraKey==='ldo'){
+  art=word(83,52,V(a),ink,22)+link(135,45)+g(275,45,symbol('ldo'))+link(340,45)+word(483,52,V(h.v),teal,22)
+  label=t(h.reg?'稳压|Regulated':'压差不足|Dropout')+' · '+t('损耗|Loss')+' '+mw(h.loss)
+  more=t('假定最低压差 0.2 V，Vout = min(3.3 V, Vin − 0.2 V)。忽略静态电流，损耗近似为压差乘电流。|Approximate dropout 0.2 V. Vout = min(3.3 V, Vin − 0.2 V). Loss ≈ voltage drop × load current, ignoring quiescent current.')
+ }else{
+  const route=i=>h.points.map(([x,on],j)=>(j?'L':'M')+(75+j*1.16)+' '+(i?127-30*on:46-x*.32)).join('')
+  art=path('M75 46h464',grey,1)+path(`M75 ${46-b*.16}h464 M75 ${46+b*.16}h464`,amber,1.8,'stroke-dasharray="5 5"')+path(route(0),cobalt,2)+path(route(1),teal,2.8)+word(34,52,'IN',cobalt,18)+word(34,119,'OUT',teal,18)
+  label=t('四周期内输出翻转|Transitions over four cycles')+' '+h.switches
+  more=t('初始为低。输入高于 1.65 V 加半个间距时置高，低于减半个间距时置低，其余保持。采用同相判断，门槛相等处不变。|Initially low. High above 1.65 V plus half the gap, low below 1.65 V minus half the gap. Holds state otherwise. Non-inverting.')
+ }
+ $('miniResult').innerHTML=`<svg viewBox="0 0 560 ${extraKey==='comparator'?145:100}" aria-label="${partName(extraKey)}">${art}</svg><b class="blue">${label}</b>`
+ $('miniNote').textContent=more
+}
+
+
+;
+
+// All illustrations are drawn locally. Components share the coordinate origin.
+const ink='#17375c', cobalt='#146ce5',teal='#008579',amber='#cc6817',grey='#6a819b'
+const traceColors=[cobalt,teal,amber,'#8051b8']
+const g=(x,y,s,rot=0,scale=1)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">${s}</g>`
+const path=(d,color=ink,width=4,extra='')=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`
+const shape=(d,color,stroke='none',w=2)=>`<path d="${d}" fill="${color}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`
+const rect=(x,y,w,h,r,fill,stroke='none',sw=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+const dot=(x,y,r,fill,stroke='none',sw=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+const word=(x,y,text,color=ink,size=20,wt=600,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}" font-weight="${wt}">${text}</text>`
+const grad=name=>`url(#ca-${name})`
+const circlePin=(x,y)=>dot(x,y,14,'#a57934')+dot(x,y-2,12,grad('gold'),'#85591c')+dot(x,y-2,6,grad('steel'),'#af8a50',1)+path(`M${x-3} ${y+1}l6 -6`,'#65707a',2)
+function defs(){
+ let h=`<defs>
+ <pattern id="ca-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.35" fill="#c3d4e9"/></pattern>
+ <radialGradient id="ca-glow"><stop stop-color="#fff8ad"/><stop offset=".4" stop-color="#ffe57d" stop-opacity=".8"/><stop offset="1" stop-color="#ffce38" stop-opacity="0"/></radialGradient>
+ <radialGradient id="ca-lit" cx=".42" cy=".42" r=".6"><stop stop-color="white"/><stop offset=".43" stop-color="#fffbc3"/><stop offset=".86" stop-color="#ffdf64"/><stop offset="1" stop-color="#ffb636"/></radialGradient>
+ <filter id="ca-shadow" x="-50%" y="-50%" width="210%" height="210%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#0f3455" flood-opacity=".14"/></filter>`
+ const list={steel:['#71849a','#e6f1fa','#a4b3c2','#56677c'],gold:['#bc792e','#fff3bc','#ffc455','#a55d21'],
+  blue:['#1d4284','#4e9fff','#1674f0','#124797'],night:['#142943','#3e5979','#213c60','#102641'],ice:['#d3e7f9','#fff','#dceaf5','#9db9d2'],
+  orange:['#b75511','#ffb051','#ef8321','#b95118'],sand:['#ce9354','#ffe7b7','#f3cf92','#b57937'],
+  cherry:['#891b41','#fc7e78','#e53435','#a4102c'],pcb:['#fbfdff','#f6faff','#eaf3fe','#e1effd']}
+ for(const [key,v] of Object.entries(list))h+=`<linearGradient id="ca-${key}" x2="${['sand','pcb'].includes(key)?0:1}" y2="${['sand','pcb'].includes(key)?1:0}">${v.map((z,i)=>`<stop offset="${i/3}" stop-color="${z}"/>`).join('')}</linearGradient>`
+ return h+'</defs>'
+}
+function battery(){
+ return `<g filter="url(#ca-shadow)">`+rect(-16,-97,32,19,5,grad('steel'))+rect(-31,74,62,18,5,grad('steel'))+rect(-39,-85,78,170,11,grad('night'))+rect(-39,-85,78,53,9,grad('orange'))+rect(-39,-42,78,12,0,grad('orange'))+path('M-38 -29h76','#ffd79b',3)+path('M-9 -56h18 M0 -65v18 M-8 64h16','white',5)+g(0,9,shape('M5 -22L-13 3H-2L-6 22L13 -5H3Z','#eaf7ff'))+'</g>'
+}
+function lamp(bright=1){
+ const power=Math.min(1,Math.sqrt(bright))
+ const bulb='M-27 37 C-27 15 -56 12 -56 -27 A56 56 0 1 1 56 -27 C56 12 27 15 27 37 Z'
+ let h=rect(-63,63,126,33,14,grad('night'))+rect(-48,53,96,28,10,grad('steel'))
+ h+=dot(0,-25,58,'#eef4fa')+shape(bulb,grad('ice'),'#89aac7',3)
+ if(power>0){
+  h+=`<g opacity="${power}">${dot(0,-25,132,grad('glow'))}${shape(bulb,grad('lit'),'#ec9a22',3)}`
+  for(let i=-3;i<=3;i++)h+=g(0,-26,path('M0 -74v-13','#f8b729',5),i*32)
+  h+='</g>'
+ }
+ h+=path('M-35 -43q6 -17 23 -22','white',9)+path('M-10 39l-9 -65 M10 39l9 -65','#916e41',4)
+ h+=path('M-19 -26l7 8 6 -8 6 8 6 -8 6 8 7 -8',power?'#ee8526':'#708397',5)
+ h+=rect(-30,32,60,35,8,grad('steel'),'#7b899e')+path('M-26 45l52 -5M-26 56l52 -5','#67788e',4)
+ return h+circlePin(-48,79)+circlePin(48,79)
+}
+function knife(on=true){
+ return `<g filter="url(#ca-shadow)">`+rect(-94,-29,188,66,16,'#728ca9')+rect(-94,-34,188,62,16,grad('ice'),'#a7bfd6')+
+  rect(-79,-21,42,42,8,grad('gold'))+rect(37,-21,42,42,8,grad('gold'))+
+  g(-58,0,rect(-6,-9,143,19,8,grad('gold'),'#ba863d',2)+rect(47,-18,52,37,8,grad('blue'))+path('M54 -10h36','#9ad0ff',4),on?0:-29)+
+  circlePin(-58,0)+circlePin(58,0)+'</g>'
+}
+function physicalR(tag='R'){
+ return rect(-83,-6,166,12,5,grad('steel'))+rect(-59,-20,118,40,15,grad('sand'),'#c89052',1.5)+path('M-40 -17v34 M40 -17v34','#b67d44',4)+word(0,7,tag,'#634123',19)
+}
+function physicalC(label='C'){
+ return rect(-34,-44,68,89,8,grad('blue'))+`<ellipse cy="-43" rx="34" ry="12" fill="#d6e2ec" stroke="#829cb9" stroke-width="2"/>`+path('M-14 -47l28 8 M-14 -39l28 -8','#8999ab',2)+word(0,11,label,'white',24)
+}
+function physicalLED(on){
+ return (on?dot(0,-13,82,grad('glow')):'')+path('M-14 22v36 M14 22v36','#76899f',7)+shape('M-33 18V-15A33 33 0 0 1 33 -15V18Z',on?'#ff5448':grad('cherry'),'#c42f36')+path('M-23 -15q1 -15 13 -20','#ffbfb9',7)+rect(-39,12,78,13,5,'#bd2540')+(on?dot(0,-13,16,'#fff5ae'):'')
+}
+function symbol(type,opt={}){
+ const w=4,s=ink,bg='white',ln=(d)=>path(d,s,w)
+ const ring=dot(0,0,31,bg,s,w)
+ if(type==='ldo')return rect(-46,-28,92,56,8,bg,s,w)+word(0,7,'LDO',s,20)
+ if(type==='fuse')return rect(-50,-14,100,28,2,bg,s,w)+ln(opt.on===false?'M-56 0h32 M24 0h32':'M-59 0H59')
+ if(type==='relay')return g(0,-21,symbol('coil'),0,.63)+path('M0 -21V23',grey,2,'stroke-dasharray="3 4"')+g(0,27,symbol('switch'),0,.69)
+ if(type==='bjt')return ln('M-55 0H-21M-21 -31V31 M-21 -10L14 -32V-52M-21 10L14 32V52')+shape('M12 31L-4 30L3 19Z',ink)+word(-40,-13,'B',ink,15)+word(33,-35,'C',ink,15)+word(33,42,'E',ink,15)
+ if(type==='opto')return rect(-62,-38,124,76,5,bg,s,w)+g(-36,9,symbol('diode'),90,.55)+path('M-16 -18H8l-6 -5M-16 0H8l-6 -5',cobalt,3)+g(40,0,symbol('bjt'),0,.56)
+ if(type==='comparator')return symbol('opamp')+path('M-12 8h9V-7H6',cobalt,3)
+ if(type==='lamp')return (opt.on?dot(0,0,69,grad('glow')):'')+dot(0,0,33,opt.on?'#fff0a5':bg,s,w)+ln('M-23 -23L23 23 M23 -23L-23 23')
+ if(type==='cell')return rect(-33,-12,66,24,0,bg)+ln('M-33 -11H33 M-17 11H17')+word(-48,-7,'+',cobalt,23)+word(-35,20,'−',grey,23)
+ if(type==='switch')return rect(-50,-8,100,16,0,bg)+ln(opt.on?'M-44 0H44':'M-44 0L34 -39')+dot(-44,0,6,bg,s,3)+dot(44,0,6,bg,s,3)
+ if(type==='wire')return ln('M-52 0H52')+dot(-52,0,5,s)+dot(52,0,5,s)
+ if(type==='junction')return ln('M-49 0H49 M0 0V44')+dot(0,0,8,s)
+ if(['cap','parasitic'].includes(type))return rect(-30,-10,60,20,0,bg)+ln('M-30 -10H30 M-30 10H30')
+ if(['resistor','ntc','rheostat','load'].includes(type))return rect(-48,-17,96,34,1,bg,s,w)+(type==='ntc'?ln('M-48 33h20l58 -65')+word(44,-27,'−t',s,17):type==='rheostat'?ln('M0 -48V-17m-9 -10l9 10 9 -10'):opt.mark?word(0,7,opt.mark,s,18):'')
+ if(type==='coil')return rect(-60,-5,120,10,0,bg)+ln('M-60 0a15 20 0 0 1 30 0a15 20 0 0 1 30 0a15 20 0 0 1 30 0a15 20 0 0 1 30 0')
+ if(type==='led'||type==='diode')return (opt.on?dot(0,0,58,grad('glow')):'')+rect(-23,-25,46,50,0,bg)+shape('M-22 -24V24L21 0Z',opt.on?'#e95236':bg,s,w)+ln('M22 -25V25')+(type==='led'?ln('M-3 -30l20 -20m-10 0h10v10M19 -30l20 -20m-10 0h10v10'):'')
+ if(type==='reference')return ln('M0 -36V0M-33 0H33M-22 12H22M-10 24H10')
+ if(type==='opamp')return shape('M-42 -54V54L53 0Z',bg,s,w)+word(-24,-15,'+',s,21)+word(-24,28,'−',s,21)
+ if(type==='mos')return rect(-29,-32,58,64,0,bg)+ln('M0 -47V-25H-16M0 47V25H-16M-16 -33V33M-26 -34V34M-26 0H-55')+word(19,-34,'D',s,15)+word(19,45,'S',s,15)
+ if(type==='current')return ring+ln('M0 18V-18l-9 10m9 -10 9 10')
+ if(type==='ac'||type==='generator')return ring+ln('M-19 0Q-9 -26 0 0T19 0')
+ if(type==='ammeter'||type==='voltmeter')return ring+word(0,9,type==='ammeter'?'A':'V',s,27)
+ if(type==='xfmr')return g(-17,0,symbol('coil'),90,.7)+g(17,0,symbol('coil'),-90,.7)+ln('M-4 -45V45M4 -45V45')
+ if(type==='bridge'||type==='bridgeD')return ln('M0 -43L53 0 0 43 -53 0Z')+word(0,7,type==='bridge'?'ΔV':'±',s,20)
+ return rect(-48,-29,96,58,9,bg,s,w)+word(0,7,opt.mark||({port:'S / Z',clock:'CLK',adc:'ADC',logic:'&'})[type]||'Z',s,21)
+}
+
+
+;
+
+const $=id=>document.getElementById(id)
+const t=(str,en)=>{
+ if(en!==undefined)return english?en:str
+ const words=Array.isArray(str)?str:String(str).split('|')
+ return words[english?1:0]??words[0]
+}
+const iconPaths={
+ map:'M3 5h3v3H3z M10 6.5h11 M3 11h3v3H3z M10 12.5h11 M3 17h3v3H3z M10 18.5h11',
+ parts:'M5 5h14v14H5z M9 2v3m6 -3v3M2 9h3m-3 6h3m4 4v3m6 -3v3m4 -13h3m-3 6h3M9 9h6v6H9z',
+ book:'M5 3h15v18H5z M3 8h4m-4 8h4m3 -8h6m-6 4h6m-6 4h4',
+ globe:'M22 12a10 10 0 1 1 -20 0 10 10 0 1 1 20 0 M2 12h20 M12 2q-9 10 0 20q9 -10 0 -20',
+ left:'M15 5l-7 7 7 7',right:'M9 5l7 7 -7 7',down:'M5 9l7 7 7 -7',
+ guide:'M12 6Q6 3 2 5V19Q6 17 12 20Q18 17 22 19V5Q18 3 12 6V20',
+ check:'M3 12l6 6 12 -13',close:'M5 5l14 14 M5 19L19 5',
+ plus:'M12 4v16 M4 12h16',reset:'M3 10a9 9 0 1 1 2 8 M3 4v6h6',
+ rotate:'M6 7C-5 11 5 18 15 16M18 8C28 13 19 17 11 16 M5 3l3 4 -4 3M12 4v16',
+ play:'M7 4v16l13 -8z',pause:'M8 5v14M16 5v14',
+ path:'M3 12h18m-6 -6 6 6 -6 6M6 6V4M6 18v2',
+ quiz:'M9 18h6M10 21h4M9 15Q1 6 9 3Q17 0 19 8Q19 12 15 15Z',
+ goal:'M12 21a9 9 0 1 1 1 -18 M20 10a8 8 0 0 1 -8 11 M12 16a4 4 0 1 1 0 -8 M12 12l9 -9m-4 0v4h4',
+ info:'M22 12a10 10 0 1 1 -20 0 10 10 0 1 1 20 0 M12 11v6 M12 7v.3',
+ star:'M12 2l3 7h7l-5 5 1 8 -6 -4 -6 4 1 -8 -5 -5h7z'
+}
+function icon(key){
+ return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${key==='pause'?3.3:1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[key]}"/></svg>`
+}
+function btn(label,fn,classes='',extra=''){
+ return `<button class="${classes}" onclick="${fn}" ${extra}>${label}</button>`
+}
+const pageStart=()=>window.scrollTo({top:0,behavior:'instant'})
+let noticeTimer
+function toast(msg){
+ clearTimeout(noticeTimer);$('toast').textContent=msg
+ noticeTimer=setTimeout(()=>$('toast').textContent='',2400)
+}
+function safeRead(key,fall){
+ try{return JSON.parse(localStorage.getItem('circuit2-'+key))??fall}catch{return fall}
+}
+function safeWrite(key,value){
+ try{localStorage.setItem('circuit2-'+key,JSON.stringify(value));return true}catch{return false}
+}
+let english=safeRead('en',false)===true
+const readProgress=safeRead('done',[])
+let completed=new Set(Array.isArray(readProgress)?readProgress.filter(k=>typeof k==='string'&&Object.hasOwn(labs,k)):[])
+let bookmarks=[],states={},labNow,p,m,spec,historyHere
+let u=0,spectral=false,diagram=false,angle=0,answer=-1,hintShown=false,autoExample=false
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
+let running=!reduceMotion.matches,phaseOffset=[],prevFrame=0
+let currentMode='',backFn=null,level=0,sub=0
+const validId=id=>Object.hasOwn(labs,id)?id:'loop'
+const sameLesson=()=>course.filter(x=>x.stage===labNow.stage)
+const labIndex=()=>sameLesson().findIndex(x=>x.id===labNow.id)
+const isAnimated=()=>m.sample||!['logic','plates','project'].includes(labNow.id)
+function setLanguage(){
+ english=!english
+ safeWrite('en',english)
+ paint()
+}
+function group(key,opts,selected,handler){
+ return `<div class="segment" role="group" aria-label="${key}">`+opts.map((v,j)=>btn(t(v),`${handler}(${j})`,j===selected?'on':'',`aria-pressed="${j===selected}"`)).join('')+'</div>'
+}
+function showDialog(title,html,mode='',back=null,scroll=true){
+ currentMode=mode;backFn=back
+ $('modalTitle').textContent=title
+ $('back').hidden=!back;$('back').innerHTML=icon('left')
+ $('back').setAttribute('aria-label',t('返回|Back'))
+ $('close').innerHTML=icon('close')
+ $('close').setAttribute('aria-label',t('关闭|Close'))
+ $('content').innerHTML=html
+ if(!$('panel').open)$('panel').showModal()
+ if(scroll)$('panel').scrollTop=0
+}
+function unitReading(field,value){
+ const [name,def,options,vals,step,unit]=field
+ if(Array.isArray(options))return t(options[vals.indexOf(value)])
+ return `${unit.startsWith('×')?fmt(10**value):fmt(value,6)} ${unit}`.trim()
+}
+function statusProject(){
+ if(labNow.id!=='project'){$('review').innerHTML='';return}
+ const span=(key,zh,en)=>`<div><h3 class="${m.checks[key]?'good':'bad'}">${m.checks[key]?'✓':'○'} ${t(zh,en)}</h3>`
+ const values=[t('25 °C 灭|25 °C off'),t('50 °C 亮|50 °C on'),t('开路报错|Open flagged'),t('短路报错|Short flagged')]
+ const seen=historyHere.cases||new Set()
+ const expanded=$('review').querySelector('details')?.open
+ $('review').innerHTML=`<div class="line"><h2>${t('设计复核|Design checks')}</h2><small>${t('练习指标 · 与真实产品无关|Fictional exercise targets')}</small></div>
+ <div class="designGrid">${span(0,'区分温度','Temperature separation')}
+ ${t('35 °C 灭，45 °C 亮。允许的点亮码上限为','Off at 35 °C, on at 45 °C. Allowed trip codes')} <b>${m.hotMax}–${m.coldMin-1}</b>。</div>
+ ${span(1,'抗干扰与响应','Ripple and response')}
+ ${t('残余峰值|Residual peak')} ${mv(m.ripple)} / 10 mV<br>${t('到 95%|95% time')} ${time(m.settle)} / 400 ms</div>
+ ${span(2,'指示灯电流','LED current')}
+ ${t('要求 3–6 mA，计算范围|Target 3–6 mA. Range')} <b>${fmt(m.lowI*1000)}–${fmt(m.highI*1000)} mA</b></div></div>
+ <div class="line">${values.map((v,i)=>btn((seen.has(i)?'✓ ':'')+v,`edit('event',${i})`,p.event===i?'on':'')).join('')}</div>
+ <details ${expanded?'open':''}><summary>${t('怎么算最不利的组合？|How are the limits checked?')}</summary>
+ <p>${t('固定供电 3.3 V。热敏电阻取标称的 ±5%，上拉电阻 ±1%。35 °C 取最低电压减残余峰值，45 °C 取最高电压加残余峰值，再换算成码值。图中四种工况展示标称直流终值。','Fixed 3.3 V. NTC ±5%, pull-up ±1%. Subtract ripple at the lowest 35 °C voltage and add it at the highest 45 °C voltage, then quantize. Four displayed cases use nominal DC endpoints.')}</p>
+ <p>${t('假设缓冲器输出叠加 50 Hz、100 mV 峰值的干扰。取滤波电阻 10 kΩ ±1%，电容 ±10%。最小 RC 算最大残余 100 mV/√[1+(2π·50·RC)²]，最大 RC 算最慢响应 −ln(0.05)·RC。响应只算滤波器。','Assume 100 mV peak at 50 Hz on the buffer output. Filter R = 10 kΩ ±1%, C ±10%. Smallest RC gives maximum ripple 100 mV/√[1+(2π·50·RC)²]. Largest RC gives slowest settling −ln(0.05)·RC. Filter only.')}</p>
+ <p>${t('独立理想驱动高电平 3.3 V，LED 正向压降 1.8–2.2 V，限流电阻 ±5%。最小电流为 1.1 V/(1.05R)，最大为 1.5 V/(0.95R)。码值 ≤ 5 或 ≥ 1018 报探头故障。','Ideal 3.3 V driver, LED drop 1.8–2.2 V, limiter ±5%. Min 1.1 V/(1.05R), max 1.5 V/(0.95R). Codes ≤ 5 or ≥ 1018 flag a fault.')}</p>
+ <p>${t('每次改动设计参数后重新检查四种工况。没有模拟探头热惯性、参考源漂移或临床报警。','Repeat the four cases after any design change. Thermal lag, reference drift and clinical alarm behavior are outside this model.')}</p></details>`
+}
+
+
+;
+
+function drawBoard(){
+ const id=labNow.id,d=diagram||labNow.stage>=2, basic=labNow.stage===0
+ let layer='',items='',notes=''
+ const W=d?6:15
+ function wire(route,n=0,color=cobalt,thin=false){
+  const weight=thin?3:W
+  if(!d&&!thin)layer+=path(route,'#b9cde6',weight+5,'transform="translate(0 5)"')
+  layer+=path(route,color,weight)
+  if(!d&&!thin)layer+=path(route,'white',2,'opacity=".35" transform="translate(0 -4)"')
+  if(n!==null)layer+=path(route,'white',d?3.7:6.8,`data-flow="${n}" stroke-dasharray="${d?'4 20':'2 22'}"`)
+ }
+ function act(x,y,svg,key,opt='',rot=0,scale=1){
+  const isChange=typeof opt==='string'&&opt
+  const label=isChange?t(labNow.fields[opt][0]):partName(key)
+  const listen=isChange?`data-change="${opt}"`:`data-part="${key}"`
+  items+=`<g class="hot" tabindex="0" role="button" aria-label="${label}" ${listen}>`+
+   g(x,y,`<rect class="hit" x="-58" y="-51" width="116" height="102" rx="12" fill="transparent"/>`+svg,rot,scale)+`</g>`
+ }
+ function tag(x,y,str,color=ink,size=20){
+  const l=[...str].reduce((n,c)=>n+(/[\u3400-\u9fff]/.test(c)?1:.59),0)
+  let w=Math.ceil(l*size+21)
+  notes+=g(x,y,rect(-w/2,-size*.82,w,size*1.64,8,'white','#d7e4f1')+word(0,size*.34,str,color,size))
+ }
+ function joint(x,y){items+=dot(x,y,7,ink)}
+ function source(x=105,txt='3 V',type='cell',mid=214){
+  const real=!d&&type==='cell'
+  act(x,mid,real?battery():symbol(type),type)
+  tag(real?x+91:(type==='cell'?x+63:x),real?mid:mid+65,txt,cobalt,19)
+ }
+ function resist(x,y,label,vert=false,real=!d,kind='resistor'){
+  act(x,y,real?physicalR(label):symbol(kind,{mark:label}),kind,'',vert?90:0)
+ }
+ function sw(x,y,key,value,scale=1){
+  act(x,y,d?symbol('switch',{on:value}):knife(value),'switch',key,0,scale)
+ }
+ function bulb(x,y,glow,key,scale=1){
+  act(x,y,d?symbol('lamp',{on:glow>0}):lamp(glow),'lamp',key,0,scale)
+ }
+ function loopTop(y=92,x1=107,x2=575){
+  wire(`M${x1} 211V${y+23}Q${x1} ${y} ${x1+23} ${y}H${x2-23}Q${x2} ${y} ${x2} ${y+23}V332Q${x2} 352 ${x2-20} 352H${x1+23}Q${x1} 352 ${x1} 329V211`)
+ }
+ if(id==='charge'){
+  if(d){
+   wire('M111 214V92H569V330H111V214')
+   bulb(569,211,m.glow,'')
+  }else{
+   wire('M111 216V114Q111 92 138 92H432Q459 92 459 119V290H504')
+   wire('M600 290H620Q647 290 647 319Q647 347 620 347H134Q111 347 111 324V216',0,'#29578c')
+   bulb(552,211,m.glow,'')
+  }
+  source(111,p.U+' V')
+  tag(335,50,t('观察线|Count here'),teal)
+  notes+=path('M335 72V130',teal,4,'stroke-dasharray="5 5"')+word(335,180,fmt(m.i)+' C/s',teal,23)+word(334,228,'× '+p.sec+' s',ink,21)+word(335,277,'= '+fmt(m.q)+' C',cobalt,25)
+ }else if(id==='loop'||id==='link'){
+  const top=114,low=340
+  if(!d){
+   wire('M116 163V138Q116 114 140 114H289')
+   wire('M411 114H449Q473 114 473 138V298Q473 310 489 310H511')
+   wire('M607 310H625Q640 310 640 325V331Q640 350 620 350H420',0,'#29578c')
+   wire('M280 350H138Q116 350 116 328V290',0,'#29578c')
+   bulb(559,231,m.glow,'')
+   tag(559,84,t('小灯泡|Bulb'),m.i?amber:grey)
+   source(116,'3 V','cell',211)
+  }else{
+   wire(`M116 214V${top}H305 M395 ${top}H559V${low}H420 M280 ${low}H116V214`)
+   source(116,'3 V')
+   bulb(559,214,m.glow,'')
+   tag(559,151,t('灯泡|Bulb'))
+  }
+  const y=d?low:350
+  if(id==='loop'){
+   sw(350,top,'s',p.s)
+   tag(350,182,t(p.s?'开关闭合|Closed':'开关断开|Open'),p.s?teal:amber)
+   const lead=p.w?path('M-71 0H71','#29578c',W)+path('M70 0H-69','white',d?3:6,'data-flow="0" stroke-dasharray="2 22"'):
+    path('M-71 0H-19L8 23 M45 0H71',grey,W)
+   act(350,y,lead+circlePin(-69,0)+circlePin(69,0),'wire','w')
+   tag(350,y-48,t(p.w?'回路线|Return':'缺口|Gap'),p.w?ink:amber)
+  }else{
+   if(d)wire('M305 114H395')
+   else wire('M289 114H411')
+   const bar=p.mat===0?path('M-53 0H53',grey,3,'stroke-dasharray="4 9"'):rect(-66,-15,132,30,6,['white',grad('orange'),grad('night'),'#efa4aa'][p.mat])
+   act(350,y,bar+circlePin(-70,0)+circlePin(70,0),'wire','mat')
+   tag(350,y-51,t(labNow.fields.mat[2][p.mat]),ink)
+  }
+ }else if(id==='series'){
+  if(!d){
+   wire('M95 165V105Q95 80 120 80H225Q250 80 250 105V261H299')
+   wire('M385 261H466',0,teal)
+   wire('M552 261H596Q618 261 618 282V324Q618 348 595 348H116Q95 348 95 326V293',0,'#29578c')
+   bulb(342,190,m.ga,'',.9)
+   if(p.state===0)bulb(509,190,m.gb,'state',.9)
+   else act(509,261,(p.state===2?path('M-43 0H43',cobalt,14)+path('M-43 0H43','white',6,'data-flow="0" stroke-dasharray="2 22"'):'')+circlePin(-43,0)+circlePin(43,0),'wire','state')
+   tag(342,65,'A');tag(509,65,'B')
+  }else{
+   wire('M95 215V130H430 M540 130H604V325H95V215')
+   bulb(294,130,m.ga,'');tag(294,65,'A')
+   if(p.state===0){wire('M430 130H540',1);bulb(485,130,m.gb,'state')}
+   else act(485,130,(p.state===2?path('M-55 0H55',cobalt,6)+path('M-55 0H55','white',3.7,'data-flow="0" stroke-dasharray="4 20"'):'')+circlePin(-55,0)+circlePin(55,0),'wire','state')
+   tag(485,65,'B')
+  }
+  source(95)
+ }else if(id==='parallel'){
+  const x1=302,x2=548
+  wire('M190 356H97V75H190')
+  source(97)
+  for(let [j,x,v] of [[1,x1,p.a],[2,x2,p.b]]){
+   const color=j===1?cobalt:teal
+   if(j===1){
+    wire('M190 75H238',1,color)
+    wire(d?'M366 75V356H190':'M366 75V287H335 M269 287V356H190',1,color)
+   }else{
+    wire('M190 75V31H449V75H484',2,color)
+    wire(d?'M612 75V392H190V356':'M612 75V287H581 M515 287V392H190V356',2,color)
+   }
+   sw(x,75,j===1?'a':'b',v,.68)
+   if(d)wire(`M${x-64} 75h35 M${x+29} 75h35`,j,color)
+   bulb(d?x+64:x,233,v,j===1?'a':'b',d?1:.68)
+   tag(x-44,147,j===1?'A':'B',color)
+  }
+  joint(190,75);joint(190,356)
+ }else if(['meters','network','ohm','heat','led','wire','cell'].includes(id)){
+  const parallel=id==='network'&&p.conn
+  if(parallel){
+   wire('M312 350H106V86H312')
+   wire('M312 86V350',1,teal)
+   wire('M312 86H566V350H312',2,amber)
+   joint(312,86);joint(312,350)
+   resist(312,218,'R₁',true);resist(566,218,'R₂',true)
+   tag(390,216,p.A+' Ω',teal);tag(481,216,p.B+' Ω',amber)
+  }else{
+   if(id==='led'&&!d){
+    wire('M106 211V110Q106 87 129 87H465Q488 87 488 110V258Q488 277 508 277H551')
+    wire('M579 277H608Q627 277 627 296V333Q627 352 608 352H129Q106 352 106 329V211',0,'#29578c')
+   }else loopTop(87,106,565)
+   if(id==='meters'||id==='network'){
+    resist(311,87,'R₁');resist(565,218,'R₂',true)
+    if(id==='meters'){
+     act(310,352,symbol('ammeter'),'ammeter')
+     const [x,y,route]=[[310,213,'M219 87V213H410V87'],[397,219,'M565 128H397V306H565'],[286,210,'M106 115H286V310H106']][p.probe]
+     wire(route,null,teal,true)
+     act(x,y,symbol('voltmeter'),'voltmeter','probe')
+     tag(x+(p.probe===1?-95:94),y,fmt(m.v)+' V',teal)
+     tag(310,397,fmt(m.i*1000)+' mA',cobalt,18)
+    }else{tag(311,151,p.A+' Ω');tag(461,218,p.B+' Ω')}
+   }else if(id==='wire'){
+    resist(311,87,'1 Ω')
+    act(565,218,rect(-p.area*8-3,-85,6+p.area*16,170,5,grad(['orange','steel','night'][p.mat])),'wire','mat')
+    tag(439,221,fmt(p.len)+' m');tag(438,268,p.area+' mm²')
+    act(311,352,symbol('ammeter'),'ammeter')
+   }else if(id==='cell'){
+    resist(213,87,'r')
+    sw(420,87,'open',!p.open)
+    resist(565,218,'R',true)
+    tag(219,150,p.r+' Ω');tag(468,218,p.R+' Ω')
+    items+=rect(44,45,238,278,18,'none','#889fb8',2)
+    tag(237,258,t('电源内部|Inside'),grey,17)
+   }else{
+    resist(326,87,'R')
+    tag(326,154,p.R+' Ω')
+    if(id==='led'){
+     act(565,219,d?symbol('led',{on:m.i>0}):physicalLED(m.i>0)+circlePin(-14,58)+circlePin(14,58),'led','rev',d?(p.rev?-90:90):0)
+     if(!d)notes+=word(531,313,p.rev?'K':'A',ink,18)+word(600,313,p.rev?'A':'K',ink,18)
+     tag(391,227,p.rev?t('反向|Reverse'):'LED',m.i?amber:grey)
+    }else{
+     act(565,218,symbol('ammeter'),'ammeter')
+     tag(432,218,fmt(m.i*1000)+' mA')
+     if(id==='heat')notes+=word(326,272,fmt(m.joules)+' J',amber,29)
+    }
+   }
+  }
+  source(106,fmt(id==='cell'?p.E:id==='wire'?1:p.U)+' V')
+ }else{
+  advancedBoard({wire,act,sw,tag,joint,source,resist,loopTop,add:s=>items+=s,note:s=>notes+=s})
+ }
+ const pad=d?rect(15,14,670,398,22,'#fbfdff','#d7e6f5'):rect(15,19,670,399,26,'#afc6de')+rect(15,10,670,399,26,grad('pcb'),'#c2d5ed',2)
+ const screw=(x,y)=>dot(x,y,9,'#f9fcff','#adc2d9',4)
+ const face=pad+rect(15,12,670,397,26,grad('grid'))+(d?'':screw(41,37)+screw(659,37)+screw(41,381)+screw(659,381))
+ const scale=1-Math.abs(angle)*.002
+ $('board').innerHTML=`<g id="boardPlane" transform="translate(350 213) rotate(${angle}) scale(${scale}) translate(-350 -213)">${face}${layer}${items}<g pointer-events="none">${notes}</g></g>`
+ $('board').setAttribute('aria-label',t(labNow.title))
+}
+
+
+;
+
+function advancedBoard({wire,act,sw,tag,joint,source,resist,loopTop,add,note}){
+ const id=labNow.id
+ const addSym=(x,y,key,angle=0,size=1,mark)=>act(x,y,symbol(key,{mark}),key,'',angle,size)
+ const box=(x,y,w,h,label,value,key,color=cobalt)=>{
+  act(x,y,rect(-w/2,-h/2,w,h,13,'white',color,2)+word(0,-8,label,color,19)+word(0,19,value,ink,19),key)
+ }
+ if(id==='divider'||id==='sensor'){
+  const divided=id==='divider'
+  wire('M355 352H102V65H355V205')
+  wire('M355 205V352',divided?1:0,teal)
+  source(102,divided?p.U+' V':'3.3 V')
+  resist(355,135,divided?'R₁':'R',true)
+  resist(355,282,divided?'R₂':'',true,false,divided?'resistor':'ntc')
+  tag(236,137,(divided?p.A:p.R)+' kΩ')
+  tag(236,279,fmt(divided?p.B:m.rt/1000)+' kΩ',teal)
+  joint(355,205);joint(355,352)
+  if(divided&&p.load){
+   wire('M355 205H570V352H355',2,amber)
+   resist(570,279,'RL',true,false,'load')
+   tag(575,159,p.load===1?'10 kΩ':'2 kΩ',amber)
+  }else{
+   wire('M355 205H570V352H355',null,teal,true)
+   addSym(570,278,'voltmeter')
+  }
+  tag(467,255,fmt(m.v)+' V',teal)
+  tag(454,158,'OUT',teal,17)
+  return
+ }
+ if(id==='plates'){
+  const gap=14*p.gap,up=214-gap,down=214+gap
+  wire(`M106 213V71H537V${up} M537 ${down}V356H106V213`,null)
+  source(106,'5 V')
+  sw(300,71,'iso',!p.iso)
+  act(537,214,rect(-81,-gap,162,gap*2,4,p.er===1?'#f4faff':'#dfe4ff')+rect(-89,-gap-8,178,9,2,grad('orange'))+rect(-89,gap,178,9,2,grad('steel')),'cap')
+  for(let i=0;i<5;i++){
+   note(word(470+i*33,up-14,'+',amber,21))
+   note(word(470+i*33,down+26,'−',cobalt,21))
+  }
+  tag(326,217,p.gap+' mm');tag(325,272,'εᵣ = '+p.er)
+  tag(320,150,fmt(m.v)+' V',teal)
+  return
+ }
+ if(['rc','low','rlc','stray','return'].includes(id)){
+  const ret=id==='return',rlc=id==='rlc',step=id==='rc'
+  if(ret){
+   const detour=p.L===50,short=p.L===5
+   const track=detour?'M99 208V82H586V277H523V365H467V336H410 M290 336H226V365H169V277H99V208':short?'M99 208V82H586V274H410 M290 274H99V208':'M99 208V82H586V336H410 M290 336H99V208'
+   const y=short?274:336
+   wire(track)
+   wire('M410 '+y+'a15 20 0 0 0 -30 0a15 20 0 0 0 -30 0a15 20 0 0 0 -30 0a15 20 0 0 0 -30 0',0,amber)
+   addSym(99,199,'current');tag(171,209,fmt(p.A)+' A',cobalt,17)
+   resist(586,194,'Z',true,false,'load')
+   wire(`M244 ${y}V169H456V${y}`,null,grey,true)
+   act(350,169,symbol('voltmeter'),'voltmeter')
+   tag(271,129,'−',grey);tag(429,129,'+',teal)
+   tag(350,222,'ΔV',teal);tag(350,y+44,p.L+' nH',amber)
+   act(350,y-16,rect(-52,-30,104,50,0,'transparent'),'coil')
+  }else{
+   loopTop(84,102,574)
+   if(step&&p.off)tag(167,216,'0 V',grey)
+   else source(102,step?'5 V':rlc?'1 V pk':'5 V pk',step?'cell':'ac')
+   if(id!=='stray'){
+    resist(rlc?230:340,84,'R')
+    tag(rlc?230:340,143,rlc?p.R+' Ω':p.R+' kΩ')
+   }
+   if(rlc){addSym(428,84,'coil');tag(428,143,p.L+' mH')}
+   
+   addSym(574,221,id==='stray'?'parasitic':'cap')
+   tag(445,223,id==='stray'?p.P+' pF':p.C+' nF',teal)
+   tag(346,303,t('参考端|Reference'),grey,18)
+   note(word(187,58,'I →',cobalt,18))
+   if(!rlc)note(word(629,197,'+',teal,24)+word(629,259,'−',teal,24))
+  }
+  return
+ }
+ if(id==='gen'){
+  loopTop(67,101,588)
+  source(101,t('发电机|Gen.'),'generator')
+  resist(588,214,'R',true);tag(588,293,'100 Ω')
+  add(rect(217,127,55,158,7,'#d95246')+word(244,212,'N','white',28)+rect(427,127,55,158,7,cobalt)+word(454,212,'S','white',28))
+  for(let j=0;j<4;j++)add(g(350,146+40*j,path('M-66 0H64l-9 -6m9 6 -9 6','#8daed0',3)))
+  add(`<g id="rotor">${g(350,207,rect(-68,-8,136,16,6,grad('gold'),amber,2)+path('M0 0V-51l-7 8m7 -8 7 8',ink,4)+dot(0,0,6,ink))}</g>`)
+  tag(350,314,t('线圈俯视 · 法线箭头|Coil top view · normal'),ink,17)
+  return
+ }
+ if(id==='xfmr'){
+  wire('M89 212V81H296V124 M296 298V341H89V212')
+  wire('M401 125V81H599V341H401V298',1,teal)
+  addSym(89,212,'ac');tag(177,214,'6 V~')
+  addSym(296,211,'coil',90,1.45);addSym(401,211,'coil',-90,1.45)
+  add(path('M340 109V313 M358 109V313','#55728d',9))
+  resist(599,211,'R',true)
+  tag(199,143,'100');tag(498,143,''+p.N,teal)
+  tag(499,213,fmt(m.v)+' V~',teal)
+  tag(490,279,p.R+' Ω')
+  joint(296,103);joint(401,103)
+  note(word(348,379,t('两侧电压均为有效值|RMS voltages'),grey,18))
+  return
+ }
+ if(id==='rect'){
+  if(!p.full){
+   wire('M108 216V92H357')
+   wire('M357 92H580V340H108V216',1,teal)
+   source(108,p.U+' V pk','ac');addSym(339,92,'diode')
+   resist(580,214,'R',true);tag(458,216,'100 Ω')
+   tag(344,174,'0.6 V')
+  }else{
+   wire('M439 213H161')
+   wire('M300 74H577V352H300',1,teal)
+   wire('M161 213L300 74 M300 352L439 213',2,cobalt)
+   wire('M439 213L300 74 M300 352L161 213',3,amber)
+   for(let [x,y,a] of [[231,144,-45],[369,282,-45],[369,144,-135],[231,282,-135]])addSym(x,y,'diode',a,.85)
+   for(let [x,y] of [[161,213],[439,213],[300,74],[300,352]])joint(x,y)
+   addSym(300,213,'ac');resist(577,213,'R',true)
+   tag(105,212,'A');tag(483,211,'B');tag(577,300,'100 Ω')
+   tag(300,40,'+',teal);tag(300,387,'−',teal)
+  }
+  return
+ }
+ if(id==='bridge'){
+  wire('M283 354H87V67H283')
+  wire('M283 67V354',1,teal)
+  wire('M283 67H563V354H283',2,amber)
+  source(87,'3.3 V')
+  for(let [x,y,lbl] of [[283,138,'R₁'],[283,283,'R₂'],[563,138,'R₃'],[563,283,'R₄']])resist(x,y,lbl,true)
+  for(let y of [138,283])tag(202,y,'10 kΩ',teal,17)
+  tag(480,138,p.A+' kΩ',amber,18);tag(480,283,p.B+' kΩ',amber,18)
+  wire('M283 212H563',null,grey,true)
+  joint(283,212);joint(563,212);joint(283,67);joint(283,354)
+  act(423,212,symbol('voltmeter'),'voltmeter')
+  note(word(348,201,'+',teal,24)+word(503,201,'−',amber,24))
+  return
+ }
+ if(id==='amp'){
+  wire('M104 123H263 M263 167H198V294',null,cobalt,true)
+  wire('M358 145H581',null,cobalt,true)
+  wire('M501 145V294H98V364',0,teal)
+  joint(198,294);joint(501,145)
+  addSym(305,145,'opamp');addSym(98,364,'reference')
+  resist(350,294,'Rf');resist(148,294,'Rg')
+  tag(102,84,'Vin '+p.U+' V')
+  tag(539,92,fmt(m.out)+' V',m.sat?amber:teal)
+  tag(350,354,p.B+' kΩ');tag(152,238,p.A+' kΩ')
+  tag(350,227,t('反馈|Feedback')+' '+fmt(m.fb)+' V',teal,18)
+  note(word(350,45,t('供电 0–3.3 V · 空载|0–3.3 V · no load'),grey,18))
+  return
+ }
+ if(id==='mos'){
+  wire('M105 207V72H550V243 M550 307V354H105V207')
+  if(p.gate)wire('M550 243V307')
+  source(105,'5 V');resist(550,146,'RL',true,false,'load')
+  tag(454,146,p.R+' Ω');addSym(550,275,'mos')
+  wire('M244 275H496',null,grey,true)
+  box(295,275,137,73,t('栅极 G|Gate'),t(p.gate?'高|High':'低|Low'),'mos')
+  tag(319,152,fmt(m.v)+' V · DS')
+  note(word(304,386,t('栅压相对源极 S|Gate drive relative to S'),grey,17))
+  return
+ }
+ if(id==='adc'||id==='logic'){
+  if(id==='adc'){
+   wire('M156 205H533',null,grey,true)
+   wire('M350 99V180',null,grey,true)
+   box(124,205,144,93,t('输入|Input'),p.f+' Hz','ac')
+   box(350,96,180,67,t('采样时钟|Clock'),p.fs+' Sa/s','clock')
+   box(350,205,155,93,'ADC',p.bits+' bit','adc')
+   box(570,205,139,93,t('码值|Code'),'','adc',teal)
+   note(word(570,228,'',teal,24).replace('<text','<text id="liveCode"'))
+   add(`<g id="bits"></g>`);tag(350,355,'Vref = 3.3 V')
+  }else{
+   wire('M119 130H248V186H302 M119 294H248V235H302 M394 210H566',null,grey,true)
+   for(const [x,y,k] of [[119,130,'a'],[119,294,'b']])act(x,y,rect(-49,-36,98,72,12,p[k]?cobalt:'white',cobalt,2)+word(0,9,k.toUpperCase()+'  '+p[k],p[k]?'white':cobalt,26),'switch',k)
+   act(350,210,rect(-56,-56,112,112,9,'white',ink,4)+word(0,10,['&','≥1','&'][p.kind],ink,40)+(p.kind===2?dot(415-350,0,9,'white',ink,3):''),'logic','kind')
+   act(566,210,physicalLED(m.on),'led')
+   tag(566,299,'Y = '+m.on,m.on?teal:grey)
+   tag(350,114,['AND','OR','NAND'][p.kind])
+  }
+  return
+ }
+ if(id==='modes'){
+  wire('M111 98H587')
+  wire('M111 218H587',1,teal)
+  wire('M587 218V343H111V218',2,amber)
+  wire('M111 98V218 M587 98V218',null,grey)
+  addSym(111,157,'port',0,.83,'S');addSym(587,157,'load',0,.85,'Z')
+  tag(350,65,'I₁   →',cobalt);tag(350,183,'I₂   →',teal)
+  tag(350,302,t('外部回流|External return')+'  ←',amber)
+  return
+ }
+ if(id==='project'){
+  // Signal chain only. Arrow links depict data transfer, not series current.
+  const nodes=[[136,110,t('热敏分压|NTC divider'),fmt(m.v)+' V','ntc'],
+   [350,110,t('缓冲与低通|Buffer + RC'),fmt(m.tau*1000)+' ms','cap'],
+   [565,110,'ADC',String(m.code),'adc'],
+   [565,300,t('故障检查|Fault check'),t(m.fault?'异常|Fault':'正常|Normal'),'logic'],
+   [350,300,t('点亮条件|Light if'),'≤ '+p.cut,'logic'],
+   [136,300,'LED',fmt(m.ledI*1000)+' mA','led']]
+  for(const [x,y,a] of [[243,110,0],[457,110,0],[565,205,90],[457,300,180],[243,300,180]])add(g(x,y,path('M-24 0H19l-9 -8m9 8 -9 8',grey,4),a))
+  for(const [x,y,a,b,k] of nodes)box(x,y,168,95,a,b,k,m.fault?amber:m.lit?teal:cobalt)
+  tag(350,205,t(m.fault?'故障优先 · 抑制正常指示':m.lit?'温升指示灯亮':'温升指示灯灭',m.fault?'Fault overrides indicator':m.lit?'LED on':'LED off'),m.fault?amber:m.lit?teal:ink)
+  note(word(350,390,t('信号流向图 · 箭头不表示电流|Signal flow, not current direction'),grey,17))
+ }
+}
+
+
+;
+
+const fmt=(x,n=4)=>Math.abs(x)<1e-10?'0':Number(x.toPrecision(n)).toString()
+const V=x=>fmt(x)+' V',ma=x=>fmt(1000*x)+' mA',mw=x=>fmt(x*1000)+' mW',mv=x=>fmt(1000*x)+' mV',W=x=>fmt(x)+' W'
+const hz=x=>x>=1e6?fmt(x/1e6)+' MHz':x>=1e3?fmt(x/1e3)+' kHz':fmt(x)+' Hz'
+const timeUnit=x=>x>=1?1:x>=.001?1e-3:x>=1e-6?1e-6:1e-9
+const time=x=>fmt(x/timeUnit(x))+' '+({1:'s',.001:'ms',.000001:'µs',1e-9:'ns'})[timeUnit(x)]
+function readings(){
+ const id=labNow.id
+ const shine=g=>t(g>=.98?'明亮|Bright':g>0?'微亮|Dim':'不亮|Off')
+ const wireState=t(m.i>0?'接通|Closed':'断开|Open')
+ const I='电流 I|Current I',P='功率 P|Power P',Va='端电压|Terminal V'
+ switch(id){
+ case 'loop':case 'link':return [['回路|Path',wireState],['小灯泡|Bulb',shine(m.glow)]]
+ case 'series':case 'parallel':return [['灯泡 A|Bulb A',shine(m.ga)],['灯泡 B|Bulb B',shine(m.gb)]]
+ case 'charge':return [[I,ma(m.i)],['通过电荷|Charge',fmt(m.q)+' C'],['转化能量|Energy',fmt(m.joules)+' J']]
+ case 'meters':return [['电流表|Ammeter',ma(m.i)],['电压表|Voltmeter',V(m.v)],['U₁ + U₂',V(m.va+m.vb)]]
+ case 'ohm':return [[I,ma(m.i)],['换成安培|In amperes',fmt(m.i)+' A'],[P,mw(m.power)]]
+ case 'network':return [['总电阻|Total R',fmt(m.res)+' Ω'],['总电流|Total I',ma(m.i)],['总功率|Power',W(p.U*m.i)]]
+ case 'heat':return [[I,ma(m.i)],[P,W(m.power)],['发热量 Q|Heat Q',fmt(m.joules)+' J']]
+ case 'led':return [['LED 电流|LED current',ma(m.i)],['电阻压降|R drop',V(m.vr)],['电阻功耗|R loss',mw(m.power)]]
+ case 'wire':return [[I,ma(m.i)],['样品电压|Sample V',V(m.v)],['样品电阻|Sample R',fmt(m.res)+' Ω']]
+ case 'cell':return [[I,fmt(m.i)+' A'],[Va,V(m.v)],['负载功率|Load power',W(m.power)]]
+ case 'divider':return [['空载输出|No load',V(m.v0)],['实际输出|Output',V(m.v)],['源电阻|Source R',fmt(m.req/1000)+' kΩ']]
+ case 'plates':return [['电容 C|C',fmt(m.cap*1e12)+' pF'],['电荷量 Q|Charge',fmt(m.q*1e12)+' pC'],['板间电压|Voltage',V(m.v)]]
+ case 'rc':return [['时间常数 τ|Time τ',time(m.tau)],['截止频率|Cutoff',hz(m.fc)],['初始电流|Initial I',(p.off?'−':'')+fmt(5/p.R)+' mA']]
+ case 'gen':return [['周期 T|Period',time(m.period)],['峰值|Peak',V(m.peak)],['有效值|RMS',V(m.rms)]]
+ case 'xfmr':return [['次级有效值|Output RMS',V(m.v)],['初级电流|Input RMS',ma(m.ia)],['次级电流|Load RMS',ma(m.ib)]]
+ case 'sensor':return [['热敏电阻|NTC',fmt(m.rt/1000)+' kΩ'],['输出|Output',fmt(m.v,6)+' V'],['10 位码|10-bit code',m.code+'']]
+ case 'rect':return [['输出峰值|Output peak',V(m.peak)],['电流峰值|Peak current',ma(m.peak/100)],['脉动频率|Ripple',m.peak?hz(p.full?100:50):'—']]
+ case 'low':return [['输入频率|Frequency',hz(m.f)],['增益|Gain',fmt(20*Math.log10(m.gain))+' dB'],['输出相位|Phase',fmt(m.phase*180/Math.PI)+'°']]
+ case 'rlc':return [['谐振 f₀|Resonance',hz(m.f0)],['电流峰值|Peak I',ma(m.peak)],['电流相位|Phase',fmt(m.phase*180/Math.PI)+'°']]
+ case 'bridge':return [['左中点|Left',V(m.left)],['右中点|Right',V(m.right)],['左 − 右|Left − right',mv(m.v)]]
+ case 'amp':return [['增益设定|Set gain',fmt(m.gain)+' ×'],['线性预测|Linear',V(m.ideal)],['实际输出|Output',V(m.out)]]
+ case 'mos':return [[I,ma(m.i)],['VDS',V(m.v)],['开关损耗|Switch loss',mw(m.power)]]
+ case 'adc':return [['采样间隔|Interval',time(1/p.fs)],['每格 LSB|LSB',mv(m.step)],['折叠后|Apparent',hz(m.alias)]]
+ case 'logic':return [['输入 A|Input A',p.a+''],['输入 B|Input B',p.b+''],['输出 Y|Output Y',m.on+'']]
+ case 'modes':return [['I₁ 系数|I₁ coeff.',(p.D+p.M)+' mA'],['I₂ 系数|I₂ coeff.',(p.M-p.D)+' mA'],['Σ 峰值|Σ peak',2*p.M+' mA']]
+ case 'return':return [['频率|Frequency',hz(m.f)],['ωL',fmt(TAU*m.f*p.L*1e-9)+' Ω'],['ΔV 峰值|Peak ΔV',mv(m.peak)]]
+ case 'stray':return [['频率|Frequency',hz(m.f)],['电压峰值|Peak V','5 V'],['电流峰值|Peak I',fmt(m.peak)+' mA']]
+ case 'project':return [['分压输出|Divider',V(m.v)],['ADC',String(m.code)],['LED',ma(m.ledI)]]
+ }
+}
+function feedback(){
+ const voltage=V, sample=p.mat
+ const b=x=>`<b>${x}</b>`
+ switch(labNow.id){
+ case 'loop':return !p.s&&!p.w?t('有两处断开。只合上开关够不够？|Two gaps. Is closing the switch enough?'):!p.s?t('开关两端分开了。点上面的开关让它们碰在一起。|The switch is open. Tap the top switch to make contact.'):!p.w?t('开关已合上，下面还有一个缺口。试着把线接回来。|The switch is closed, but the bottom wire has a gap. Reconnect it.'):t('看白点绕一圈，经过灯泡又回到电池。拔开下面的线，看看会怎样。|Follow the white dots through the bulb and back to the battery. What if you unplug the bottom lead?')
+ case 'link':return t(['缺口还空着。挑一件东西放进去。|Pick something to fill the gap.','铜片让电流通过。换成石墨，灯还会一样亮吗？|Copper conducts. Will graphite be as bright?','石墨能导电，灯比用铜片时暗。|Graphite conducts, but the light is dimmer.','橡皮把缺口填满了，电流还是过不去。|Rubber fills the space but blocks current here.'][sample])
+ case 'series':return t(['两盏灯共用一条路。拿掉 B，路还完整吗？|The bulbs share one path. Remove B. Is the path complete?','拿走 B 留下了一个缺口。试试换成一段线。|Removing B left a gap. Try a wire instead.','现在只有 A 用电，路仍然是通的。|A is now the only load on a complete path.'][p.state])
+ case 'parallel':return t(p.a&&p.b?'白点在路口分开，走过两盏灯后又会合。|The flow splits, passes both bulbs and rejoins.':p.a||p.b?'一条路断开了，另一条路还通着。|One path is open. The other still works.':'两条路都断开了。打开你想点亮的那盏。|Both paths are open. Choose a lamp to light.')
+ case 'charge':return t('每秒通过 '+fmt(m.i)+' 库仑。每库仑电荷经过小灯泡，转化 '+fmt(p.U)+' 焦耳的电能。',fmt(m.i)+' C passes each second. Each coulomb transfers '+fmt(p.U)+' joules to the bulb.')
+ case 'meters':return t('电流表串联，电压表跨接两点。|Ammeter in series, voltmeter across two points. ')+` U₁ ${voltage(m.va)} + U₂ ${voltage(m.vb)} = ${voltage(p.U)}`
+ case 'ohm':return `I = ${p.U} V ÷ ${p.R} Ω = ${b(ma(m.i))}`
+ case 'network':return p.conn?`I₁ ${ma(m.ia)} + I₂ ${ma(m.ib)} = ${b(ma(m.i))}`:`U₁ ${V(m.va)} + U₂ ${V(m.vb)} = ${b(V(p.U))}`
+ case 'heat':return `${W(m.power)} × ${p.sec} s = ${b(fmt(m.joules)+' J')} ≈ ${fmt(m.wh)} Wh`
+ case 'led':return p.rev?t('反向截止。这里忽略反向击穿。|Reverse bias. Breakdown is outside this model.'):m.i===0?t('还没有超过假定的导通压降。|Below or at the assumed forward drop.'):`I = (${p.U} − ${p.vf}) V ÷ ${p.R} Ω = ${b(ma(m.i))}`
+ case 'wire':return `ρ = ${fmt(m.res)} Ω × ${p.area} mm² ÷ ${p.len} m = ${b(fmt(m.rho)+' Ω·mm²/m')}`
+ case 'cell':return historyHere.fit?`${t('两次记录反推|From two logs')} E ≈ ${V(historyHere.fit.E)} · r ≈ ${fmt(historyHere.fit.r)} Ω`:`U = ${p.E} V − ${fmt(m.i)} A × ${p.r} Ω = ${b(V(m.v))}`
+ case 'divider':return `I₁ ${ma(m.i)} = I₂ ${ma(m.j)} + IL ${ma(m.h)}`
+ case 'plates':return t(p.iso?'从 1 mm、εᵣ = 1、5 V 初态固定电荷。|Fixed charge from 1 mm, εᵣ = 1 and 5 V. ':'电源维持 5 V。|Source holds 5 V. ')+`W = ½CU² = ${b(fmt(m.energy*1e9)+' nJ')}`
+ case 'sensor':return t('下臂 NTC · 供电和参考均为 3.3 V。|NTC below. Supply and reference 3.3 V. ')+` P = ${mw(m.power)}`
+ case 'amp':return m.sat?t('已到输出上限。继续加增益只会增大预测偏差。|Output clipped. Raising gain only increases the prediction error.'):t('线性区，反馈电压跟随输入。|Linear region. Feedback tracks input.')
+ case 'bridge':return `ΔV = ${V(m.left)} − ${V(m.right)} ≈ ${b(mv(m.v))}`
+ case 'mos':return t('负载功率|Load power')+` ${W(m.load)} · ${t('开关损耗|Switch loss')} ${mw(m.power)}`
+ case 'gen':return `P = Uᵣₘₛ²/R = ${mw(m.power)}`
+ case 'xfmr':return `P₁ = P₂ = ${W(m.power)} · 50 Hz`
+ case 'logic':return t('下表高亮行对应当前输入。|The highlighted row matches the current inputs.')
+ case 'project':return `<b>${t(m.fault?'探头故障|Probe fault':m.lit?'温升指示亮|Indicator on':'温升指示灭|Indicator off')}</b> · ${t('设计检查|Checks')} ${m.checks.filter(Boolean).length}/3 · ${t('已试工况|Cases')} ${historyHere.cases?.size||0}/4`
+ case 'return':return t('回路线形只标示预设情形。压降由 L 和电流变化率决定。|Route shape marks the preset. Voltage follows L and current slew rate.')
+ case 'adc':return t(p.fs<=2*p.f?'采样率没有高于信号频率的两倍。试试提高采样率。|The rate does not exceed twice the signal frequency. Raise it.':'单频信号满足采样条件。观察位数怎样影响台阶。|Sampling condition met for this tone. Compare quantization steps.')
+ default:return ''
+ }
+}
+
+
+;
+
+// Axes use the displayed quantity, including units. Opposite axes are color-coded.
+function graphSpec(){
+ const id=labNow.id
+ function scan(xName,end,x0,yName,unit,top,fn,lo=0){
+  return {title:xName,end,at:x0/end,names:[yName],units:[unit],bounds:[[lo,top]],fn:u=>[fn(u*end)]}
+ }
+ if(id==='charge')return scan('t / s',20,p.sec,'Q','C',2,t=>m.i*t)
+ if(id==='ohm')return scan('U / V',9,p.U,'I','mA',9000/p.R,x=>1000*x/p.R)
+ if(id==='heat')return scan('t / s',600,p.sec,'Q','J',Math.max(1,600*m.power),x=>x*m.power)
+ if(id==='led')return scan('U / V',9,p.U,'I','mA',1000*(9-p.vf)/p.R,x=>p.rev?0:1000*Math.max(0,x-p.vf)/p.R)
+ if(id==='wire')return scan('ℓ / m',10,p.len,'R','Ω',m.rho*10/p.area,x=>m.rho*x/p.area)
+ if(id==='cell')return scan('I / A',p.E/p.r,m.i,'U','V',p.E,x=>p.E-p.r*x)
+ if(id==='sensor')return scan('T / °C',80,p.temp,'U','V',3.3,x=>3.3*ntc(x)/(ntc(x)+1000*p.R))
+ if(id==='amp')return scan('Vin / V',2,p.U,'Vout','V',3.3,x=>Math.min(3.3,x*m.gain))
+ if(id==='plates')return {...scan('d / mm',4,p.gap-1,'U','V',25,x=>p.iso?5*(x+1)/p.er:5),offset:1}
+ if(id==='bridge')return scan('R₄ / kΩ',12,p.B,'ΔV','mV',1650,x=>1650-3300*x/(p.A+x),-1650)
+ if(id==='mos')return scan('Ron / Ω',5,p.ron,'P','mW',125000/(p.R+5)**2,x=>p.gate?25000*x/(p.R+x)**2:0)
+ if(!m.sample)return null
+ if((id==='low'||id==='rlc')&&spectral){
+  const low=id==='low'
+  const fn=u=>{
+   const x=10**(u*4-2)
+   return [low?-10*Math.log10(1+x*x):1000/p.R/Math.hypot(1,m.quality*(x-1/x))]
+  }
+  return {title:low?'f / fc':'f / f₀',end:1,at:(p.X+2)/4,names:[low?t('增益|Gain'):'I pk'],units:[low?'dB':'mA'],bounds:[low?[-40.01,0]:[0,1000/p.R]],fn,log:true}
+ }
+ const wave=(names,units,bounds)=>{
+  const timeScale=id==='rc'?5:id==='adc'?1:2
+  return {title:id==='rc'?'t / τ':id==='adc'?'t / s':'t / T',end:timeScale,names,units,bounds,fn:u=>m.sample(u).y,timed:true}
+ }
+ const pm=x=>[-x,x],shared=x=>[pm(x),pm(x)]
+ switch(id){
+ case 'rc':return wave(['Vc','I'],['V','mA'],[[0,5],p.off?[-5/p.R,0]:[0,5/p.R]])
+ case 'low':return wave(['Vin','Vc'],['V','V'],shared(5))
+ case 'rlc':return wave(['Vin','I'],['V','mA'],[pm(1),pm(1000*m.peak)])
+ case 'modes':return wave(['I₁','I₂','Σ'],['mA','mA','mA'],m.scale.map(pm))
+ case 'return':return wave(['I','ΔV'],['A','V'],m.scale.map(pm))
+ case 'stray':return wave(['V','I'],['V','mA'],m.scale.map(pm))
+ case 'gen':return wave(['U','I'],['V','mA'],[pm(m.peak),pm(10*m.peak)])
+ case 'xfmr':return wave(['U₁','U₂'],['V','V'],shared(Math.max(6,m.v)*Math.SQRT2))
+ case 'rect':return wave(['Vin','Vout'],['V','V'],shared(p.U))
+ case 'adc':return wave(['Vin',t('保持|Hold')],['V','V'],[[0,3.3],[0,3.3]])
+ }
+}
+const graphX=q=>54+292*q
+function graphY(y,i){
+ const [a,b]=spec.bounds[i]
+ return 119-(y-a)/(b-a)*108
+}
+function makePlot(){
+ spec=graphSpec()
+ $('chartbox').hidden=!spec&&labNow.id!=='logic'
+ $('chart').toggleAttribute('hidden',!spec)
+ $('key').innerHTML=$('readline').innerHTML=''
+ $('chart').innerHTML=''
+ if(!spec){
+  if(labNow.id==='logic'){
+   $('key').innerHTML='<table class="truth"><thead><tr><th>A</th><th>B</th><th>Y</th></tr></thead><tbody>'+
+    [0,1,2,3].map(j=>{const a=j>>1,b=j%2
+     return `<tr class="${a===p.a&&b===p.b?'on':''}"><td>${a}</td><td>${b}</td><td>${circuit('logic',{...p,a,b}).on}</td></tr>`}).join('')+'</tbody></table>'
+  }
+  return
+ }
+ const {names,units,bounds,fn,end,log,title}=spec
+ const dual=names.length>1&&units[0]!==units[1]
+ let h=''
+ for(let j=0;j<5;j++){
+  const u=j/4,x=graphX(u),y=119-108*u
+  h+=path(`M54 ${y}H346 M${x} 11V119`,'#dbe6f3',1)
+  for(let a=0;a<=(dual?1:0);a++){
+   const [l,r]=bounds[a]
+   let val=l+(r-l)*u
+   if(log&&labNow.id==='low')val=Math.round(val)
+   h+=word(a?350:49,y+4,fmt(val,3),dual?traceColors[a]:grey,12,500,a?'start':'end')
+  }
+  h+=word(x,136,log?['0.01','0.1','1','10','100'][j]:fmt(end*u+(spec.offset||0),3),grey,12,500)
+ }
+ h+=word(388,152,title,grey,12,600,'end')
+ if(bounds[0][0]<0&&bounds[0][1]>0)h+=path(`M54 ${graphY(0,0)}H346`,'#90abc6',1.4)
+ const resolution=labNow.id==='rlc'&&spec.log?2400:600
+ names.forEach((name,i)=>{
+  let d='',markers=''
+  const adc=labNow.id==='adc'&&i===1
+  if(adc){
+   for(let n=0;n<=p.fs;n++){
+    const x=graphX(n/p.fs),y=graphY(m.at(n).mid,i)
+    d+=n?`H${x}V${y}`:`M${x} ${y}`
+    markers+=dot(x,y,2.6,teal)
+   }
+  }else{
+   for(let j=0;j<=resolution;j++){
+    const u=j/resolution,y=fn(u)[i]
+    d+=(j?'L':'M')+graphX(u).toFixed(2)+' '+graphY(y,i).toFixed(3)
+   }
+  }
+  h+=path(d,traceColors[i],adc?1.5:i===0?2.8:2.3,i&&!adc?`stroke-dasharray="${i===1?'7 4':'2 6'}"`:'')+markers
+ })
+ h+=path('M0 7V122','#587795',1.2,'id="cursor"')
+ names.forEach((name,i)=>h+=`<circle id="point${i}" r="${5.3-i}" fill="${traceColors[i]}" stroke="white" stroke-width="1.2"/>`)
+ $('chart').innerHTML=h
+ $('chart').setAttribute('aria-label',names.map((v,i)=>v+' / '+units[i]).join(', ')+' · '+title)
+ $('key').innerHTML=names.map((v,i)=>`<span style="color:${traceColors[i]}">${['━','┄','··'][i]} ${v} <b id="y${i}"></b></span>`).join('')
+ let bottom=''
+ if(labNow.id==='low')bottom=`fc = ${hz(m.fc)} · Vc pk = ${V(5*m.gain)}`
+ else if(labNow.id==='rlc')bottom=`f = ${hz(m.freq)} · Q = ${fmt(m.quality)}`
+ else if(labNow.id==='rc')bottom=t('τ 为时间常数|τ is one time constant')
+ else if(spec.timed&&labNow.id!=='adc')bottom=`T = ${time(m.duration/2)}`
+ else if(labNow.id==='cell')bottom=t('负斜率的大小就是内阻|Slope = −r')
+ else if(labNow.id==='ohm')bottom=t('横轴为电压，纵轴为电流|Horizontal U, vertical I')
+ $('readline').innerHTML=`<span>${bottom}</span><span id="chartTime"></span>`
+}
+function plotCursor(s){
+ if(!spec)return
+ const z=spec.timed?u:spec.at,y=spec.timed?s.y:spec.fn(z)
+ $('cursor').setAttribute('transform',`translate(${graphX(z)} 0)`)
+ y.forEach((v,i)=>{
+  const node=$('point'+i)
+  node.setAttribute('cx',graphX(z));node.setAttribute('cy',graphY(v,i))
+  $('y'+i).textContent=fmt(v,labNow.id==='sensor'?6:4)+' '+spec.units[i]
+ })
+ if(spec.timed)$('chartTime').textContent='t = '+time(u*m.duration)
+ if(labNow.id==='adc')$('chartTime').textContent=`n = ${s.n} · ${t('码|Code')} ${s.code} · ${time(u)}`
+}
+
+
+;
+
+function openMap(){
+ const blocks=stages.map(([name,title,desc],j)=>{
+  const rows=course.filter(x=>x.stage===j)
+  return `<details ${j===labNow.stage?'open':''}><summary>${t(name)} · ${t(title)} <small>${rows.filter(r=>completed.has(r.id)).length}/${rows.length}</small></summary>
+  <small>${t(desc)}</small>`+
+  rows.map(r=>btn(`<small>${String(r.idx+1).padStart(2,'0')}</small>`+t(r.title)+(completed.has(r.id)?icon('check'):r===labNow?icon('right'):''),`enter('${r.id}')`,r===labNow?'courseRow on':'courseRow',`data-lab="${r.id}"`)).join('')+'</details>'
+ }).join('')
+ showDialog(t('课程地图|Course map'),`<div class="line"><b>${t('挑战进度|Challenges')} ${completed.size} / ${course.length}</b><small>${t('可以跳到任意一课。|All lessons are open.')}</small></div>${blocks}
+ <p class="subtle">${t('学习阶段只表示建议顺序。当前浏览器允许时，仅保存语言和已完成的挑战。更换浏览器或移动文件后可能看不到旧进度。|Stages suggest an order. Only language and completed goals are stored if available. Progress may not follow a copied file or browser change.')}</p>
+ ${completed.size?btn(t('清空挑战进度|Clear challenge history'),'confirmClear()','plain'):''}`,'map')
+}
+function confirmClear(){
+ showDialog(t('重新开始？|Start over?'),`<p>${t('这会清空这台浏览器里本课程的挑战进度，不会删除记录本。|This clears challenge progress for this course in this browser. Notes remain.')}</p><div class="line">${btn(t('取消|Cancel'),'openMap()')}${btn(t('确认清空|Clear progress'),"clearProgress()")}</div>`,'clear',openMap)
+}
+function clearProgress(){
+ completed.clear();safeWrite('done',[])
+ states={};historyHere={};drawGoal();statusProject();$('feedback').innerHTML=feedback();openMap()
+}
+function partButton(key,origin='guide'){
+ return btn(`<svg viewBox="-80 -64 160 128" class="partArt" aria-hidden="true">${symbol(key)}</svg><span>${partName(key)}${extraParts[key]?' · '+t('试一试|Try'):''}</span>`,`partDetail('${key}','${origin}')`,'',`data-item="${key}"`)
+}
+function partGrid(list,origin='guide'){
+ return `<div class="partGrid">${list.map(k=>partButton(k,origin)).join('')}</div>`
+}
+function openParts(){
+ showDialog(t('元件与电路图鉴|Parts & circuits'),`<input type="search" id="filterParts" placeholder="${t('输入名称或英文，如 电阻、LED、ADC|Search name, LED, ADC…')}" oninput="filterList(this.value)" aria-label="${t('查找元件|Search parts')}">
+ <div id="partList"></div>`,'parts')
+ filterList('')
+}
+function filterList(text){
+ const search=text.trim().toLowerCase()
+ const names=Object.keys(parts).filter(k=>(parts[k].name+' '+k).toLowerCase().includes(search))
+ const miniKeys=names.filter(k=>extraParts[k])
+ const here=names.filter(x=>labNow.parts.includes(x)&&!extraParts[x]),other=names.filter(x=>!here.includes(x)&&!extraParts[x])
+ $('partList').innerHTML=(here.length?`<p><b>${t('本课用到|In this lesson')}</b></p>${partGrid(here,'parts')}`:'')+
+  (miniKeys.length?`<p><b>${t('器件小实验|Component mini labs')}</b> · ${miniKeys.length}</p>${partGrid(miniKeys,'parts')}`:'')+
+  (other.length?`<p><b>${t('更多元件和概念|Other parts and concepts')}</b> · ${other.length}</p>${partGrid(other,'parts')}`:'')+
+  (names.length?'':`<p>${t('没有找到，试试简短的名称。|No match. Try a shorter name.')}</p>`)
+}
+function partDetail(key,origin='board'){
+ const x=parts[key],lab=labs[x.lesson]
+ const real={cell:()=>battery(),switch:()=>knife(false),lamp:()=>lamp(1),resistor:()=>physicalR(),led:()=>physicalLED(1),cap:()=>physicalC()}
+ const before=origin==='parts'?openParts:origin==='guide'?guide:null
+ const sample=real[key]?g(120,88,real[key](),0,.73)+word(120,193,t('外观示意|Model'),grey,18):''
+ const sx=sample?351:235
+ const illustration=`<svg viewBox="0 0 470 210" class="detailArt" aria-hidden="true">${sample}${g(sx,91,symbol(key),0,1.35)}${word(sx,193,t('图示|Diagram'),grey,18)}</svg>`
+ const related=course.filter(l=>l.parts.includes(key)&&l!==lab)
+ showDialog(partName(key),illustration+`<p>${t(x.role)}</p><div class="callout"><b>${t('试一下|Try it')}</b>　${t(x.tryIt)}</div>${miniPanel(key)}
+ <p>${btn(t(lab.title)+icon('right'),`enter('${x.lesson}')`,'primary')}</p>`+
+ (related.length?`<small>${t('同一元件还会出现在哪里？|Where else does it appear?')}</small><div class="line">${related.map(l=>btn(t(l.title),`enter('${l.id}')`,'plain')).join('')}</div>`:''),'part',before)
+ showMiniResult()
+}
+function changeLevel(i){level=i;guide()}
+function changeSub(i){sub=i;guide()}
+function links(){
+ return labNow.source.map(key=>{
+  const [org,section,url]=sources[key]
+  return `<p><a href="${url}" target="_blank" rel="noopener noreferrer">${org} ↗</a><br><small>${section}</small></p>`
+ }).join('')
+}
+function guide(){
+ const l=labNow
+ let html=group('Level',['L1 元件|L1 Parts','L2 操作|L2 Try','L3 原理|L3 Theory','L4 复核|L4 Review'],level,'changeLevel')
+ if(level===0)html+=`<p>${l.connection?t(l.connection):t('点一种元件，看看它负责什么，换掉它会怎样。|Choose a part to explore its role.')}</p>`+partGrid(l.parts)
+ if(level===1)html+=`<p><b>1　</b>${t(l.prompt)}</p><p><b>2　</b>${t(l.method||l.quiz[0])}</p><p><b>3　</b>${t(l.goal)}</p><div class="callout">${t('在「记一笔」中留下当前设置。只改一个量，再记一次，打开记录本对照。|Log the current settings. Change one variable, log again and compare in Notes.')}</div>`
+ if(level===2){
+  html+=group('Depth',['通俗理解|Intuition','物理机制|Physics','技术依据|Sources'],sub,'changeSub')
+  if(sub===0)html+=`<p>${t(l.intuition)}</p>`
+  if(sub===1)html+=`<div class="callout">${t(l.equation)}</div>`+unitsGuide()
+  if(sub===2)html+=`<p>${l.limits?t(l.limits):t(l.equation)}</p><small>${t('以下外链需联网。实验用的是自设示例值，推导和边界见本课说明。|External links require internet. Exercise values are illustrative.')}</small>`+links()
+ }
+ if(level===3)html+=`<p>${t(l.review)}</p><div class="callout">${t('复核时依次说清楚“我改了什么，哪个读数变了，为什么”。仿真结果只用于学习。|Explain what changed, which reading moved and why. Simulation results are for learning only.')}</div><p>${btn(t('打开记录本|Open notes'),'openBook()','plain')}</p>`
+ showDialog(t(l.title),html,'guide')
+}
+function unitsGuide(){
+ return `<details><summary>${t('字母和单位怎么看？|Symbols and units')}</summary>
+ <p>${t('U 或 V 表示电压，单位伏特 V。I 是电流，单位安培 A。R 是电阻，单位欧姆 Ω。P 是功率，单位瓦 W。|U or V is voltage in volts (V). I is current in amperes (A). R is resistance in ohms (Ω). P is power in watts (W).')}</p>
+ <p>${t('1 kΩ = 1000 Ω。1 mA = 0.001 A，1 µA = 0.000001 A。C 是电容，单位法 F。L 是电感，单位亨 H。|1 kΩ = 1000 Ω. 1 mA = 0.001 A, 1 µA = 0.000001 A. C is capacitance in farads, L inductance in henries.')}</p>
+ <p>m = 10⁻³　µ = 10⁻⁶　n = 10⁻⁹　p = 10⁻¹²</p>
+ <p>${t('f 是频率，单位赫兹 Hz。T = 1/f 是周期，τ 是时间常数，单位秒 s。pk 是峰值，RMS 是有效值。|Frequency f is in hertz. Period T = 1/f and time constant τ are in seconds. pk means peak. RMS means root mean square.')}</p></details>`
+}
+function about(){
+ showDialog(t('模型与资料|Model & sources'),`<b>Circuit Atlas 0.2 · ${course.length} ${t('个实验|activities')}</b>
+ <p>${t('白点表示约定电流，观察外电路时由正极经负载流向负极。运动已慢放，速度和明暗只用于比较，实际量值看读数。无电流时白点消失。图中器件外形、线长和比例不用于计算。|Dots follow conventional current. Motion and brightness are qualitative. Use readings for values. Dots disappear at zero current. Sizes and wire lengths are illustrative.')}</p>
+ <p>${t('波形图中的两种颜色对应两条曲线。同单位共用一根坐标轴，单位不同时分别读左右同色刻度。虚线可能和实线重叠。10 秒动画对应显示窗口，实际时间见 t。|Traces share a scale for equal units. With unlike units read matching left and right colors. Traces may overlap. Ten animated seconds span the displayed window. Read model time at t.')}</p>
+ <p>${t('不采集身份或健康信息。只运行本地解析模型，无设备接口。机箱传感器使用虚拟参数，不能用于诊断或判断产品合规。|No identity or health data. Local analytic models, no device interfaces. Synthetic enclosure data cannot determine diagnosis or compliance.')}</p>${unitsGuide()}
+ <p><b>${t('本课资料 · 点击后联网|Sources for this lesson · online')}</b></p>${links()}
+ <p><b>${t('选修 · 外部模拟器|Optional online simulator')}</b></p><a href="https://www.falstad.com/circuit/" target="_blank" rel="noopener noreferrer">CircuitJS ↗</a>
+ <small> · ${t('仅外链，未打包第三方代码。|Link only, no third-party code bundled.')}</small>`,'about')
+}
+function logReading(){
+ const id=labNow.id,h=historyHere
+ if(id==='cell'){
+  if(h.last&&h.last.E===p.E&&h.last.r===p.r&&!near(h.last.i,m.i)){
+   const ri=(h.last.v-m.v)/(m.i-h.last.i)
+   h.fit={r:ri,E:m.v+ri*m.i}
+  }
+  h.last={i:m.i,v:m.v,E:p.E,r:p.r}
+  updateActivity();drawGoal();$('feedback').innerHTML=feedback()
+ }
+ const readingsNow=readings()
+ let units=''
+ if(spec&&m.sample)units=spec.names.map((name,i)=>name+' '+$('y'+i).textContent).join(' · ')+` · t = ${time(u*m.duration)}`
+ if(id==='wire')units=`ρ = ${fmt(m.rho)} Ω·mm²/m`
+ if(id==='cell'&&h.fit)units=`E ≈ ${V(h.fit.E)} · r ≈ ${fmt(h.fit.r)} Ω`
+ if(id==='project')units=`${m.checks.map((item,i)=>['ADC','RC','LED'][i]+(item?' ✓':' ×')).join(' · ')} · ${t(m.fault?'探头故障|Fault':m.lit?'亮|On':'灭|Off')}`
+ bookmarks.push({id,p:{...p},u,spectral,readings:readingsNow,units})
+ toast(t('已记入记录本　|Logged · ')+bookmarks.length)
+}
+function logText(row){
+ const l=labs[row.id]
+ const knobs=Object.entries(l.fields).map(([k,f])=>t(f[0])+' '+unitReading(f,row.p[k])).join(' · ')
+ const readings=row.readings.map(([name,v])=>t(name)+' '+v).join(' · ')
+ return [t(l.title),knobs,readings,row.units]
+}
+function openBook(){
+ const header=`<small>${t('保存在本次页面内，刷新后清空。可以导出表格留存。|Notes last until reload. Export a table to keep them.')}</small>`
+ const rows=bookmarks.map((r,i)=>{
+  const [title,params,read,out]=logText(r)
+  return `<div class="record"><div class="line"><b>${i+1}　${title}</b>${btn(t('复现|Recall'),`recall(${i})`,'plain')}</div><small>${params}</small><p>${read}</p><b class="blue">${out}</b></div>`
+ }).reverse().join('')
+ showDialog(t('记录本|Notes'),header+(rows?`<div class="line">${btn(t('导出 CSV|Export CSV'),'exportBook()','primary')}${btn(t('打印|Print'),'window.print()','plain')}</div>`+rows:`<p>${t('还没有读数。回到实验，点「记一笔」留下第一组结果。|No readings yet. Return to a lesson and select Log.')}</p>`),'book')
+}
+function recall(index){
+ const row=bookmarks[index]
+ enter(row.id)
+ p={...row.p};u=row.u;spectral=row.spectral;running=false;autoExample=false;historyHere={}
+ paint()
+}
+function exportBook(){
+ const escape=s=>'"'+String(s).replaceAll('"','""')+'"'
+ const head=t('实验,参数,读数,补充|Lesson,Settings,Readings,Extra')
+ const csv='\ufeff'+head+'\r\n'+bookmarks.map(r=>logText(r).map(escape).join(',')).join('\r\n')
+ const link=document.createElement('a')
+ link.download='Circuit-Atlas.csv'
+ link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+
+
+;
+
+// Small teaching kit. All possible source paths contain at most two identical lamps.
+// Strings identify terminals on a closed set of fixtures, not a general netlist.
+const patchPlans={
+ loop:[['+','1'],['2','3'],['4','−']],
+ series:[['+','1'],['2','3'],['4','5'],['6','−']],
+ parallel:[['+','1'],['2','3'],['3','5'],['4','6'],['6','−']]
+}
+const patchSeen=new Set()
+let kit=null
+function kitPaths(edges,from,to){
+ const paths=[]
+ function walk(now,seen,path){
+  if(now===to){paths.push(path);return}
+  for(const [a,b,k] of edges){
+   if(a!==now&&b!==now)continue
+   const next=now===a?b:a
+   if(!seen.includes(next))walk(next,[...seen,next],[...path,[k,a===now?1:-1]])
+  }
+ }
+ walk(from,[from],[])
+ return paths
+}
+function solveKit(id,wires,on){
+ const closed=[...wires.map(([a,b],i)=>[a,b,i]),['1','2','S']]
+ // Proxy for the lowest-resistance case. Refuse a short even if the switch is open.
+ const short=kitPaths(closed,'+','−').length>0
+ const zero=on?closed:closed.slice(0,-1)
+ // A closed switch can bypass one bulb without shorting the source.
+ // Exclude that equal-potential bulb before enumerating conducting branches.
+ const edges=[...zero]
+ if(!kitPaths(zero,'3','4').length)edges.push(['3','4','A'])
+ if(id!=='loop'&&!kitPaths(zero,'5','6').length)edges.push(['5','6','B'])
+ const paths=short?[]:kitPaths(edges,'+','−')
+ const flow={A:0,B:0,S:0}
+ for(const branch of paths){
+  const count=branch.filter(([k])=>k==='A'||k==='B').length
+  const current=.1/count
+  for(const [k,dir] of branch)flow[k]=(flow[k]||0)+dir*current
+ }
+ const controlled=paths.length&&paths.every(path=>path.some(([k])=>k==='S'))
+ const complete=!!controlled&&(
+  id==='loop'?Math.abs(flow.A)===.1:
+  id==='series'?Math.abs(flow.A)===.05&&Math.abs(flow.B)===.05:
+  Math.abs(flow.A)===.1&&Math.abs(flow.B)===.1)
+ return {short,flow,controlled,complete,paths}
+}
+function beginKit(id=labNow.id){
+ const nodes={'+':[80,119],'−':[80,323],1:[236,73],2:[371,73],3:[225,285],4:[321,285],5:[424,285],6:[520,285]}
+ if(id==='loop'){
+  nodes[3]=[360,285];nodes[4]=[456,285]
+  delete nodes[5];delete nodes[6]
+ }
+ kit={id,nodes,wires:[],pick:null,on:true,hint:false,error:'',running:!reduceMotion.matches}
+ paintKit()
+}
+function tapPin(pin){
+ const k=kit
+ k.error=''
+ if(k.pick===null){k.pick=pin;paintKit();return}
+ const pair=[k.pick,pin]
+ k.pick=null
+ if(pair[0]===pair[1]){paintKit();return}
+ const next=[...k.wires,pair]
+ const zero=[...k.wires,['1','2']]
+ if(kitPaths(zero,...pair).length)k.error='这两端已经相通，或这条线会绕过开关。|These points already connect or the wire would bypass the switch.'
+ else if(solveKit(k.id,next,true).short)k.error='这条线会让电流绕过所有灯泡，形成短路。没有接入，请换一个端点。|That wire could short the supply around every bulb. It was not connected. Choose a different terminal.'
+ else k.wires=next
+ paintKit()
+}
+function kitRoute(a,b,index){
+ const {nodes,id}=kit
+ const [x,y]=nodes[a],[ex,ey]=nodes[b]
+ let start=`M${x} ${y}`
+ if(y===285&&ey===285){
+  const top=Math.abs(x-ex)<=110?320:(Math.min(x,ex)===225?345:372)
+  return start+` C${x} ${top+18} ${ex} ${top+18} ${ex} ${ey}`
+ }
+ if(a==='−'||b==='−'){
+  const to=a==='−'?b:a
+  const [x2,y2]=nodes[to]
+  const route=`M80 323 C80 413 ${x2} 437 ${x2} ${y2}`
+  return a==='−'?route:`M${x2} ${y2} C${x2} 437 80 413 80 323`
+ }
+ if((a==='+'&&b==='1')||(b==='+'&&a==='1')){
+  return a==='+'?'M80 119Q80 39 236 73':'M236 73Q80 39 80 119'
+ }
+ if(a==='2'&&b==='3'||a==='3'&&b==='2'){
+  const d=id==='loop'?268:146
+  const [xx,yy]=nodes[3]
+  return a==='2'?`M371 73 C371 145 ${d} 71 ${d} 187Q${d} 285 ${xx} ${yy}`:
+   `M${xx} ${yy}Q${d} 285 ${d} 187C${d} 71 371 145 371 73`
+ }
+ const offset=index%2?42:-40
+ return start+` C${x+offset} ${y+50} ${ex+offset} ${ey+55} ${ex} ${ey}`
+}
+function toggleKit(){kit.on=!kit.on;kit.error='';paintKit()}
+function paintKit(){
+ const k=kit,s=solveKit(k.id,k.wires,k.on)
+ if(s.complete)patchSeen.add(k.id)
+ let pieces=g(80,221,battery(),0,1.105)+`<g style="cursor:pointer" onclick="toggleKit()" role="button" tabindex="0" aria-label="${t('开关|Switch')}" onkeydown="if(event.key==='Enter'){toggleKit()}">${g(303.5,73,knife(k.on),0,1.15)}</g>`
+ let labels=''
+ for(const [name,x] of [['A',k.nodes[3][0]+48],['B',472]]){
+  if(k.id==='loop'&&name==='B')continue
+  pieces+=g(x,206,lamp((s.flow[name]/.1)**2),0,.87)
+  pieces+=path(`M${x-42} 275l-6 10 M${x+42} 275l6 10`,'#986b21',9)
+  labels+=word(x,185,name,ink,23)
+ }
+ const plan=patchPlans[k.id]
+ const notWired=plan.find(([a,b])=>!k.wires.some(w=>w.includes(a)&&w.includes(b)))
+ const tips=k.hint&&!s.complete?notWired:[]
+ let wires='',pins=''
+ k.wires.forEach(([a,b],index)=>{
+  const route=kitRoute(a,b,index)
+  const color=[cobalt,teal,'#6d60be',amber,'#2b678f'][index%5]
+  wires+=path(route,'white',17)+path(route,color,11)
+  if(s.flow[index]){
+   const secs=24/(Math.abs(s.flow[index])*1100)
+   wires+=path(route,'white',5,`class="kitFlow" stroke-dasharray="2 22" style="animation-duration:${secs}s;animation-direction:${s.flow[index]<0?'reverse':'normal'};animation-play-state:${k.running?'running':'paused'}"`)
+  }
+ })
+ for(const [pin,[x,y]] of Object.entries(k.nodes)){
+  const active=k.pick===pin,tip=tips?.includes(pin)
+  pins+=`<g class="pin" tabindex="0" role="button" aria-label="${t('接点|Terminal')} ${pin}" data-pin="${pin}" onclick="tapPin('${pin}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tapPin('${pin}');document.querySelector('[data-pin=&quot;${pin}&quot;]').focus()}">`+
+    dot(x,y,36,'transparent')+dot(x,y,24,active?cobalt:'white',active?'#1645b4':tip?'#e29714':cobalt,tip?6:3)+word(x,y+9,pin,active?'white':ink,26)+`</g>`
+ }
+ const win=s.complete?['接通了！开关能控制整圈。|It works. The switch controls the whole path.',
+  '两盏灯在同一条路上，每盏得到了相同的电流。|Both bulbs share the same path and current.',
+  '两盏灯各有一条路，开关可以一起控制它们。|Each bulb has its own branch. The switch controls both.'][Object.keys(patchPlans).indexOf(k.id)]:''
+ const goal={loop:'让开关能控制一盏灯。|Control a bulb with the switch.',series:'让开关控制两盏串联的灯。|Put two bulbs in series under switch control.',parallel:'让两盏灯并联，用一个总开关。|Create parallel branches under one main switch.'}[k.id]
+ let message=k.error?t(k.error):k.pick!==null?t('已选接点 '+k.pick+'，再点另一个接点。','Selected '+k.pick+'. Choose the other end.'):
+  s.complete?t(win):!k.on?t('开关已断开。合上开关检查你的连接。|The switch is open. Close it to test.'):
+  s.paths.length&&!s.controlled?t('灯亮了，但开关管不到所有的路。|A bulb lights but the switch does not control every branch.'):
+  t('点两个圆圈接一条线。再次点同一圆圈可取消。|Tap two circles to add a wire. Tap the same one again to cancel.')
+ let content=`<div class="line"><b>${t(goal)}</b><small>${k.wires.length} ${t('根线|wires')}</small></div>
+ <svg viewBox="0 0 604 424" class="assembly" role="group">${rect(4,4,596,415,24,grad('pcb'),'#c9dbf0')}${rect(4,4,596,415,24,grad('grid'))}${pieces}${wires}${labels}${pins}</svg>
+ <div class="callout ${s.complete?'success':''}" role="status">${s.complete?'✓ ':''}${message}</div>
+ <div class="line" style="margin-top:10px">
+ ${btn(t(k.on?'断开开关|Open switch':'合上开关|Close switch'),"toggleKit()",'primary')}
+ ${btn(t('撤销|Undo'),"kit.wires.pop();kit.pick=null;kit.error='';paintKit()",'',k.wires.length?'':'disabled')}
+ ${btn(t('重接|Restart'),"beginKit(kit.id)")}
+ ${btn(t(k.hint?'收起提示|Hide hint':'提示|Hint'),"kit.hint=!kit.hint;paintKit()",'plain')}
+ ${s.paths.length?btn(icon(k.running?'pause':'play'),"kit.running=!kit.running;paintKit()",'plain',`aria-label="${t(k.running?'暂停|Pause':'播放|Play')}"`):''}</div>`
+ if(k.hint)content+=`<p>${t('一种接法，线与线交叉处不自动连接。|One option. Wire crossings do not form connections.')}</p><b>${plan.map(v=>v.join(' → ')).join('　')}</b>`
+ content+=`<p class="subtle">${t('只在本屏幕内接线。这里用 3 V 理想电池和相同的 30 Ω 灯泡。|Screen only. An ideal 3 V source and identical 30 Ω bulbs.')}</p>`
+ if(s.complete)content+=`<div class="line">${Object.keys(patchPlans).filter(id=>id!==k.id).map(id=>btn((patchSeen.has(id)?'✓ ':'')+t(labs[id].title)+icon('right'),`beginKit('${id}')`)).join('')}</div>`
+ showDialog(t('自己接线|Wire it yourself'),content,'kit',null,currentMode!=='kit')
+}
+
+
+;
+
+// Measurement fixture: an ideal DC source, two resistors and a selectable input load.
+function measurePair(model){
+ const {red,black,mode,rin,range,U,r1,r2,part}=model
+ const pair=[red,black].sort().join('')
+ const ra=pair==='AB'&&mode===0?par(r1,rin):r1
+ const rb=pair==='BC'&&mode===0?par(r2,rin):r2
+ const mid=U*rb/(ra+rb),nodes={A:U,B:mid,C:0}
+ const idealNode={A:U,B:U*r2/(r1+r2),C:0}
+ const ideal=idealNode[red]-idealNode[black]
+ const raw=mode===0?nodes[red]-nodes[black]:mode===1?U*1000/(r1+r2):[r1,r2,r1+r2][part]
+ const limit=mode===0?[2,20][range]:mode===1?[20,2000][range]:[2000,200000][range]
+ const step=limit/2000
+ const overload=Math.round(Math.abs(raw)/step+1e-10)>=2000
+ const rounded=String((Math.sign(raw)*Math.round(Math.abs(raw)/step+1e-10)*step).toFixed(Math.max(0,-Math.round(Math.log10(step)))))
+ return {raw,overload,limit,rounded,unit:['V','mA','Ω'][mode],ideal,mid,step}
+}
+let meter
+function beginMeter(){
+ const scale=labNow.id==='divider'?1000:1
+ meter={mode:0,red:'B',black:'C',range:1,rin:Infinity,U:p.U,r1:p.A*scale,r2:p.B*scale,part:0,next:'red',seen:new Set()}
+ drawMeter()
+}
+function moveProbe(id){
+ meter[meter.next]=id
+ meter.next=meter.next==='red'?'black':'red'
+ drawMeter()
+}
+function setMeterMode(i){meter.mode=i;meter.range=1;meter.part=0;drawMeter()}
+function meterRange(i){meter.range=i;drawMeter()}
+function meterImpedance(i){meter.rin=[Infinity,10000,1000][i];drawMeter()}
+function meterPart(i){meter.part=i;drawMeter()}
+function meterLead(i){meter.next=['red','black'][i];drawMeter()}
+function drawMeter(){
+ const z=meter,{raw,overload,limit,rounded,unit,ideal,step}=measurePair(z)
+ if(!overload&&raw>0&&z.mode===0)z.seen.add(0)
+ if(!overload&&raw<0&&z.mode===0)z.seen.add(1)
+ if(!overload&&z.mode===1)z.seen.add(2)
+ if(!overload&&z.mode===2)z.seen.add(3)
+ const getR=x=>x>=1000?fmt(x/1000)+' kΩ':fmt(x)+' Ω'
+ const points={A:[270,50],B:[270,184],C:[270,318]}
+ const probe=(key,x,y)=>`<g class="pin" role="button" tabindex="0" onclick="moveProbe('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();moveProbe('${key}');document.querySelector('#pin${key}').focus()}" id="pin${key}">`+
+  dot(x,y,35,'transparent')+dot(x,y,22,'white',ink,3)+word(x,y+8,key,ink,21)+'</g>'
+ const lead=(color,key,y,anchor)=>{
+  const [a,b]=points[key]
+  const endX=a+(z.mode===2?0:20)
+  const wire=`M${anchor} 287C${anchor} 384 ${color===ink?387:342} 365 ${color===ink?387:342} ${b+y} Q${color===ink?387:342} ${b+y} ${endX} ${b+y}`
+  return path(wire,'white',10)+path(wire,color,6)+dot(anchor,287,11,color,'white',2)+dot(endX,b+y,7,color,'white',2)
+ }
+ const cur=z.mode===1,ohm=z.mode===2
+ const circuitDrawing=ohm?'':
+  path('M270 50H72V318H270',cobalt,6)+g(72,184,symbol('cell'))+word(72,247,V(z.U),ink,21)
+ const part1=(!ohm||z.part!==1)?path('M270 50V184',cobalt,6)+g(270,117,symbol('resistor',{mark:'R₁'}),90,.8)+word(177,125,getR(z.r1),ink,18):''
+ const part2=(!ohm||z.part!==0)?path('M270 184V318',cobalt,6)+g(270,251,symbol('resistor',{mark:'R₂'}),90,.8)+word(177,259,getR(z.r2),ink,18):''
+ const ports=ohm?[['A','B'],['B','C'],['A','C']][z.part]:[z.red,z.black]
+ const connect=cur?g(157,z.part?318:50,symbol('ammeter'),0,.76)+word(484,286,t('串入支路|In series'),'white',18):
+  lead(ink,ports[1],ports[0]===ports[1]?12:0,440)+lead('#cd3145',ports[0],ports[0]===ports[1]?-12:0,536)
+ const tips=z.mode===0?Object.entries(points).map(([k,[x,y]])=>probe(k,x,y)).join(''):''
+ const lcd=rect(385,61,205,243,19,'#243e5e')+rect(398,76,179,91,9,'#d9f3da')+
+  word(487,122,overload?'OL':rounded,'#173f35',34,680)+word(487,150,unit,'#173f35',20)+
+  word(487,205,limit+' '+unit,'white',20)+word(487,236,t('量程|Range'),'#ccdef2',16)+
+  (cur?'':word(440,268,'COM','white',16)+word(536,268,unit,'white',16))
+ const kitSvg=`<svg viewBox="0 0 610 366" class="assembly" aria-label="${t('模拟电表|Virtual meter')}">${rect(2,2,606,362,22,grad('pcb'))}${circuitDrawing}${part1}${part2}${lcd}${connect}${tips}</svg>`
+ const band=z.mode===0?['2 V','20 V']:cur?['20 mA','2000 mA']:['2 kΩ','200 kΩ']
+ let options=group('Range',band,z.range,'meterRange')
+ if(z.mode===0){
+  options+=group('Probe',[t('红笔|Red')+' '+z.red,t('黑笔|Black')+' '+z.black],z.next==='red'?0:1,'meterLead')+
+   group('Input R',['理想 ∞|Ideal ∞','10 kΩ','1 kΩ'],[Infinity,10000,1000].indexOf(z.rin),'meterImpedance')
+ }else options+=group('Measurement point',cur?['R₁ 前|Before R₁','R₂ 后|After R₂']:['R₁','R₂','R₁ + R₂'],z.part,'meterPart')
+ const desc=z.mode===0?t('点 A、B、C 移动表笔。读数 = 红笔电势 − 黑笔电势。','Tap A, B or C. Reading = red potential minus black potential.'):
+  cur?t('电流表已串入电路，选不同位置比较。|Ammeter inserted in series. Compare its two positions.'):
+   t('已从电源和其他支路分离，只测选中的电阻。|Supply removed. Only the selected isolated resistors are measured.')
+ let result=overload?t('OL 表示超过本挡显示范围。试试较大的量程。|OL means the reading exceeds display range. Choose a wider range.'):
+  z.mode===0?`${t('理想值|Ideal')} ${V(ideal)} · ${t('负载偏差|Loading error')} ${mv(raw-ideal)}`:
+  cur?t('理想电流表不分压，两处电流相同。|Same series current with an ideal ammeter.'):
+  t('电阻挡在此只用于已分离的无源样品。|Resistance mode is only for isolated passive samples.')
+ let html=group('Mode',['直流电压|DC voltage','电流|Current','电阻|Resistance'],z.mode,'setMeterMode')+`<div>${desc}</div>`+kitSvg+
+  `<div class="line meterOptions">${options}</div><div class="callout" role="status">${result}<br>${t('一格|Step')} ${fmt(step)} ${unit}</div>
+  <p>${z.U===0?t('请先回到实验，把电源调到非零电压。|Set a nonzero supply back in the main lab.'):''}<b>${t('试着读出|Try reading')}</b>　${['正电压|Positive V','负电压|Negative V','电流|Current','电阻|Resistance'].map((v,i)=>(z.seen.has(i)?'✓ ':'○ ')+t(v)).join('　')}</p>
+  <small>${t('仅取本课电源和 R₁、R₂，去掉额外负载。教学表按 2000 计数，量程上限不含端点。电压挡可选输入电阻，故意降低它可看到分压被改变。只在屏幕上练习。','Uses only the source and two resistors, with external loads removed. Simulated 2000-count meter. The top endpoint is excluded. Lower input resistance to see loading. Screen practice only.')}</small>`
+ showDialog(t('自己测量|Use a meter'),html,'meter',null,currentMode!=='meter')
+}
+
+
+;
+
+// A deliberately small, analytic extension of the final design on healthy inputs.
+// Ripple is present long before the ideal temperature step at time zero.
+function stepResponse(p,d){
+ const w=TAU*50,t=d.tau,delta=d.sense(25)-d.sense(50)
+ const attenuation=1/Math.hypot(1,w*t),phase=-Math.atan(w*t)
+ const plateau=d.sense(50),boundary=3.3*(p.cut+1)/1024
+ const lsb=3.3/1024
+ function at(sec,step=true){
+  const dc=step?plateau: d.sense(35)
+  const vin=dc+.1*Math.sin(w*sec)
+  const vf=dc+(step?delta*Math.exp(-sec/t):0)+.1*attenuation*Math.sin(w*sec+phase)
+  const code=adcCode(vf)
+  return {vin,vf,code,lit:code>5&&code<1018&&code<=p.cut,mid:(code+.5)*lsb}
+ }
+ let first=null
+ for(let n=0;n<=80;n++)if(at(n/200).lit){first=n/200;break}
+ return {attenuation,phase,boundary,first,at}
+}
+let designView=0,designMoment=.25
+function selectDesign(i){
+ designView=i;designMoment=.25;designPanel()
+}
+function circuitSteps(){
+ const knot=(x,y)=>dot(x,y,5,cobalt)
+ let s=rect(1,1,638,413,20,'#f5f9ff')
+ const line=(d,c=cobalt)=>path(d,c,4)
+ const resistance=(x,y,v,rot=0)=>g(x,y,symbol('resistor',{mark:v}),rot,.85)
+ const ground=(x,y)=>g(x,y,symbol('reference'),0,.58)
+ s+=line('M90 49V205 M90 111H200 M278 130H532 M307 130V221H166V148H200 M437 130V206')
+ s+=knot(90,111)+knot(307,130)+knot(437,130)
+ s+=g(90,66,symbol('resistor',{mark:'R'}),90,.7)+g(90,156,symbol('ntc'),90,.7)
+ s+=ground(90,208)+ground(437,206)
+ s+=g(236,130,symbol('opamp'),0,.84)+g(437,170,symbol('cap'),0,.73)
+ s+=resistance(367,130,'10 kΩ')
+ s+=word(90,25,'3.3 V')+word(156,76,p.pull+' kΩ',ink,17)+word(39,165,'NTC',teal,16)
+ s+=word(247,59,t('单位增益|Gain = 1'),teal,18)+word(502,181,p.uf+' µF',teal,18)
+ s+=g(558,130,symbol('adc'))+word(557,75,'10 bit',grey,18)
+ s+=line('M558 160V281H443 M325 281H90V344',teal)+shape('M460 272l-16 9 16 9Z',teal)
+ s+=rect(315,246,130,72,10,'white',teal,3)+word(380,276,t('有效且|Valid and'),ink,18)+word(380,301,'≤ '+p.cut,teal,20)
+ s+=resistance(224,281,'R')+word(224,335,p.lim+' Ω',ink,19)
+ s+=g(90,311,symbol('led',{on:m.lit}),90,.75)+ground(90,353)
+ s+=word(377,365,t('理想数字驱动 · 高电平 3.3 V|Ideal output driver · 3.3 V high'),teal,18)
+ return `<svg viewBox="0 0 640 415" aria-label="${t('指示器简图|Indicator circuit')}">${s}</svg>`
+}
+function designPlot(){
+ const x=stepResponse(p,m),step=designView===2,period=step?.4:.08
+ const low=step?Math.min(m.sense(50)-.13,x.boundary-.05):m.sense(35)-.13
+ const high=step?Math.max(m.sense(25)+.13,x.boundary+.05):m.sense(35)+.13
+ const gx=t=>64+504*t/period,gy=v=>222-193*(v-low)/(high-low)
+ let h=''
+ for(let i=0;i<=4;i++){
+  const a=i/4,yy=29+193*a,xx=64+504*a
+  h+=path(`M64 ${yy}H568 M${xx} 29V222`,'#d8e1ef',1.4)
+  h+=word(57,yy+5,fmt(high-(high-low)*a,3),grey,15,500,'end')
+  h+=word(xx,243,fmt(a*period*1000),grey,16)
+ }
+ h+=word(35,18,'V',grey,15)+word(594,245,'ms',grey,15)
+ if(step)h+=path(`M64 ${gy(x.boundary)}H568`,amber,2,'stroke-dasharray="7 6"')
+ for(const [name,color] of [['vin',cobalt],['vf',teal]]){
+  let d=''
+  for(let i=0;i<=960;i++){
+   const s=i*period/960,v=x.at(s,step)[name]
+   d+=(i?'L':'M')+gx(s).toFixed(2)+' '+gy(v).toFixed(2)
+  }
+  h+=path(d,color,2.6)
+ }
+ if(step)for(let i=0;i<=80;i++){
+  const hit=x.at(i/200,true)
+  h+=dot(gx(i/200),gy(hit.mid),2.6,hit.lit?amber:teal,'white',.7)
+ }
+ return `<svg viewBox="0 0 612 252" id="designPlot" data-min="${low}" data-max="${high}" role="img" aria-label="${t('滤波前后|Before and after filtering')}">${h}<g id="designCursor"></g></svg>`
+}
+function designRead(at){
+ designMoment=Number(at)
+ const step=designView===2,span=step?.4:.08,period=designMoment*span,slide=stepResponse(p,m)
+ const hit=slide.at(period,step),axis=$('designPlot').dataset
+ const gx=64+504*designMoment,gy=v=>222-193*(v-axis.min)/(axis.max-axis.min)
+ $('designCursor').innerHTML=path(`M${gx} 29V222`,grey,1.5)+dot(gx,gy(hit.vin),5,cobalt,'white')+dot(gx,gy(hit.vf),5,teal,'white')
+ $('designValues').textContent=`${time(period)}　${V(hit.vin)} → ${V(hit.vf)}　`+(step?`ADC ${hit.code} · ${t(hit.lit?'亮|On':'灭|Off')}`:'')
+}
+function designEdit(value){
+ edit('uf',Number(value))
+ designPanel()
+}
+function designPanel(){
+ const step=designView===2,model=stepResponse(p,m)
+ let s=group('Design',['电路简图|Circuit','50 Hz 干扰|Ripple','温度阶跃|Heat step'],designView,'selectDesign')
+ if(!designView){
+  s+=circuitSteps()+`<p>${t('图中为探头正常连接的电路。分压点经过单位增益缓冲器后再送给 RC，避免分压器的源电阻直接改变时间常数。ADC 码值有效且不超过设定上限时，数字驱动器点亮 LED。','Healthy probe shown. The unity buffer prevents the divider resistance from changing the RC time constant. The driver lights the LED only for valid codes at or below the setpoint.')}</p>
+  <div class="callout">${t('试着点「50 Hz 干扰」，比较两种电容；再看「温度阶跃」，同样的改动会改变点灯时间。','Compare capacitors under Ripple, then switch to Heat step to see when the light turns on.')}</div>
+  <p class="subtle">${t('省略器件供电、参考旁路和保护电路，仅作信号关系示意。|Supply pins, reference bypass and protection circuits are omitted.')}</p>`
+ }else{
+  const field=labNow.fields.uf
+  s+=`<div class="line"><b style="color:${cobalt}">${t('输入|Input')}</b><b style="color:${teal}">${t('滤波后|Filtered')}</b>${step?`<b style="color:${amber}">${t('虚线为判定边界|Dashed trip boundary')}</b>`:''}</div>
+  ${designPlot()}
+  <label class="line"><input type="range" id="designScrub" aria-label="t" min="0" max="1" step="${step?.0125:.001}" value="${designMoment}" oninput="designRead(this.value)"></label>
+  <div id="designValues"></div><div class="line" style="margin:12px 0">
+   <label>${t('滤波电容|Filter C')} <select id="designC" onchange="designEdit(this.value)">${field[3].map((v,i)=>`<option ${v===p.uf?'selected':''} value="${v}">${field[2][i]}</option>`).join('')}</select></label>
+   <small>${t('同步修改当前设计|Changes the main design')}</small></div>`
+  if(step){
+   s+=`<div class="callout">${t('首次点亮样点|First on sample')}　<b>${model.first==null?t('400 ms 内未亮|None by 400 ms'):time(model.first)}</b><br>${t('标称 RC 达到 95% 的时间|Nominal RC 95% time')}　${time(-Math.log(.05)*m.tau)}</div>
+   <p>${t('假定探头温度在零时刻从 25 °C 突变到 50 °C，50 Hz 干扰始终存在。按 200 Sa/s 采样，橙色点表示判为亮。第一次点亮后仍可能再次熄灭，本例没有加滞回。','An ideal probe jumps from 25 °C to 50 °C at zero, with continuous 50 Hz interference. Orange samples at 200 Sa/s indicate on. The first crossing need not be permanent. No hysteresis here.')}</p>`
+  }else{
+   s+=`<div class="callout">${t('标称残余峰值|Nominal ripple peak')}　<b>${mv(.1*model.attenuation)}</b>　${t('最坏组合|Worst case')} ${mv(m.ripple)}</div>
+   <p>${t('35 °C 稳态，缓冲输出含 50 Hz、100 mV 峰值干扰。滤波电容增大能降低残余干扰，同时使电压跟随温度变化更慢。','Steady 35 °C with a 50 Hz, 100 mV peak disturbance at the buffer output. More capacitance reduces ripple but slows the response.')}</p>`
+  }
+  s+=`<small>${t('仅模拟正常探头，图线取标称值。复核卡用公差边界。|Healthy probe with nominal values. The checks below the bench use tolerance limits.')}</small>`
+ }
+ showDialog(t('温度指示器 · 设计复核|Indicator design review'),s,'design',null,currentMode!=='design')
+ if(designView)designRead(designMoment)
+}
+
+
+;
+
+function enter(id,reset=false){
+ id=validId(id)
+ if($('panel').open)$('panel').close()
+ const previous=labNow?.id
+ if(labNow&&!reset)states[previous]={p,historyHere,u,spectral,diagram,angle,answer,hintShown,autoExample}
+ if(reset)delete states[id]
+ labNow=labs[id]
+ const hasRC=['rc','low'].includes(id)&&['rc','low'].includes(previous)
+ const shared=hasRC&&!reset?{R:p.R,C:p.C}:{}
+ if(states[id]){
+  ;({p,historyHere,u,spectral,diagram,angle,answer,hintShown,autoExample}=states[id])
+  if(hasRC&&(p.R!==shared.R||p.C!==shared.C)){Object.assign(p,shared);autoExample=false}
+ }else{
+  p={...labNow.defaults,...shared}
+  historyHere={};u=0;angle=labNow.stage<=1?-3:0;diagram=false;spectral=false
+  answer=-1;hintShown=false;autoExample=false
+ }
+ phaseOffset=[];level=0;sub=0
+ running=!reduceMotion.matches
+ if(id!==location.hash.slice(1)&&!(id==='loop'&&!location.hash)){
+  try{history.pushState(null,'','#'+id)}catch{location.hash=id}
+ }
+ paint()
+ if(!reset)pageStart()
+}
+function updateActivity(){
+ const id=labNow.id,h=historyHere
+ if(id==='loop'&&!m.i)h.dark=true
+ if(id==='link'){
+  if(p.mat===1)h.copper=true
+  if(p.mat===2)h.graphite=true
+ }
+ if(id==='parallel'){
+  if(p.a&&!p.b)h.left=true
+  if(!p.a&&p.b)h.right=true
+ }
+ if(id==='meters'&&p.U===6&&p.A===100&&p.B===200)(h.probes??=new Set()).add(p.probe)
+ if(id==='project'){
+  const sig=[p.pull,p.cut,p.uf,p.lim].join('/')
+  if(h.design!==sig){h.design=sig;h.cases=new Set()}
+  if(m.checks.every(Boolean))h.cases.add(p.event)
+ }
+ const ok=!!labNow.pass(p,m,h,u)
+ if(ok&&!completed.has(id)){
+  completed.add(id)
+  const saved=safeWrite('done',[...completed])
+  toast(t(saved?'挑战完成，已记录 ✓|Challenge complete ✓':'挑战完成，本次有效 ✓|Challenge complete for this visit ✓'))
+ }
+ h.pass=ok
+}
+function formControls(){
+ $('controls').innerHTML=Object.entries(labNow.fields).map(([key,field])=>{
+  const [name,def,min,max,step,unit]=field
+  if(Array.isArray(min)){
+   let pick
+   if(min.length>=5){
+    pick=`<select aria-label="${t(name)}" id="control-${key}" onchange="edit('${key}',Number(this.value),true)">`+min.map((lbl,i)=>`<option value="${max[i]}" ${p[key]===max[i]?'selected':''}>${t(lbl)}</option>`).join('')+'</select>'
+   }else{
+    pick=`<div class="segment" id="control-${key}" role="group" aria-label="${t(name)}">`+
+    min.map((lbl,i)=>btn(t(lbl),`edit('${key}',${max[i]})`,p[key]===max[i]?'on':'',`data-value="${max[i]}" aria-pressed="${p[key]===max[i]}"`)).join('')+'</div>'
+   }
+   return `<div class="choice"><span>${t(name)}</span>${pick}</div>`
+  }
+  return `<label class="field"><span>${t(name)}</span><input aria-label="${t(name)}" id="control-${key}" type="range" min="${min}" max="${max}" step="${step}" value="${p[key]}" oninput="edit('${key}',Number(this.value),true)"><output id="value-${key}">${unitReading(field,p[key])}</output></label>`
+ }).join('')
+}
+function edit(key,value,fromInput=false){
+ const field=labNow.fields[key]
+ if(!field)return
+ p[key]=value
+ const control=$('control-'+key)
+ if(Array.isArray(field[2])){
+  if(control.tagName==='SELECT')control.value=value
+  else control.querySelectorAll('button').forEach(b=>{
+   const on=+b.dataset.value===value
+   b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))
+  })
+ }else{
+  if(!fromInput)control.value=value
+  $('value-'+key).textContent=unitReading(field,value)
+  control.setAttribute('aria-valuetext',unitReading(field,value))
+ }
+ if(key==='off')u=0
+ if(labNow.id==='cell'&&['E','r'].includes(key)){historyHere.fit=null;historyHere.last=null}
+ if(autoExample){autoExample=false;drawPrediction()}
+ refresh(true)
+}
+function cycleKey(key){
+ const f=labNow.fields[key]
+ if(f&&Array.isArray(f[2]))edit(key,f[3][(f[3].indexOf(p[key])+1)%f[3].length])
+}
+function drawTools(){
+ const id=labNow.id
+ let html=''
+ if(id==='project')html+=btn(icon('parts')+t('电路与滤波波形|Circuit & ripple'),'selectDesign(0)','primary','id="designKit"')
+ if(['meters','divider'].includes(id))html+=btn(icon('parts')+t('自己测量|Use meter'),'beginMeter()','primary','id="meterKit"')
+ if(Object.hasOwn(patchPlans,id))html+=btn(icon('parts')+t('自己接线|Wire it yourself'),'beginKit()','primary','id="wireKit"')
+ if(id==='low'||id==='rlc'){
+  const label=id==='low'?'fc':'f₀'
+  html+=btn(t(spectral?'看时域|Time':'看频域|Frequency'),'togglePlot()','plain','id="togglePlot"')
+  html+=[-1,0,1].map((v,i)=>btn(['0.1 '+label,label,'10 '+label][i],`edit('X',${v})`,p.X===v?'on':'')).join('')
+ }else if(id==='modes'){
+  html+=['差模|DM','共模|CM','叠加|Mixed'].map((x,i)=>btn(t(x),`presetMode(${i})`)).join('')
+ }else if(id==='return'||id==='stray'){
+  const ret=id==='return'
+  html+=(ret?['短回流 5 nH|Short 5 nH','绕行 50 nH|Detour 50 nH']:['弱耦合 2 pF|Weak 2 pF','强耦合 20 pF|Strong 20 pF']).map((x,i)=>btn(t(x),`edit('${ret?'L':'P'}',${(ret?[5,50]:[2,20])[i]})`)).join('')
+ }
+ if(id==='rc')html+=[0,1,3,5].map(j=>btn(j+'τ',`seek(${j/5})`)).join('')
+ if(m.sample&&!['rc','adc','rlc','low'].includes(id))html+=btn('T/4','seek(.125)')+btn('3T/4','seek(.375)')
+ $('tools').innerHTML=html
+}
+function presetMode(i){
+ p.D=[10,0,10][i];p.M=[0,5,5][i];autoExample=false;formControls();refresh(true);drawPrediction()
+}
+function togglePlot(){spectral=!spectral;refresh()}
+function changeView(v){diagram=!!v;viewButtons();drawBoard();frame(0)}
+function viewButtons(){
+ $('view').innerHTML=labNow.stage<2?['实物图|Models','电路图|Circuit'].map((txt,i)=>btn(t(txt),`changeView(${i})`,+diagram===i?'on':'',`aria-pressed="${+diagram===i}"`)).join(''):''
+}
+function paint(){
+ document.documentElement.lang=english?'en':'zh-CN'
+ document.body.classList.toggle('kids',labNow.stage===0)
+ document.title=t(labNow.title)+' · Circuit Atlas'
+ $('subtitle').textContent=t('电子电路实验室|Circuit lab')
+ $('lang').innerHTML=icon('globe')+t('English|中文')
+ for(const [k,l] of [['map','课程地图|Courses'],['parts','元件图鉴|Parts'],['book','记录本|Notes']])$(k).innerHTML=icon(k)+t(l)
+ $('stage').innerHTML=t(stages[labNow.stage][0])+' · '+(labIndex()+1)+'/'+sameLesson().length+icon('down')
+ $('title').textContent=t(labNow.title)
+ $('question').textContent=t(labNow.prompt)
+ $('prev').innerHTML=icon('left')+`<span>${t('上一课|Previous')}</span>`
+ $('next').innerHTML=`<span>${t(labNow.idx===course.length-1?'总览|Map':'下一课|Next')}</span>`+icon('right')
+ $('prev').ariaLabel=t('上一课|Previous')
+ $('prev').disabled=labNow.idx===0
+ $('next').ariaLabel=$('next').textContent
+ $('direction').innerHTML=icon('path')+t(['logic','adc','project'].includes(labNow.id)?'信号流向|Signal flow':labNow.id==='plates'?'静态示意|Static view':labNow.stage===0||labNow.id==='charge'?'白点表示电流|Dots show current':'约定电流 · 慢放|Conventional current')
+ $('angle').innerHTML=icon('rotate')+t('旋转|Turn')
+ $('reset').innerHTML=icon('reset')+t('重置|Reset')
+ $('guide').innerHTML=icon('guide')+t('组件解说|Guide')
+ $('save').innerHTML=icon('plus')+t('记一笔|Log')
+ $('timeLabel').textContent=t('时间|Time')
+ $('notice').textContent=t('仅在屏幕上实验，不连接真实电源、设备或人体。|Screen simulation only. No physical power, hardware or body connections.')
+ $('why').innerHTML=icon('info')+t('模型与资料|Model & sources')
+ viewButtons();formControls();refresh();drawPrediction()
+}
+function refresh(manual=false){
+ m=circuit(labNow.id,p)
+ if(manual)updateActivity()
+ const animated=isAnimated()
+ $('play').hidden=$('speed').hidden=!animated
+ $('timebox').hidden=!m.sample
+ $('indicator').textContent=t(labNow.stage===0?'观察结果|What happened?':labNow.id==='project'?'标称工况|Nominal case':spectral?'幅频响应|Frequency response':m.sample?'时域波形|Time response':'实验读数|Measurements')
+ $('results').innerHTML=readings().map(([name,v])=>`<div class="read"><small>${t(name)}</small><b>${v}</b></div>`).join('')
+ drawBoard();makePlot();drawTools()
+ $('feedback').innerHTML=feedback()
+ drawGoal();statusProject();frame(0)
+}
+function drawPrediction(){
+ const [q,a,b,correct,why]=labNow.quiz
+ $('predict').innerHTML=`<h3>${icon('quiz')}${t('先猜一猜|Predict')}</h3><p>${t(q)}</p><div class="line">`+
+ [a,b].map((v,i)=>btn(t(v),`chooseAnswer(${i})`,answer===i?i===correct?'good':'bad':'',`aria-pressed="${answer===i}"`)).join('')+
+ (answer>=0?btn(t(autoExample?'已载入例子|Example loaded':'看这个例子|Show example'),'example()','plain'):'')+'</div>'+
+ (answer<0?'':`<div class="explain"><b class="${answer===correct?'good':'bad'}">${t(answer===correct?'猜对了。|Correct. ':'再想想。|Think again. ')}</b>${t(why)}</div>`)
+}
+function chooseAnswer(i){answer=i;drawPrediction()}
+function example(){
+ const {_u=0,...preset}=labNow.example
+ p={...labNow.defaults,...preset};u=_u;autoExample=true;spectral=false;historyHere={}
+ phaseOffset=[]
+ running=!reduceMotion.matches&&!legacyIds.includes(labNow.id)
+ paint();$('question').scrollIntoView({block:'start'})
+}
+function drawGoal(){
+ const complete=completed.has(labNow.id)
+ $('practice').innerHTML=`<div class="lessonHead"><h3>${icon('goal')}${t('动手挑战|Try it')}</h3>${complete?`<span class="success">${icon('check')} ${t('已完成|Done')}</span>`:''}</div><p>${t(labNow.goal)}</p>
+ <div class="line">${btn(t(hintShown?'收起提示|Hide hint':'给我提示|Hint'),'hintShown=!hintShown;drawGoal()','plain')}
+ ${historyHere.pass?btn(t('继续学习|Continue')+icon('right'),'nextLab()','primary'):''}<small>${goalStatus()}</small></div>`+
+ (hintShown?`<div class="explain">${t(labNow.hint)}</div>`:'')
+ const next=course[labNow.idx+1]
+ $('follow').innerHTML=`<small>${t('已完成挑战|Challenges')} ${completed.size} / ${course.length}</small>`+btn(next?t('下一课　|Next · ')+t(next.title)+icon('right'):t('返回课程地图|Course map')+icon('right'),'nextLab()')
+}
+function goalStatus(){
+ if(historyHere.pass)return t('达成目标|Goal met')
+ const h=historyHere
+ switch(labNow.id){
+ case 'link':return `${Number(!!h.copper)+Number(!!h.graphite)} / 2`
+ case 'parallel':return `${Number(!!h.left)+Number(!!h.right)} / 2`
+ case 'meters':return `${h.probes?.size||0} / 3`
+ case 'cell':return `${h.last?1:0} / 2`
+ case 'project':return `${h.cases?.size||0} / 4`
+ default:return t('改变设置后自动核对|Checked as you adjust')
+ }
+}
+function nextLab(){
+ if(labNow.idx+1<course.length)enter(course[labNow.idx+1].id)
+ else openMap()
+}
+function seek(v){
+ running=false;u=v
+ if(labNow.id==='rc'){updateActivity();drawGoal()}
+ frame(0)
+}
+function frame(dt){
+ const speed=Number($('speed').value)
+ if(running&&m.sample)u=(u+dt*speed/10)%1
+ const s=m.sample?m.sample(u):m
+ if(!dt||running){
+  if(dt)s.flow.forEach((value,i)=>{
+   const normalized=value/m.ref
+   const velocity=Math.sign(normalized)*Math.min(1,Math.abs(normalized)**.65)
+   phaseOffset[i]=((phaseOffset[i]||0)-Math.min(.042,dt)*114*speed*velocity)%24
+  })
+  $('board').querySelectorAll('[data-flow]').forEach(el=>{
+   const j=+el.dataset.flow
+   el.style.strokeDashoffset=phaseOffset[j]||0
+   el.style.opacity=Math.abs(s.flow[j]||0)<1e-12?0:1
+  })
+  if(labNow.id==='gen')$('rotor').setAttribute('transform',`rotate(${90+s.angle*180/Math.PI} 350 207)`)
+  if(labNow.id==='adc'){
+   $('liveCode').textContent=s.code
+   const bits=s.code.toString(2).padStart(p.bits,'0')
+   if($('bits').dataset.bits!==bits){
+    $('bits').innerHTML=[...bits].map((x,i)=>g(350+(i-(bits.length-1)/2)*34,287,rect(-14,-17,28,34,5,x==='1'?cobalt:'#e6eefa')+word(0,7,x,x==='1'?'white':ink,19))).join('')
+    $('bits').dataset.bits=bits
+   }
+  }
+  plotCursor(s)
+  if(m.sample){
+   $('stamp').textContent=labNow.id==='rc'?fmt(5*u)+' τ':labNow.id==='adc'?time(u):fmt(2*u)+' T'
+   $('scrub').value=Math.round(u*10000)
+   $('scrub').setAttribute('aria-valuetext',$('stamp').textContent)
+  }
+ }
+ if(!dt){
+  $('play').innerHTML=icon(running?'pause':'play')
+  $('play').ariaLabel=t(running?'暂停|Pause':'播放|Play')
+ }
+}
+function animate(now){
+ if(now-prevFrame>=31){
+  if(!document.hidden&&running&&isAnimated()&&!$('panel').open)frame(Math.min(.1,(now-prevFrame)/1000))
+  prevFrame=now
+ }
+ requestAnimationFrame(animate)
+}
+
+
+;
+
+$('defs').innerHTML=defs()
+$('map').onclick=$('stage').onclick=openMap
+$('parts').onclick=openParts
+$('book').onclick=openBook
+$('save').onclick=logReading
+$('lang').onclick=setLanguage
+$('prev').onclick=()=>labNow.idx&&enter(course[labNow.idx-1].id)
+$('next').onclick=nextLab
+$('guide').onclick=guide
+$('reset').onclick=()=>enter(labNow.id,true)
+$('angle').onclick=()=>{angle=angle>=8?-8:angle<0?0:8;drawBoard();frame(0)}
+$('play').onclick=()=>{running=!running;frame(0)}
+$('why').onclick=about
+$('scrub').oninput=e=>seek(+e.target.value/10000)
+$('close').onclick=()=>$('panel').close()
+$('back').onclick=()=>backFn?.()
+$('panel').addEventListener('click',event=>{
+ if(event.target!==$('panel'))return
+ const box=$('panel').getBoundingClientRect()
+ if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)$('panel').close()
+})
+function triggerPart(el,keyboard){
+ const hit=el.closest('.hot')
+ if(!hit)return
+ if(hit.dataset.change){
+  cycleKey(hit.dataset.change)
+  if(keyboard)$('board').querySelector(`[data-change="${hit.dataset.change}"]`)?.focus()
+ }else if(hit.dataset.part)partDetail(hit.dataset.part)
+}
+let down=null
+$('board').onkeydown=e=>{
+ if(['Enter',' '].includes(e.key)){e.preventDefault();triggerPart(e.target,true)}
+}
+$('board').onpointerdown=e=>{
+ if(e.button!==0)return
+ down={start:e.clientX,angle,target:e.target,id:e.pointerId,dragged:false}
+ $('board').setPointerCapture(e.pointerId)
+}
+$('board').onpointermove=e=>{
+ if(!down||e.pointerId!==down.id)return
+ const shift=e.clientX-down.start
+ if(Math.abs(shift)>6)down.dragged=true
+ if(down.dragged){
+  angle=Math.max(-8,Math.min(8,down.angle+shift/9))
+  $('boardPlane').setAttribute('transform',`translate(350 213) rotate(${angle}) scale(${1-Math.abs(angle)*.002}) translate(-350 -213)`)
+ }
+}
+$('board').onpointerup=e=>{
+ if(!down||e.pointerId!==down.id)return
+ if(!down.dragged)triggerPart(down.target)
+ down=null
+}
+$('board').onpointercancel=()=>{down=null}
+window.addEventListener('hashchange',()=>{
+ const id=validId(location.hash.slice(1))
+ if(id!==labNow.id)enter(id)
+})
+enter(location.hash.slice(1))
+requestAnimationFrame(animate)
+
+</script>
+</body></html>
+
