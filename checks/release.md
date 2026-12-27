@@ -37,7 +37,7 @@ Microsoft Edge 159.0.4402.78，无头新配置。Playwright 直接从 file URL �
 
 ## 复查修正
 
-已纠正底边回流方向、LED 引脚、同电势灯泡的误亮、ADC 在量化边缘的浮点误差、深链接离线重启缓存匹配、测试脚本跨视口变量干扰。为回流电感的短回路和绕行设置不同路径示意。仅改动本工程，未推送或发布。
+已纠正底边回流方向、LED 引脚、同电势灯泡的误亮、ADC 在量化边缘的浮点误差、深链接离线重启缓存匹配、测试脚本跨视口变量干扰。为回流电感的短回路和绕行设置不同路径示意。本记录对应公开前的本地验收。
 
 [首屏](course/1366-first.png) · [手机](course/390-first.png) · [并联接线](course/390-wired-parallel.png) · [电表加载](course/390-dmm-loading.png) · [内阻](course/1366-goal-cell.png) · [低通](course/1366-low-frequency.png) · [设计简图](course/1366-schematic.png) · [温度阶跃](course/390-step.png) · [示例通过](course/390-goal-project.png) · [断网重启](course/offline-restart.png)
 

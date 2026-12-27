@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parent
 output=root/'交付'
 output.mkdir(exist_ok=True)
 review=[root/'审阅'/name for name in ['index.html','分级任务单.html','先读我.txt']]
+review.append(root/'LICENSE')
 sources=[root/p for p in ('README.md','依据与边界.md','资料索引.md','build.ps1','package.py','local.py','checks/release.md','checks/math.cjs','.gitignore','.gitattributes')]
 sources+=review
 for folder in ('src','pwa'):
@@ -29,4 +30,3 @@ for name,items in [('离线试学',review),('源码与核验',sources)]:
         index='index.html' if name=='离线试学' else '审阅/index.html'
         assert archive.read(index)==review[0].read_bytes()
         print(name,len(archive.namelist()),target.stat().st_size,hashlib.sha256(target.read_bytes()).hexdigest())
-

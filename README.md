@@ -1,5 +1,7 @@
 # Circuit Atlas · 电子电路实验室 v0.2
 
+[下载 ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip) · [MIT 许可证](LICENSE) · [实验预览](checks/course/1366-first.png)
+
 从 GitHub 下载仓库 ZIP 后先解压，进入「审阅」文件夹。
 
 **双击 [审阅/index.html](审阅/index.html)** 就能开始。主程序是离线单文件，内含中英文。没有设备接口，无需登录。可配合 [六页分级任务单](审阅/分级任务单.html)，两份 HTML 放在同一个文件夹里，任务单上的课名就能跳转。中文任务单支持打印，纸面隐藏答案。
@@ -59,4 +61,12 @@ python -B checks/course/browser.py layout 320 390 768 1366
 python -B checks/course/offline.py
 ~~~
 
-[版本与实测记录](checks/release.md) · 本地评审版，未部署公开站点，尚未指定开源许可证。
+[版本与实测记录](checks/release.md)
+
+## 免费使用与二次开发
+
+项目原创代码、教学图示和配套文档采用 [MIT 许可证](LICENSE)。欢迎免费使用、Fork、修改和再分发。发布副本或实质性部分时，请一并保留版权和许可声明。第三方组件沿用各自许可证。引用的标准、手册、商标及外部资料归各自权利人所有。
+
+## Quick start
+
+Explore 30 circuit experiments, 35 illustrated topics and a printable worksheet. All wiring stays on screen. [Download the ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. The original code and teaching materials are [MIT licensed](LICENSE). Third-party materials retain their own terms.
