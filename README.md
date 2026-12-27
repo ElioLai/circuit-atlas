@@ -1,5 +1,7 @@
 # Circuit Atlas · 电子电路实验室 v0.2
 
+**[在线打开电路实验室](https://eliolai.github.io/circuit-atlas/)** · [六页分级任务单](https://eliolai.github.io/circuit-atlas/%E5%88%86%E7%BA%A7%E4%BB%BB%E5%8A%A1%E5%8D%95.html)
+
 [下载 ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip) · [MIT 许可证](LICENSE) · [实验预览](checks/course/1366-first.png)
 
 从 GitHub 下载仓库 ZIP 后先解压，进入「审阅」文件夹。
@@ -14,12 +16,12 @@
 
 | 面向谁 | 先试什么 | 学会后能做什么 |
 | --- | --- | --- |
-| 亲子启蒙 · 01–04 | [点亮小灯泡](审阅/index.html#loop) → 什么能接通电路 → 两盏灯排成一队 → 两盏灯各走一条路 | 指出完整回路。点「自己接线」，用两个端点接一根线，做单灯、串联、并联。 |
-| 初中 · 05–10 | [每秒的电荷](审阅/index.html#charge) → 电表 → [欧姆定律](审阅/index.html#ohm) → 分压分流 → 电功率 → LED | 分清 A、V、Ω、J 和 W。选限流电阻，交换表笔看符号。 |
-| 高中 · 11–18 | 电阻率 → [电动势与内阻](审阅/index.html#cell) → 分压负载 → 电容器储能 → RC 充放电 → 发电机 → 变压器 → 热敏电阻 | 用两组读数反求内阻，比较测量误差，联系能量、感应、交流和传感。 |
-| 大学入门 · 19–26 | 整流 → [低通](审阅/index.html#low) → RLC 谐振 → 电桥 → 放大器 → MOSFET → [采样](审阅/index.html#adc) → 逻辑门 | 解释带宽、饱和、混叠和控制条件，分清信号与能量的路径。 |
-| 工程复核 · 27–29 | [差模与共模](审阅/index.html#modes) → 共享回流电感 → 寄生电容 | 在 T/4 核对两线电流的代数和，比较回流路径和高频耦合。 |
-| 综合设计 · 30 | [模拟机箱温度指示器](审阅/index.html#project) | 从热敏分压追到 LED，检查公差、干扰、响应和故障。 |
+| 亲子启蒙 · 01–04 | [点亮小灯泡](https://eliolai.github.io/circuit-atlas/#loop) → 什么能接通电路 → 两盏灯排成一队 → 两盏灯各走一条路 | 指出完整回路。点「自己接线」，用两个端点接一根线，做单灯、串联、并联。 |
+| 初中 · 05–10 | [每秒的电荷](https://eliolai.github.io/circuit-atlas/#charge) → 电表 → [欧姆定律](https://eliolai.github.io/circuit-atlas/#ohm) → 分压分流 → 电功率 → LED | 分清 A、V、Ω、J 和 W。选限流电阻，交换表笔看符号。 |
+| 高中 · 11–18 | 电阻率 → [电动势与内阻](https://eliolai.github.io/circuit-atlas/#cell) → 分压负载 → 电容器储能 → RC 充放电 → 发电机 → 变压器 → 热敏电阻 | 用两组读数反求内阻，比较测量误差，联系能量、感应、交流和传感。 |
+| 大学入门 · 19–26 | 整流 → [低通](https://eliolai.github.io/circuit-atlas/#low) → RLC 谐振 → 电桥 → 放大器 → MOSFET → [采样](https://eliolai.github.io/circuit-atlas/#adc) → 逻辑门 | 解释带宽、饱和、混叠和控制条件，分清信号与能量的路径。 |
+| 工程复核 · 27–29 | [差模与共模](https://eliolai.github.io/circuit-atlas/#modes) → 共享回流电感 → 寄生电容 | 在 T/4 核对两线电流的代数和，比较回流路径和高频耦合。 |
+| 综合设计 · 30 | [模拟机箱温度指示器](https://eliolai.github.io/circuit-atlas/#project) | 从热敏分压追到 LED，检查公差、干扰、响应和故障。 |
 
 第一课可以先问孩子「只有去的路，灯会亮吗？」。把开关合上，拔掉下面的线，再去试接线。点图中元件打开图鉴，点可操作部件直接改变状态。启蒙与初中可切换实物示意和符号，水平拖动或点「旋转」调整二维实验板角度。点击课程地图进入其他阶段。
 
@@ -63,10 +65,16 @@ python -B checks/course/offline.py
 
 [版本与实测记录](checks/release.md)
 
+## 在线使用与发布
+
+页脚显示「可离线使用」后，可以在同一浏览器里断网重开实验室。分级任务单请另行保存。
+
+更新课程后，请按上面的构建步骤重新生成 `pwa` 目录及分级任务单。将更新后的网页文件提交到 `main` 后，[GitHub Pages 部署流程](https://github.com/ElioLai/circuit-atlas/actions/workflows/pages.yml) 会发布本站。
+
 ## 免费使用与二次开发
 
 项目原创代码、教学图示和配套文档采用 [MIT 许可证](LICENSE)。欢迎免费使用、Fork、修改和再分发。发布副本或实质性部分时，请一并保留版权和许可声明。第三方组件沿用各自许可证。引用的标准、手册、商标及外部资料归各自权利人所有。
 
 ## Quick start
 
-Explore 30 circuit experiments, 35 illustrated topics and a printable worksheet. All wiring stays on screen. [Download the ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. The original code and teaching materials are [MIT licensed](LICENSE). Third-party materials retain their own terms.
+[Open the interactive lab](https://eliolai.github.io/circuit-atlas/). Explore 30 circuit experiments, 35 illustrated topics and a printable worksheet. All wiring stays on screen. [Download the ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. The original code and teaching materials are [MIT licensed](LICENSE). Third-party materials retain their own terms.
