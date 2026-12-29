@@ -1,13 +1,15 @@
 # Circuit Atlas · 电子电路实验室 v0.2
 
 > [!IMPORTANT]
-> **个人和企业内部均可免费使用。** 可以用它开展收费业务，例如检测并交付报告。未经书面授权，禁止出售原版或改版、收取下载或使用费，或将其功能打包进付费产品或服务。免费分享时请保留署名、项目链接和[完整许可](LICENSE)。
+> **[MIT + Commons Clause 1.0](LICENSE)**
 >
-> **Free for personal and internal business use.** You may charge for your own work, such as testing and reports. Without written permission, you may not sell the original or modified versions, charge for downloads or access, or bundle their features into paid products or services. Keep attribution, the project URL and the [full license](LICENSE) when sharing for free.
+> 个人和企业均可免费使用、修改和分享。**禁止直接转售或换名出售**，也不得对价值全部或主要来自本软件功能的产品或服务收费。可以集成到有独立价值的商业产品中，前提是其价值并非全部或主要来自本软件。分发副本或实质性部分时，请保留版权声明和完整许可（含 Commons Clause）。
+>
+> Free to use, modify and share, including for internal business use. **No direct resale or rebranding for sale.** You may integrate this software into commercial products, but you may not charge for products or services whose value derives entirely or substantially from its functionality. Include the copyright and full license notices, including the Commons Clause, in copies or substantial portions.
 
 **[在线打开电路实验室](https://eliolai.github.io/circuit-atlas/)** · [六页分级任务单](https://eliolai.github.io/circuit-atlas/%E5%88%86%E7%BA%A7%E4%BB%BB%E5%8A%A1%E5%8D%95.html)
 
-[下载 ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip) · [使用许可](LICENSE) · [实验预览](checks/course/1366-first.png)
+[下载 ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip) · [MIT + Commons Clause 1.0](LICENSE) · [实验预览](checks/course/1366-first.png)
 
 从 GitHub 下载仓库 ZIP 后先解压，进入「审阅」文件夹。
 
@@ -78,8 +80,8 @@ python -B checks/course/offline.py
 
 ## 免费使用与二次开发
 
-本版本的原创代码、教学图示和配套文档适用[免费使用与禁止收费分发许可协议](LICENSE)。欢迎 Fork、修改和免费分享，发布修改版时请标明改动。第三方组件沿用各自许可证。引用的标准、手册、商标及外部资料归各自权利人所有。
+本版本的原创代码、教学图示和配套文档适用[MIT + Commons Clause 1.0](LICENSE)。第三方组件沿用各自许可证。引用的标准、手册、商标及外部资料归各自权利人所有。
 
 ## Quick start
 
-[Open the interactive lab](https://eliolai.github.io/circuit-atlas/). Explore 30 circuit experiments, 35 illustrated topics and a printable worksheet. All wiring stays on screen. [Download the ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. See the [terms for use and free redistribution](LICENSE). Third-party materials retain their own terms.
+[Open the interactive lab](https://eliolai.github.io/circuit-atlas/). Explore 30 circuit experiments, 35 illustrated topics and a printable worksheet. All wiring stays on screen. [Download the ZIP](https://github.com/ElioLai/circuit-atlas/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. See the [MIT + Commons Clause 1.0 terms](LICENSE). Third-party materials retain their own terms.
